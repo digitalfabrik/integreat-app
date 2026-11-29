@@ -1,6 +1,7 @@
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet } from 'react-native'
+import { KeyboardStickyView } from 'react-native-keyboard-controller'
 import { TouchableRipple } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styled, { useTheme } from 'styled-components/native'
@@ -14,18 +15,14 @@ import Icon from './base/Icon'
 import IconButton from './base/IconButton'
 import Text from './base/Text'
 
-const StyledTtsPlayer = styled.View<{ insetBottom: number }>`
+const StyledTtsPlayer = styled.View`
   background-color: ${props => props.theme.colors.surfaceVariant};
   border-radius: 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: absolute;
-  left: 5%;
-  right: 5%;
   margin-block: 8px;
-  bottom: ${props => props.insetBottom}px;
   padding: 32px 24px 24px;
   gap: 12px;
   ${elevatedStyle}
@@ -87,49 +84,52 @@ const TtsPlayer = ({
   const { bottom } = useSafeAreaInsets()
   const { start, end } = useHorizontalSafeAreaInsets()
   const { t } = useTranslation()
+  // There shouldn't be an additional bottom navigation height for a fixed region, for ex. aschaffenburg, as it does not have bottom tab navigation
+  const navigationOffset = buildConfig().featureFlags.fixedRegion ? 0 : dimensions.bottomNavigationHeight
+  const bottomOffset = bottom + navigationOffset
 
   return (
-    <StyledTtsPlayer
-      // There shouldn't be an additional bottom navigation height for a fixed region, for ex. aschaffenburg, as it does not have bottom tab navigation
-      insetBottom={bottom + (buildConfig().featureFlags.fixedRegion ? 0 : dimensions.bottomNavigationHeight)}
-      style={{ marginStart: start, marginEnd: end }}
-      accessibilityLabel={t($ => $.tts.title)}>
-      <TouchableRipple
-        borderless
-        role='button'
-        accessibilityLabel={t($ => $.common.actions.close)}
-        onPress={close}
-        style={[styles.closeButton, isRTLText(title) ? { left: 0 } : { right: 0 }]}>
-        <Icon source='close' />
-      </TouchableRipple>
-      <Text variant='h4' numberOfLines={1} style={{ alignSelf: 'center' }}>
-        {title}
-      </Text>
-      <StyledPanel>
+    <KeyboardStickyView
+      offset={{ closed: 0, opened: 0 }}
+      style={{ position: 'absolute', left: '5%', right: '5%', bottom: bottomOffset }}>
+      <StyledTtsPlayer style={{ marginStart: start, marginEnd: end }} accessibilityLabel={t($ => $.tts.title)}>
         <TouchableRipple
           borderless
           role='button'
-          accessibilityLabel={t($ => $.common.actions.previous)}
-          onPress={playPrevious}
-          style={styles.TouchableRippleStyle}>
-          <Icon size={28} source='rewind' />
+          accessibilityLabel={t($ => $.common.actions.close)}
+          onPress={close}
+          style={[styles.closeButton, isRTLText(title) ? { left: 0 } : { right: 0 }]}>
+          <Icon source='close' />
         </TouchableRipple>
-        <StyledPlayIconButton
-          disabled={disabled}
-          accessibilityLabel={t($ => (isPlaying ? $.tts.pause : $.tts.play))}
-          onPress={() => (isPlaying ? pause() : play())}
-          icon={<Icon color={theme.colors.primary} source={isPlaying ? 'pause' : 'play'} />}
-        />
-        <TouchableRipple
-          borderless
-          role='button'
-          accessibilityLabel={t($ => $.common.actions.next)}
-          onPress={playNext}
-          style={styles.TouchableRippleStyle}>
-          <Icon size={28} source='fast-forward' />
-        </TouchableRipple>
-      </StyledPanel>
-    </StyledTtsPlayer>
+        <Text variant='h4' numberOfLines={1} style={{ alignSelf: 'center' }}>
+          {title}
+        </Text>
+        <StyledPanel>
+          <TouchableRipple
+            borderless
+            role='button'
+            accessibilityLabel={t($ => $.common.actions.previous)}
+            onPress={playPrevious}
+            style={styles.TouchableRippleStyle}>
+            <Icon size={28} source='rewind' />
+          </TouchableRipple>
+          <StyledPlayIconButton
+            disabled={disabled}
+            accessibilityLabel={t($ => (isPlaying ? $.tts.pause : $.tts.play))}
+            onPress={() => (isPlaying ? pause() : play())}
+            icon={<Icon color={theme.colors.primary} source={isPlaying ? 'pause' : 'play'} />}
+          />
+          <TouchableRipple
+            borderless
+            role='button'
+            accessibilityLabel={t($ => $.common.actions.next)}
+            onPress={playNext}
+            style={styles.TouchableRippleStyle}>
+            <Icon size={28} source='fast-forward' />
+          </TouchableRipple>
+        </StyledPanel>
+      </StyledTtsPlayer>
+    </KeyboardStickyView>
   )
 }
 
