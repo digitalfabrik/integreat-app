@@ -288,6 +288,16 @@
       },
       "noResultsInUserLanguage": "Es wurden leider keine passenden Ergebnisse in deiner Sprache gefunden.",
       "noResultsInUserAndSourceLanguage": "Es wurden leider keine passenden Ergebnisse in deiner Sprache oder auf Deutsch gefunden."
+    },
+    "chat": {
+      "question": "Konnten wir deine Frage beantworten?",
+      "rating": {
+        "positive": "Ja",
+        "negative": "Nein"
+      },
+      "additionalQuestion": "Was hat gefehlt oder was können wir verbessern?",
+      "shareOpinion": "Schreib uns deine Meinung.",
+      "placeholder": "Teile uns gerne mehr mit..."
     }
   },
   "intro": {
