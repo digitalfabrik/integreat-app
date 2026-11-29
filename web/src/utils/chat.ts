@@ -1,5 +1,6 @@
 const CHAT_ID_STORAGE_KEY = 'Chat-Device-Id'
 const CHAT_SEEN_MESSAGE_COUNT_STORAGE_KEY = 'Chat-Seen-Message-Count'
+export const CHAT_FEEDBACK_SENT_STORAGE_KEY = 'Chat-Feedback-Sent'
 
 export const chatIdKey = (regionCode: string): string => `${CHAT_ID_STORAGE_KEY}-${regionCode}`
 
