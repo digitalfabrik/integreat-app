@@ -90,7 +90,7 @@ const TtsPlayer = ({
 
   return (
     <KeyboardStickyView
-      offset={{ closed: 0, opened: 0 }}
+      offset={{ closed: 0, opened: bottomOffset }}
       style={{ position: 'absolute', left: '5%', right: '5%', bottom: bottomOffset }}>
       <StyledTtsPlayer style={{ marginStart: start, marginEnd: end }} accessibilityLabel={t($ => $.tts.title)}>
         <TouchableRipple
