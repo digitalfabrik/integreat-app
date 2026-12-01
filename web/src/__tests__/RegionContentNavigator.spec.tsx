@@ -66,7 +66,8 @@ describe('RegionContentNavigator', () => {
 
   it('should show an error for an external chat if the chat is disabled for the region', () => {
     mockUseQueryFromEndpointWithData(regionWithDisabledFeatures)
-    const { getByText } = renderRegionContentNavigator('', '?chat=true&chatId=external-id')
+    const { getByText, queryByText } = renderRegionContentNavigator('', '?chat=true&chatId=external-id')
     expect(getByText('error:pageNotFound')).toBeTruthy()
+    expect(queryByText('common:a11y.skipToContent')).toBeNull()
   })
 })

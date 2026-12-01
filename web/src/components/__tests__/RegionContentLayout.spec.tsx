@@ -128,6 +128,37 @@ describe('RegionContentLayout', () => {
     expect(getByText('FeedbackContainer')).toBeTruthy()
   })
 
+  describe('skip to content', () => {
+    const skipToContent = 'common:a11y.skipToContent'
+
+    afterEach(() => {
+      localStorage.clear()
+    })
+
+    it('should show the skip to content button', () => {
+      const { getByText } = renderRegionContentLayout(false)
+      expect(getByText(skipToContent)).toBeTruthy()
+    })
+
+    it('should keep the skip to content button when chat is disabled', () => {
+      const { getByText } = renderRegionContentLayout(false, undefined, { path: '/augsburg/de?chat=true' })
+      expect(getByText(skipToContent)).toBeTruthy()
+    })
+
+    it('should not show the skip to content button while the chat is open', () => {
+      mockUseQueryFromEndpointWithData({ messages: [], botTyping: false })
+      localStorage.setItem(CHAT_PRIVACY_POLICIES_STORAGE_KEY, JSON.stringify({ [chatEnabledRegionModel.code]: true }))
+
+      const { getByText, queryByText } = renderRegionContentLayout(false, undefined, {
+        region: chatEnabledRegionModel,
+        path: '/augsburg/de?chat=true',
+      })
+
+      expect(getByText('chat:description')).toBeTruthy()
+      expect(queryByText(skipToContent)).toBeNull()
+    })
+  })
+
   describe('fab and chat dialog', () => {
     beforeEach(() => {
       mockUseQueryFromEndpointWithData({ messages: [], botTyping: false })

@@ -96,9 +96,17 @@ type LayoutProps = {
   toolbar?: ReactElement | null
   children?: ReactNode
   fitScreen?: boolean
+  skipToContentVisible?: boolean
 }
 
-const Layout = ({ footer, header, toolbar, children, fitScreen = false }: LayoutProps): ReactElement => {
+const Layout = ({
+  footer,
+  header,
+  toolbar,
+  children,
+  fitScreen = false,
+  skipToContentVisible = true,
+}: LayoutProps): ReactElement => {
   const dimensions = useDimensions()
   const { ttsPlayerHeight, bottomNavigationHeight } = dimensions
   const extraChatButtonPadding = 16
@@ -106,7 +114,7 @@ const Layout = ({ footer, header, toolbar, children, fitScreen = false }: Layout
 
   return (
     <RichLayout id={LAYOUT_ELEMENT_ID}>
-      <SkipToContent />
+      {skipToContentVisible && <SkipToContent />}
       {!fitScreen && <MobileBanner />}
       {header}
       <Body dimensions={dimensions} fitScreen={fitScreen}>
