@@ -76,7 +76,8 @@ const RegionContentLayout = ({
   const [chatOpen] = useQueryParam(CHAT_QUERY_KEY)
   const footerVisible = !isLoading && desktop && !fitScreen
   const toolsVisible = (chatEnabled || bescheidCheckEnabled) && layoutReady
-  const tourVisible = category?.isRoot() && layoutReady && !(chatEnabled && chatOpen)
+  const chatVisible = chatEnabled && !!chatOpen
+  const tourVisible = category?.isRoot() && layoutReady && !chatVisible
 
   // Avoid flickering due to content (chat) being pushed up by the footer
   useEffect(() => setLayoutReady(!isLoading), [isLoading])
@@ -84,6 +85,7 @@ const RegionContentLayout = ({
   return (
     <Layout
       fitScreen={fitScreen}
+      skipToContentVisible={!chatVisible}
       header={
         <RegionContentHeader
           category={category}

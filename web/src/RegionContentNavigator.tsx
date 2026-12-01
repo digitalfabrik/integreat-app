@@ -105,7 +105,7 @@ const RegionContentNavigator = ({ languageCode }: RegionContentNavigatorProps): 
       return <LoadingSpinner />
     }
     return (
-      <Layout fitScreen>
+      <Layout fitScreen skipToContentVisible={false}>
         {region.chatEnabled ? (
           <ExternalChatContainer region={region} languageCode={languageCode} />
         ) : (
