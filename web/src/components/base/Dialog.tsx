@@ -128,7 +128,7 @@ const Dialog = ({
   const { mobile, desktop } = useDimensions()
 
   // This is necessary to ensure the theme is correctly applied to the drawer content
-  const dialogContainer = document.getElementById(LAYOUT_ELEMENT_ID)
+  const dialogContainer = () => document.getElementById(LAYOUT_ELEMENT_ID)
 
   return (
     <StyledMuiDialog
