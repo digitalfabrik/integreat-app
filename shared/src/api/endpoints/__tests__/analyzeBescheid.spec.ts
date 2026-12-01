@@ -1,6 +1,8 @@
 /**
  * @jest-environment node
  */
+import { Settings } from 'luxon'
+
 import { BESCHEID_ENDPOINT_URL } from '../../../constants/bescheidCheck.ts'
 import FetchError from '../../errors/FetchError.ts'
 import ResponseError from '../../errors/ResponseError.ts'
@@ -28,7 +30,6 @@ describe('analyzeBescheid', () => {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     extracted_data: {
       topic: 'Ablehnung des Asylantrags',
-      consequences: ['Abschiebung nach Ablauf der Ausreisefrist'],
       required_action: 'Klage beim Verwaltungsgericht erheben',
       deadline_detected: true,
       deadline_date: null,
@@ -62,7 +63,6 @@ describe('analyzeBescheid', () => {
     expect(await analyzeBescheid(params)).toEqual({
       classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
       topic: 'Ablehnung des Asylantrags',
-      consequences: ['Abschiebung nach Ablauf der Ausreisefrist'],
       actionRequired: true,
       deadline: { date: null },
       explanation: { title: 'Ablehnung', content: '<p>Explanation</p>', url: 'https://example.com/ablehnung' },
@@ -94,17 +94,21 @@ describe('analyzeBescheid', () => {
     expect(actionRequired).toBe(false)
     expect(deadline?.date?.toISODate()).toBe('2026-12-08')
 
+    mockResponse([event('result', { ...result, extracted_data: {} })])
+
+    expect(await analyzeBescheid(params)).toEqual(
+      expect.objectContaining({ topic: null, actionRequired: false, deadline: null }),
+    )
+  })
+
+  it('should ignore an invalid deadline date', async () => {
+    Settings.throwOnInvalid = true
     mockResponse([
       event('result', { ...result, extracted_data: { deadline_detected: true, deadline_date: '08.12.2026' } }),
     ])
 
     expect((await analyzeBescheid(params)).deadline).toEqual({ date: null })
-
-    mockResponse([event('result', { ...result, extracted_data: {} })])
-
-    expect(await analyzeBescheid(params)).toEqual(
-      expect.objectContaining({ topic: null, consequences: [], actionRequired: false, deadline: null }),
-    )
+    Settings.throwOnInvalid = false
   })
 
   it('should abort the request if the passed signal is aborted', async () => {

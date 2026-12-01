@@ -106,7 +106,7 @@ const resources = {
         "steps": {
           "tryAgain": {
             "title": "Try again",
-            "description": "Take a photo of each page separately and completely. Lay the sheet flat, in daylight, without flash and shadows. Upload only one Bescheid at a time. Use one of the supported formats: PDF, JPG, PNG, HEIC."
+            "description": "Take a photo of each page separately and completely. Lay the sheet flat, in daylight, without flash and shadows. Upload only one Bescheid at a time. Use one of the supported formats: {{formats, list}}."
           },
           "counseling": {
             "title": "Contact a counseling center",

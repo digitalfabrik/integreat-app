@@ -13,7 +13,6 @@ describe('BescheidCheckResult', () => {
   const result: AnalysisResult = {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     topic: 'Ablehnung des Asylantrags',
-    consequences: ['Abschiebung nach Ablauf der Ausreisefrist & Einreiseverbot'],
     actionRequired: true,
     deadline: { date: null },
     explanation: {
@@ -48,14 +47,12 @@ describe('BescheidCheckResult', () => {
     expect(getByText('bescheidCheck:result.actionRequired')).toBeTruthy()
     expect(getByText('bescheidCheck:result.deadline')).toBeTruthy()
     expect(queryByText('Ablehnung des Asylantrags')).toBeNull()
-    expect(queryByText('Abschiebung nach Ablauf der Ausreisefrist & Einreiseverbot')).toBeNull()
   })
 
-  it('should fall back to the topic and consequences if the backend returned no explanation', () => {
+  it('should fall back to the topic if the backend returned no explanation', () => {
     const { getByText } = renderResult({ ...result, explanation: null })
 
     expect(getByText('Ablehnung des Asylantrags')).toBeTruthy()
-    expect(getByText('Abschiebung nach Ablauf der Ausreisefrist & Einreiseverbot')).toBeTruthy()
   })
 
   it('should show the deadline date if known', () => {
