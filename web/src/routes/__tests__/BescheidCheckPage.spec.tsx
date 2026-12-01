@@ -24,7 +24,6 @@ describe('BescheidCheckPage', () => {
   const result: BescheidCheckResult = {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     topic: null,
-    consequences: [],
     actionRequired: false,
     deadline: null,
     explanation: null,
@@ -142,6 +141,7 @@ describe('BescheidCheckPage', () => {
     const { getByText } = renderAndSubmit()
 
     expect(getByText('bescheidCheck:progress.steps.translating')).toBeTruthy()
+    expect(getByText('bescheidCheck:progress.step [3,6]')).toBeTruthy()
   })
 
   it('should resubmit the files on retry if the analysis failed', async () => {

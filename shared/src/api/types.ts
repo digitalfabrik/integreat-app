@@ -134,7 +134,6 @@ type JsonBescheidCheckPageType = {
 
 type JsonBescheidCheckExtractedDataType = {
   topic?: string | null
-  consequences?: string[]
   required_action?: string | null
   deadline_detected?: boolean
   deadline_date?: string | null

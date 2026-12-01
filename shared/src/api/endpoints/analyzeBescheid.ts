@@ -1,6 +1,7 @@
 import { DateTime } from 'luxon'
 
 import { ANALYSIS_STAGES, BESCHEID_ENDPOINT_URL } from '../../constants/bescheidCheck.ts'
+import { parseDate } from '../../utils/date.ts'
 import FetchError from '../errors/FetchError.ts'
 import ResponseError from '../errors/ResponseError.ts'
 import readServerEvents from '../readServerEvents.ts'
@@ -17,7 +18,6 @@ type BescheidCheckStage = (typeof ANALYSIS_STAGES)[keyof typeof ANALYSIS_STAGES]
 export type BescheidCheckResult = {
   classification: { type: string; confidence: number; reason: string }
   topic: string | null
-  consequences: string[]
   actionRequired: boolean
   deadline: { date: DateTime | null } | null
   explanation: { title: string; content: string; url: string } | null
@@ -25,9 +25,13 @@ export type BescheidCheckResult = {
   pages: { pageNumber: number; originalHtml: string; translatedHtml: string }[]
 }
 
-const mapDeadlineDate = (deadlineDate: string | null | undefined): DateTime | null => {
-  const date = deadlineDate ? DateTime.fromISO(deadlineDate) : null
-  return date?.isValid ? date : null
+// The deadline date is extracted by AI and can be invalid, which would throw (throwOnInvalid) and fail the whole analysis
+const parseDeadlineDate = (deadlineDate: string | null | undefined): DateTime | null => {
+  try {
+    return parseDate(deadlineDate) ?? null
+  } catch (_) {
+    return null
+  }
 }
 
 const mapResult = ({
@@ -39,9 +43,8 @@ const mapResult = ({
 }: JsonBescheidCheckResultType): BescheidCheckResult => ({
   classification,
   topic: extractedData.topic ?? null,
-  consequences: extractedData.consequences ?? [],
   actionRequired: !!extractedData.required_action,
-  deadline: extractedData.deadline_detected ? { date: mapDeadlineDate(extractedData.deadline_date) } : null,
+  deadline: extractedData.deadline_detected ? { date: parseDeadlineDate(extractedData.deadline_date) } : null,
   explanation,
   counseling: counseling && {
     question: counseling.question,

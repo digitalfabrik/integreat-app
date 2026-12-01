@@ -12,10 +12,9 @@ import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ANALYSIS_STEPS, BescheidCheckProgressStatus } from 'shared'
+import { ANALYSIS_STEPS, BescheidCheckProgressStatus, MAX_PROGRESS } from 'shared'
 import { BescheidCheckAnalysisError, fromError } from 'shared/api'
 
-import { MAX_PROGRESS } from '../constants/bescheidCheck'
 import { getErrorMessage } from './FailureSwitcher'
 import { DirectionDependentForwardIcon } from './base/DirectionDependentIcons'
 
@@ -67,7 +66,7 @@ const BescheidCheckProgress = ({
   }
 
   const isDone = status === 'done'
-  const step = isDone ? ANALYSIS_STEPS.length : ANALYSIS_STEPS.indexOf(status) + 1
+  const step = ANALYSIS_STEPS.indexOf(status) + 1
   const stepLabel = t($ => $.bescheidCheck.progress.steps[status])
 
   return (
