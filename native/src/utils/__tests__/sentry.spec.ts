@@ -38,6 +38,20 @@ describe('initSentry', () => {
     expect(Sentry.init).toHaveBeenCalledTimes(1)
     expect(Sentry.init).toHaveBeenCalledWith(expect.objectContaining({ enableAutoSessionTracking: false }))
   })
+
+  it('should set a random user', () => {
+    mockBuildConfig(true)
+    initSentry()
+    expect(Sentry.setUser).toHaveBeenCalledWith({ id: expect.any(String) })
+  })
+
+  it('should use a new user id for each event', () => {
+    mockBuildConfig(true)
+    initSentry()
+    const { beforeSend } = mocked(Sentry.init).mock.calls[0]![0]!
+    const event = { type: undefined }
+    expect(beforeSend?.(event, {})).not.toEqual(beforeSend?.(event, {}))
+  })
 })
 
 describe('captureError', () => {
