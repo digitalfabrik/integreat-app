@@ -10,6 +10,7 @@ import {
   THEME_LIGHT,
   ThemeType,
 } from '../constants/index.ts'
+import { parseDate } from '../utils/date.ts'
 import { safeParseInt } from '../utils/index.ts'
 import { NonNullableRouteInformationType } from './RouteInformationTypes.ts'
 import { PLACES_ROUTE, SEARCH_ROUTE } from './index.ts'
@@ -75,8 +76,6 @@ export type QueryParams = {
   end: DateTime | undefined
   region: string | undefined
 }
-
-const parseDate = (value: string | null): DateTime | undefined => (value ? DateTime.fromISO(value) : undefined)
 
 const parseTheme = (theme: string | null): ThemeType | undefined =>
   theme === THEME_LIGHT || theme === THEME_CONTRAST ? theme : undefined

@@ -1,35 +1,33 @@
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CheckIcon from '@mui/icons-material/Check'
+import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import { styled } from '@mui/material/styles'
 import React, { ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useSearchParams } from 'react-router'
+import { useLocation, useNavigate, useSearchParams } from 'react-router'
 
 import {
   BESCHEID_CHECK_ROUTE,
-  BescheidCheckProgressStatus,
   bescheidCheckName,
   parseQueryParams,
   pathnameFromRouteInformation,
   regionContentPath,
   REGIONS_ROUTE,
 } from 'shared'
-import { analyzeBescheid } from 'shared/api'
 
 import BackButton from '../components/BackButton'
-import BescheidCheckCounselingProfile from '../components/BescheidCheckCounselingProfile'
+import BescheidCheckAnalysis from '../components/BescheidCheckAnalysis'
 import BescheidCheckFileSelection from '../components/BescheidCheckFileSelection'
-import BescheidCheckProgress from '../components/BescheidCheckProgress'
-import BescheidCheckResult from '../components/BescheidCheckResult'
 import { SelectedFile } from '../components/FileSelection'
 import Footer from '../components/Footer'
 import GeneralHeader from '../components/GeneralHeader'
 import Layout from '../components/Layout'
 import H1 from '../components/base/H1'
 import useDimensions from '../hooks/useDimensions'
-import { captureError } from '../utils/sentry'
+
+const ANALYSIS_STATE = 'analysis'
 
 const StyledChip = styled(Chip)(() => ({
   backgroundColor: 'transparent',
@@ -50,43 +48,39 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
   const { region: regionCode } = parseQueryParams(searchParams)
   const [files, setFiles] = useState<SelectedFile[]>([])
   const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
-  const [status, setStatus] = useState<BescheidCheckProgressStatus | null>(null)
-  const [analysisError, setAnalysisError] = useState<Error | null>(null)
-  const [showResult, setShowResult] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
   const { t } = useTranslation()
   const { mobile } = useDimensions()
+  const showAnalysis = location.state === ANALYSIS_STATE && files.length > 0
 
   const fallbackBackTo = regionCode
     ? regionContentPath({ regionCode, languageCode })
     : pathnameFromRouteInformation({ route: REGIONS_ROUTE, languageCode })
 
-  const submit = async () => {
-    setStatus('uploading')
-    setAnalysisError(null)
-    try {
-      await analyzeBescheid({
-        languageCode,
-        regionCode: regionCode ?? BESCHEID_CHECK_ROUTE,
-        files: files.map(({ file }) => file),
-        onStage: setStatus,
-      })
-      setStatus('done')
-    } catch (error) {
-      setAnalysisError(error instanceof Error ? error : new Error())
-      await captureError(error)
-    }
-  }
+  const submit = () => navigate({ search: location.search }, { state: ANALYSIS_STATE })
 
   const startNewAnalysis = () => {
     files.forEach(({ url }) => URL.revokeObjectURL(url))
     setFiles([])
-    setStatus(null)
-    setShowResult(false)
+    navigate({ pathname: `/${BESCHEID_CHECK_ROUTE}/${languageCode}`, search: location.search }, { replace: true })
   }
 
   return (
-    <Layout header={<GeneralHeader languageCode={languageCode} />} footer={<Footer />}>
-      <BackButton fallback={fallbackBackTo} />
+    <Layout
+      header={
+        <Box sx={{ displayPrint: 'none' }}>
+          <GeneralHeader languageCode={languageCode} />
+        </Box>
+      }
+      footer={
+        <Box sx={{ displayPrint: 'none' }}>
+          <Footer />
+        </Box>
+      }>
+      <Box sx={{ displayPrint: 'none' }}>
+        <BackButton key={showAnalysis.toString()} fallback={fallbackBackTo} />
+      </Box>
       <Row sx={{ marginBlock: mobile ? 2 : 3, flexWrap: 'wrap' }}>
         <H1 sx={{ typography: 'h4', marginBlock: 0 }}>{bescheidCheckName}</H1>
         <Row sx={{ flexWrap: 'wrap' }}>
@@ -105,7 +99,14 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
           />
         </Row>
       </Row>
-      {status === null && (
+      {showAnalysis ? (
+        <BescheidCheckAnalysis
+          languageCode={languageCode}
+          regionCode={regionCode}
+          files={files}
+          startNewAnalysis={startNewAnalysis}
+        />
+      ) : (
         <BescheidCheckFileSelection
           languageCode={languageCode}
           files={files}
@@ -115,19 +116,6 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
           submit={submit}
         />
       )}
-      {status !== null && !showResult && (
-        <Stack sx={{ gap: 6 }}>
-          <BescheidCheckProgress
-            status={status}
-            error={analysisError}
-            retry={submit}
-            showResult={() => setShowResult(true)}
-            startNewAnalysis={startNewAnalysis}
-          />
-          <BescheidCheckCounselingProfile regionCode={regionCode} />
-        </Stack>
-      )}
-      {showResult && <BescheidCheckResult />}
     </Layout>
   )
 }
