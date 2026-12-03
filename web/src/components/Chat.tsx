@@ -4,13 +4,16 @@ import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import { styled } from '@mui/material/styles'
-import React, { ReactElement, SetStateAction, useState } from 'react'
+import React, { ReactElement, SetStateAction, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Rating, RATING_NEGATIVE, SendingStatusType, SNACKBAR_AUTO_HIDE_DURATION } from 'shared'
 import {
   ChatMessageModel,
   ChatMessagesReturn,
+  createFeedbackEndpoint,
   createSendChatMessageEndpoint,
+  FeedbackType,
   fromError,
   loadFromEndpoint,
   NotFoundError,
@@ -21,6 +24,8 @@ import {
 import { cmsApiBaseUrl } from '../constants/urls'
 import useLocalStorage, { CHAT_PRIVACY_POLICIES_STORAGE_KEY } from '../hooks/useLocalStorage'
 import { UseQueryFromEndpointReturn } from '../hooks/useQueryFromEndpoint'
+import useRegionContentParams from '../hooks/useRegionContentParams'
+import { CHAT_FEEDBACK_SENT_STORAGE_KEY } from '../utils/chat'
 import { captureError } from '../utils/sentry'
 import ChatConversation from './ChatConversation'
 import ChatInput from './ChatInput'
@@ -55,6 +60,18 @@ const Chat = ({
   const [sendingError, setSendingError] = useState<Error | null>(null)
   const [textInput, setTextInput] = useState<string>('')
   const { t } = useTranslation()
+  const [comment, setComment] = useState<string>('')
+  const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
+  const { route } = useRegionContentParams()
+  const [rating, setRating] = useState<Rating | null>(null)
+
+  useEffect(() => {
+    if (sendingStatus !== 'successful' && sendingStatus !== 'failed') {
+      return undefined
+    }
+    const timeout = setTimeout(() => setSendingStatus('idle'), SNACKBAR_AUTO_HIDE_DURATION)
+    return () => clearTimeout(timeout)
+  }, [sendingStatus])
 
   const unsyncedMessages = serializedUnsyncedMessages.map(ChatMessageModel.deserialize)
 
@@ -65,6 +82,12 @@ const Chat = ({
   const privacyPolicyAccepted = acceptedPrivacyPolicies[region.code] ?? false
   const acceptCustomPrivacyPolicy = () =>
     setAcceptedPrivacyPolicies({ ...acceptedPrivacyPolicies, [region.code]: true })
+
+  const [feedbackSentAt, setFeedbackSentAt] = useLocalStorage<Record<string, number>>({
+    key: CHAT_FEEDBACK_SENT_STORAGE_KEY,
+    initialValue: {},
+  })
+  const lastFeedbackSentAt = feedbackSentAt[chatId]
 
   const { setData, data, isPending, refetch } = response
   const botTyping = data?.botTyping ?? false
@@ -116,6 +139,43 @@ const Chat = ({
     }).catch(captureError)
   }
 
+  const lastMessage = messages[messages.length - 1]
+  const lastAnswer = lastMessage !== undefined && !lastMessage.userIsAuthor && !botTyping ? lastMessage : undefined
+  const lastAnswerRated =
+    lastAnswer !== undefined && lastFeedbackSentAt !== undefined && lastAnswer.created.toMillis() <= lastFeedbackSentAt
+
+  const showFeedback =
+    lastAnswer !== undefined && sendingStatus !== 'successful' && (!lastAnswerRated || rating !== null)
+
+  const submitFeedback = (newRating: Rating, newComment = ''): void => {
+    setRating(newRating)
+    setSendingStatus('sending')
+
+    const request = async () => {
+      await createFeedbackEndpoint(cmsApiBaseUrl).request({
+        routeType: route as FeedbackType,
+        region: region.code,
+        language: languageCode,
+        contactMail: '',
+        comment: newComment,
+        rating: newRating,
+      })
+      setFeedbackSentAt({ ...feedbackSentAt, [chatId]: lastAnswer?.created.toMillis() ?? Date.now() })
+
+      const done = newRating !== RATING_NEGATIVE || newComment.length > 0
+      if (done) {
+        setRating(null)
+        setComment('')
+      }
+      setSendingStatus(done ? 'successful' : 'idle')
+    }
+
+    request().catch(err => {
+      captureError(err)
+      setSendingStatus('failed')
+    })
+  }
+
   if (!privacyPolicyAccepted) {
     return (
       <Container>
@@ -141,6 +201,13 @@ const Chat = ({
         botTyping={botTyping}
         loading={isPending}
         openUrl={openUrl}
+        showFeedback={showFeedback}
+        rating={rating}
+        comment={comment}
+        onCommentChanged={setComment}
+        onSubmitFeedback={submitFeedback}
+        sendingStatus={sendingStatus}
+        closeAlert={() => setSendingStatus('idle')}
       />
       <Stack sx={{ paddingInline: 2, gap: 1 }}>
         {(error || sendingError) && (

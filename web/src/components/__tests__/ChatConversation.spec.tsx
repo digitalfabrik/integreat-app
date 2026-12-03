@@ -1,6 +1,8 @@
+import { fireEvent } from '@testing-library/react'
 import { DateTime } from 'luxon'
 import React from 'react'
 
+import { RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
 import { ChatMessageModel } from 'shared/api'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
@@ -10,13 +12,41 @@ window.HTMLElement.prototype.scrollIntoView = jest.fn()
 jest.useFakeTimers()
 
 const retrySend = jest.fn()
+const onSubmitFeedback = jest.fn()
+const onCommentChanged = jest.fn()
+const closeAlert = jest.fn()
 
-const render = (messages: ChatMessageModel[], isTyping: boolean) =>
+const feedbackProps = {
+  showFeedback: false,
+  rating: null,
+  comment: '',
+  onCommentChanged,
+  onSubmitFeedback,
+  sendingStatus: 'idle',
+  closeAlert,
+} as const
+
+const render = (
+  messages: ChatMessageModel[],
+  isTyping: boolean,
+  props: Partial<typeof feedbackProps> | Record<string, unknown> = {},
+) =>
   renderWithRouterAndTheme(
-    <ChatConversation retrySend={retrySend} messages={messages} botTyping={isTyping} openUrl={jest.fn()} />,
+    <ChatConversation
+      retrySend={retrySend}
+      messages={messages}
+      botTyping={isTyping}
+      openUrl={jest.fn()}
+      {...feedbackProps}
+      {...props}
+    />,
   )
 
 describe('ChatConversation', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
   const testMessages: ChatMessageModel[] = [
     new ChatMessageModel({
       id: 1,
@@ -130,6 +160,7 @@ describe('ChatConversation', () => {
         messages={[...testMessages, botMessage]}
         botTyping={false}
         openUrl={jest.fn()}
+        {...feedbackProps}
       />,
     )
     expect(queryByLabelText('chat:typing')).toBeNull()
@@ -158,6 +189,92 @@ describe('ChatConversation', () => {
       expect(avatar).toHaveAttribute('aria-label', expected.label)
       expect(avatar).toHaveStyle(`opacity: ${expected.opacity}`)
       expect(grandparent?.textContent).toMatch(expected.text)
+    })
+  })
+
+  describe('feedback', () => {
+    const positiveButtonName = 'feedback:chat.rating.positive'
+    const negativeButtonName = 'feedback:chat.rating.negative'
+    const commentPlaceholder = 'feedback:chat.placeholder'
+
+    it('should not display feedback if showFeedback is false', () => {
+      const { queryByRole } = render(testMessages2, false)
+      expect(queryByRole('button', { name: positiveButtonName })).toBeNull()
+      expect(queryByRole('button', { name: negativeButtonName })).toBeNull()
+    })
+
+    it('should send the rating right away when clicking a rating button', () => {
+      const { getByRole } = render(testMessages2, false, { showFeedback: true })
+
+      fireEvent.click(getByRole('button', { name: positiveButtonName }))
+      expect(onSubmitFeedback).toHaveBeenCalledTimes(1)
+      expect(onSubmitFeedback).toHaveBeenCalledWith(RATING_POSITIVE)
+
+      fireEvent.click(getByRole('button', { name: negativeButtonName }))
+      expect(onSubmitFeedback).toHaveBeenCalledTimes(2)
+      expect(onSubmitFeedback).toHaveBeenLastCalledWith(RATING_NEGATIVE)
+    })
+
+    it('should only display the text field for a negative rating', () => {
+      const { queryByPlaceholderText, rerender } = render(testMessages2, false, { showFeedback: true })
+      expect(queryByPlaceholderText(commentPlaceholder)).toBeNull()
+
+      rerender(
+        <ChatConversation
+          retrySend={retrySend}
+          messages={testMessages2}
+          botTyping={false}
+          openUrl={jest.fn()}
+          {...feedbackProps}
+          showFeedback
+          rating={RATING_POSITIVE}
+        />,
+      )
+      expect(queryByPlaceholderText(commentPlaceholder)).toBeNull()
+
+      rerender(
+        <ChatConversation
+          retrySend={retrySend}
+          messages={testMessages2}
+          botTyping={false}
+          openUrl={jest.fn()}
+          {...feedbackProps}
+          showFeedback
+          rating={RATING_NEGATIVE}
+        />,
+      )
+      expect(queryByPlaceholderText(commentPlaceholder)).toBeTruthy()
+    })
+
+    it('should send the comment together with the negative rating', () => {
+      const { getByRole } = render(testMessages2, false, {
+        showFeedback: true,
+        rating: RATING_NEGATIVE,
+        comment: 'Test comment',
+      })
+      fireEvent.click(getByRole('button', { name: 'feedback:give' }))
+      expect(onSubmitFeedback).toHaveBeenCalledWith(RATING_NEGATIVE, 'Test comment')
+    })
+
+    it('should not allow sending an empty comment', () => {
+      const { getByRole } = render(testMessages2, false, {
+        showFeedback: true,
+        rating: RATING_NEGATIVE,
+        comment: '   ',
+      })
+      expect(getByRole('button', { name: 'feedback:give' })).toBeDisabled()
+    })
+
+    it('should display the success alert after successfully sent feedback', () => {
+      const { getByText, queryByRole } = render(testMessages2, false, { sendingStatus: 'successful' })
+
+      expect(getByText('feedback:thanks.title')).toBeTruthy()
+      expect(queryByRole('button', { name: positiveButtonName })).toBeNull()
+    })
+
+    it('should display an error alert if sending failed', () => {
+      const { getByText } = render(testMessages2, false, { showFeedback: true, sendingStatus: 'failed' })
+      expect(getByText('error:unknownError')).toBeTruthy()
     })
   })
 })
