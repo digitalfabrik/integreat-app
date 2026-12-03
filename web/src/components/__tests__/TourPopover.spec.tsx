@@ -1,4 +1,3 @@
-import { PopoverContentProps } from '@reactour/tour'
 import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
@@ -22,9 +21,7 @@ describe('TourPopover', () => {
   })
 
   const renderPopover = (currentStep: number) =>
-    renderWithTheme(
-      <TourPopover {...({ steps, currentStep, setCurrentStep, setIsOpen } as unknown as PopoverContentProps)} />,
-    )
+    renderWithTheme(<TourPopover {...{ steps, currentStep, setCurrentStep, setIsOpen }} />)
 
   it('should render the content and the progress of the current step', () => {
     const { getByText, getByLabelText } = renderPopover(0)
@@ -62,6 +59,20 @@ describe('TourPopover', () => {
 
     expect(setCurrentStep).toHaveBeenCalledWith(steps.length)
     expect(setIsOpen).not.toHaveBeenCalled()
+  })
+
+  it('should focus the step content once the popover stopped moving', () => {
+    const { getByRole, getByText } = renderWithTheme(
+      <div className='reactour__popover' role='region'>
+        <TourPopover {...{ steps, currentStep: 0, setCurrentStep, setIsOpen }} />
+      </div>,
+    )
+
+    fireEvent.transitionEnd(getByText('common:actions.next'))
+    expect(getByRole('group')).not.toHaveFocus()
+
+    fireEvent.transitionEnd(getByRole('region'))
+    expect(getByRole('group')).toHaveFocus()
   })
 
   it('should close the tour and not offer it again', () => {
