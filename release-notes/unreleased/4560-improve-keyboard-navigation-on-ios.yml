@@ -1,0 +1,7 @@
+issue_key: 4560
+show_in_stores: true
+platforms:
+  - android
+  - ios
+en: Improved accessibility for keyboard navigation. The region search field is now easier to reach and the menu can be closed with the Escape key.
+de: Die Barrierefreiheit bei der Tastaturnavigation wurde verbessert. Das Suchfeld für Regionen ist jetzt leichter erreichbar und das Menü lässt sich mit der Escape-Taste schließen.

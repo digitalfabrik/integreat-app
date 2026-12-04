@@ -68,6 +68,7 @@ const Menu = ({
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key === 'Escape') {
+      event.preventDefault()
       event.stopPropagation()
     }
     if (event.key === 'Escape' || event.key === 'Tab') {
