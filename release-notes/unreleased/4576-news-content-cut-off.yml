@@ -1,0 +1,7 @@
+issue_key: 4576
+show_in_stores: true
+platforms:
+  - android
+  - ios
+en: Long news articles with images are no longer cut off at the end.
+de: Lange Nachrichten mit Bildern werden nicht mehr am Ende abgeschnitten.
