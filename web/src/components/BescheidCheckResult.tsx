@@ -12,11 +12,11 @@ import StepContent from '@mui/material/StepContent'
 import StepLabel from '@mui/material/StepLabel'
 import Stepper from '@mui/material/Stepper'
 import Typography from '@mui/material/Typography'
-import React, { ReactElement } from 'react'
+import React, { ReactElement, ReactNode } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 
 import { ACCEPTED_FILE_EXTENSION_NAMES, bescheidCheckName, formatDate, UNSUPPORTED_BESCHEID_TYPE } from 'shared'
-import { BescheidCheckResult as AnalysisResult } from 'shared/api'
+import { BescheidCheckResultType } from 'shared/api'
 
 import RemoteContent from './RemoteContent'
 import StatusBox from './base/StatusBox'
@@ -24,8 +24,31 @@ import StatusChip from './base/StatusChip'
 
 const NOT_RECOGNIZED_STEPS = ['tryAgain', 'counseling', 'keepBescheid'] as const
 
+type ResultOverviewProps = {
+  error: boolean
+  chips: ReactNode
+  title: string | null
+  children: ReactNode
+}
+
+const ResultOverview = ({ error, chips, title, children }: ResultOverviewProps): ReactElement => (
+  <StatusBox error={error}>
+    <Stack direction='row' sx={{ gap: 1, flexWrap: 'wrap' }}>
+      {chips}
+    </Stack>
+    <Stack sx={{ gap: 0.5 }}>
+      {title && (
+        <Typography variant='h4' component='h3'>
+          {title}
+        </Typography>
+      )}
+      {children}
+    </Stack>
+  </StatusBox>
+)
+
 type BescheidCheckResultProps = {
-  result: AnalysisResult
+  result: BescheidCheckResultType
   startNewAnalysis: () => void
 }
 
@@ -46,8 +69,7 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
   )
 
   if (recognized) {
-    const title = explanation?.title ?? topic
-    const deadlineLabel = deadline?.date
+    const deadlineLabel = deadline.date
       ? t($ => $.bescheidCheck.result.deadlineUntil, {
           date: formatDate(deadline.date, { locale: i18n.language, showYear: true }),
         })
@@ -58,33 +80,37 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
         <Typography variant='h4' component='h2'>
           {t($ => $.bescheidCheck.result.title)}
         </Typography>
-        <StatusBox error={false}>
-          <Stack direction='row' sx={{ gap: 1, flexWrap: 'wrap' }}>
-            <StatusChip
-              size='small'
-              color='success'
-              icon={<CheckIcon />}
-              label={t($ => $.bescheidCheck.result.documentTypeRecognized)}
-            />
-            {actionRequired && (
+        <ResultOverview
+          error={false}
+          title={explanation?.title ?? topic}
+          chips={
+            <>
               <StatusChip
                 size='small'
-                color='warning'
-                icon={<PriorityHighIcon />}
-                label={t($ => $.bescheidCheck.result.actionRequired)}
+                color='success'
+                icon={<CheckIcon />}
+                label={t($ => $.bescheidCheck.result.documentTypeRecognized)}
               />
-            )}
-            {deadline && <StatusChip size='small' color='error' icon={<AccessTimeIcon />} label={deadlineLabel} />}
-          </Stack>
-          <Stack sx={{ gap: 0.5 }}>
-            {title && (
-              <Typography variant='h4' component='h3'>
-                {title}
-              </Typography>
-            )}
-            <Typography variant='body2'>{t($ => $.bescheidCheck.result.description)}</Typography>
-          </Stack>
-        </StatusBox>
+              {actionRequired && (
+                <StatusChip
+                  size='small'
+                  color='warning'
+                  icon={<PriorityHighIcon />}
+                  label={t($ => $.bescheidCheck.result.actionRequired)}
+                />
+              )}
+              {(deadline.date || deadline.text) && (
+                <StatusChip size='small' color='error' icon={<AccessTimeIcon />} label={deadlineLabel} />
+              )}
+            </>
+          }>
+          {deadline.text && (
+            <Typography variant='body2'>
+              {t($ => $.bescheidCheck.result.deadline)}: <q dir='auto'>{deadline.text}</q>
+            </Typography>
+          )}
+          <Typography variant='body2'>{t($ => $.bescheidCheck.result.description)}</Typography>
+        </ResultOverview>
         {explanation && <RemoteContent html={explanation.content} />}
         <Alert severity='info'>
           <Trans ns='bescheidCheck' i18nKey={$ => $.bescheidCheck.disclaimer} values={{ name: bescheidCheckName }} />
@@ -96,23 +122,21 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
 
   return (
     <Stack sx={{ gap: 3 }}>
-      <StatusBox error>
-        <StatusChip
-          size='small'
-          color='error'
-          icon={<ErrorOutlineIcon />}
-          label={t($ => $.bescheidCheck.result.analysisFailed)}
-          sx={{ alignSelf: 'flex-start' }}
-        />
-        <Stack sx={{ gap: 0.5 }}>
-          <Typography variant='h4' component='h3'>
-            {t($ => $.bescheidCheck.result.notRecognized.title)}
-          </Typography>
-          <Typography variant='body2'>
-            {t($ => $.bescheidCheck.result.notRecognized.description, { name: bescheidCheckName })}
-          </Typography>
-        </Stack>
-      </StatusBox>
+      <ResultOverview
+        error
+        title={t($ => $.bescheidCheck.result.notRecognized.title)}
+        chips={
+          <StatusChip
+            size='small'
+            color='error'
+            icon={<ErrorOutlineIcon />}
+            label={t($ => $.bescheidCheck.result.analysisFailed)}
+          />
+        }>
+        <Typography variant='body2'>
+          {t($ => $.bescheidCheck.result.notRecognized.description, { name: bescheidCheckName })}
+        </Typography>
+      </ResultOverview>
       {explanation ? (
         <RemoteContent html={explanation.content} />
       ) : (

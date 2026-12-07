@@ -6,7 +6,7 @@ import {
   ANALYZE_BESCHEID_ENDPOINT_NAME,
   analyzeBescheid,
   BescheidCheckAnalysisError,
-  BescheidCheckResult,
+  BescheidCheckResultType,
   FetchError,
 } from 'shared/api'
 
@@ -20,12 +20,12 @@ jest.mock('shared/api', () => ({
 
 describe('BescheidCheckPage', () => {
   const file = new File(['content'], 'page1.pdf')
-  const pendingAnalysis = new Promise<BescheidCheckResult>(() => {})
-  const result: BescheidCheckResult = {
+  const pendingAnalysis = new Promise<BescheidCheckResultType>(() => {})
+  const result: BescheidCheckResultType = {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     topic: null,
     actionRequired: false,
-    deadline: null,
+    deadline: { date: null, text: null },
     explanation: null,
     counseling: null,
     pages: [{ pageNumber: 1, originalHtml: '<p>Bescheid</p>', translatedHtml: '<p>Decision</p>' }],

@@ -64,7 +64,7 @@ describe('analyzeBescheid', () => {
       classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
       topic: 'Ablehnung des Asylantrags',
       actionRequired: true,
-      deadline: { date: null },
+      deadline: { date: null, text: 'innerhalb von zwei Wochen nach Zustellung' },
       explanation: { title: 'Ablehnung', content: '<p>Explanation</p>', url: 'https://example.com/ablehnung' },
       counseling: {
         question: 'Where can I find General migration counseling?',
@@ -86,28 +86,24 @@ describe('analyzeBescheid', () => {
   })
 
   it('should map the deadline date and missing extracted data', async () => {
-    mockResponse([
-      event('result', { ...result, extracted_data: { deadline_detected: true, deadline_date: '2026-12-08' } }),
-    ])
+    mockResponse([event('result', { ...result, extracted_data: { deadline_date: '2026-12-08' } })])
     const { actionRequired, deadline } = await analyzeBescheid(params)
 
     expect(actionRequired).toBe(false)
-    expect(deadline?.date?.toISODate()).toBe('2026-12-08')
+    expect(deadline.date?.toISODate()).toBe('2026-12-08')
 
     mockResponse([event('result', { ...result, extracted_data: {} })])
 
     expect(await analyzeBescheid(params)).toEqual(
-      expect.objectContaining({ topic: null, actionRequired: false, deadline: null }),
+      expect.objectContaining({ topic: null, actionRequired: false, deadline: { date: null, text: null } }),
     )
   })
 
   it('should ignore an invalid deadline date', async () => {
     Settings.throwOnInvalid = true
-    mockResponse([
-      event('result', { ...result, extracted_data: { deadline_detected: true, deadline_date: '08.12.2026' } }),
-    ])
+    mockResponse([event('result', { ...result, extracted_data: { deadline_date: '08.12.2026' } })])
 
-    expect((await analyzeBescheid(params)).deadline).toEqual({ date: null })
+    expect((await analyzeBescheid(params)).deadline).toEqual({ date: null, text: null })
     Settings.throwOnInvalid = false
   })
 

@@ -1,6 +1,5 @@
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CheckIcon from '@mui/icons-material/Check'
-import Box from '@mui/material/Box'
 import Chip from '@mui/material/Chip'
 import Stack from '@mui/material/Stack'
 import { styled } from '@mui/material/styles'
@@ -67,20 +66,8 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
   }
 
   return (
-    <Layout
-      header={
-        <Box sx={{ displayPrint: 'none' }}>
-          <GeneralHeader languageCode={languageCode} />
-        </Box>
-      }
-      footer={
-        <Box sx={{ displayPrint: 'none' }}>
-          <Footer />
-        </Box>
-      }>
-      <Box sx={{ displayPrint: 'none' }}>
-        <BackButton key={showAnalysis.toString()} fallback={fallbackBackTo} />
-      </Box>
+    <Layout header={<GeneralHeader languageCode={languageCode} />} footer={<Footer />} printContentOnly>
+      <BackButton key={showAnalysis.toString()} fallback={fallbackBackTo} />
       <Row sx={{ marginBlock: mobile ? 2 : 3, flexWrap: 'wrap' }}>
         <H1 sx={{ typography: 'h4', marginBlock: 0 }}>{bescheidCheckName}</H1>
         <Row sx={{ flexWrap: 'wrap' }}>

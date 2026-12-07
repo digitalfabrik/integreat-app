@@ -3,18 +3,18 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { UNSUPPORTED_BESCHEID_TYPE } from 'shared'
-import { BescheidCheckResult as AnalysisResult } from 'shared/api'
+import { BescheidCheckResultType } from 'shared/api'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import BescheidCheckResult from '../BescheidCheckResult'
 
 describe('BescheidCheckResult', () => {
   const startNewAnalysis = jest.fn()
-  const result: AnalysisResult = {
+  const result: BescheidCheckResultType = {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     topic: 'Ablehnung des Asylantrags',
     actionRequired: true,
-    deadline: { date: null },
+    deadline: { date: null, text: 'innerhalb von zwei Wochen nach Zustellung' },
     explanation: {
       title: 'Ablehnung einfach',
       content: '<p>Dein Asylantrag wurde abgelehnt.</p>',
@@ -23,7 +23,7 @@ describe('BescheidCheckResult', () => {
     counseling: null,
     pages: [],
   }
-  const unsupportedResult: AnalysisResult = {
+  const unsupportedResult: BescheidCheckResultType = {
     ...result,
     classification: { ...result.classification, type: UNSUPPORTED_BESCHEID_TYPE },
     explanation: null,
@@ -33,7 +33,7 @@ describe('BescheidCheckResult', () => {
     jest.clearAllMocks()
   })
 
-  const renderResult = (analysisResult: AnalysisResult) =>
+  const renderResult = (analysisResult: BescheidCheckResultType) =>
     renderWithRouterAndTheme(<BescheidCheckResult result={analysisResult} startNewAnalysis={startNewAnalysis} />)
 
   it('should render the explanation of a recognized Bescheid', () => {
@@ -46,6 +46,7 @@ describe('BescheidCheckResult', () => {
     expect(getByText('Dein Asylantrag wurde abgelehnt.')).toBeTruthy()
     expect(getByText('bescheidCheck:result.actionRequired')).toBeTruthy()
     expect(getByText('bescheidCheck:result.deadline')).toBeTruthy()
+    expect(getByText('innerhalb von zwei Wochen nach Zustellung')).toBeTruthy()
     expect(queryByText('Ablehnung des Asylantrags')).toBeNull()
   })
 
@@ -56,13 +57,13 @@ describe('BescheidCheckResult', () => {
   })
 
   it('should show the deadline date if known', () => {
-    const { getByText } = renderResult({ ...result, deadline: { date: DateTime.fromISO('2026-12-08') } })
+    const { getByText } = renderResult({ ...result, deadline: { date: DateTime.fromISO('2026-12-08'), text: null } })
 
     expect(getByText(/bescheidCheck:result\.deadlineUntil/)).toBeTruthy()
   })
 
   it('should not show the action and deadline chips if nothing was extracted', () => {
-    const { queryByText } = renderResult({ ...result, actionRequired: false, deadline: null })
+    const { queryByText } = renderResult({ ...result, actionRequired: false, deadline: { date: null, text: null } })
 
     expect(queryByText('bescheidCheck:result.actionRequired')).toBeNull()
     expect(queryByText(/bescheidCheck:result\.deadline/)).toBeNull()

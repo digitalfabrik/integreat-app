@@ -15,23 +15,14 @@ export class BescheidCheckAnalysisError extends Error {}
 
 type BescheidCheckStage = (typeof ANALYSIS_STAGES)[keyof typeof ANALYSIS_STAGES]
 
-export type BescheidCheckResult = {
+export type BescheidCheckResultType = {
   classification: { type: string; confidence: number; reason: string }
   topic: string | null
   actionRequired: boolean
-  deadline: { date: DateTime | null } | null
+  deadline: { date: DateTime | null; text: string | null }
   explanation: { title: string; content: string; url: string } | null
   counseling: { question: string; counselingName: string; region: string } | null
   pages: { pageNumber: number; originalHtml: string; translatedHtml: string }[]
-}
-
-// The deadline date is extracted by AI and can be invalid, which would throw (throwOnInvalid) and fail the whole analysis
-const parseDeadlineDate = (deadlineDate: string | null | undefined): DateTime | null => {
-  try {
-    return parseDate(deadlineDate) ?? null
-  } catch (_) {
-    return null
-  }
 }
 
 const mapResult = ({
@@ -40,11 +31,11 @@ const mapResult = ({
   explanation,
   counseling,
   pages,
-}: JsonBescheidCheckResultType): BescheidCheckResult => ({
+}: JsonBescheidCheckResultType): BescheidCheckResultType => ({
   classification,
   topic: extractedData.topic ?? null,
   actionRequired: !!extractedData.required_action,
-  deadline: extractedData.deadline_detected ? { date: parseDeadlineDate(extractedData.deadline_date) } : null,
+  deadline: { date: parseDate(extractedData.deadline_date) ?? null, text: extractedData.deadline_text ?? null },
   explanation,
   counseling: counseling && {
     question: counseling.question,
@@ -59,11 +50,12 @@ const mapResult = ({
 })
 
 // Returns a signal that aborts as soon as the passed signal aborts or the timeout is reached.
+// Not using AbortSignal.any since it doesn't exist before iOS 17.4 and would throw there.
 const withTimeout = (signal: AbortSignal | undefined, timeout: number): AbortSignal => {
   const controller = new AbortController()
   const abort = () => controller.abort()
-  AbortSignal.timeout(timeout).addEventListener('abort', abort)
-  signal?.addEventListener('abort', abort)
+  AbortSignal.timeout(timeout).addEventListener('abort', abort, { signal: controller.signal })
+  signal?.addEventListener('abort', abort, { signal: controller.signal })
   return controller.signal
 }
 
@@ -81,7 +73,7 @@ const analyzeBescheid = async ({
   files,
   onStage,
   signal,
-}: AnalyzeBescheidParams): Promise<BescheidCheckResult> => {
+}: AnalyzeBescheidParams): Promise<BescheidCheckResultType> => {
   const url = `${BESCHEID_ENDPOINT_URL}/bescheidcheck/analyze/${languageCode}/`
   const body = new FormData()
   // The backend rejects files with the same name, e.g. image.jpg for every photo of the iOS camera

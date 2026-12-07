@@ -2,7 +2,7 @@ import Stack from '@mui/material/Stack'
 import React, { ReactElement, useEffect, useState } from 'react'
 
 import { BESCHEID_CHECK_ROUTE, BescheidCheckProgressStatus } from 'shared'
-import { analyzeBescheid, BescheidCheckResult as AnalysisResult } from 'shared/api'
+import { analyzeBescheid, BescheidCheckResultType } from 'shared/api'
 
 import { captureError } from '../utils/sentry'
 import BescheidCheckCounselingProfile from './BescheidCheckCounselingProfile'
@@ -25,7 +25,7 @@ const BescheidCheckAnalysis = ({
 }: BescheidCheckAnalysisProps): ReactElement => {
   const [status, setStatus] = useState<BescheidCheckProgressStatus>('uploading')
   const [error, setError] = useState<Error | null>(null)
-  const [result, setResult] = useState<AnalysisResult | null>(null)
+  const [result, setResult] = useState<BescheidCheckResultType | null>(null)
   const [showResult, setShowResult] = useState(false)
   const [attempt, setAttempt] = useState(0)
 
