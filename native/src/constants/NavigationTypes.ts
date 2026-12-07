@@ -133,7 +133,7 @@ export type RootRoutesParamsType = {
   [LANGUAGES_ROUTE]: {
     languages: LanguageModel[]
     availableLanguages: string[]
-    routeType?: FeedbackType
+    routeType: FeedbackType | null
     slug?: string
   }
   [PDF_VIEW_ROUTE]: {
@@ -145,9 +145,9 @@ export type RootRoutesParamsType = {
     shareUrl: string
   }
   [FEEDBACK_ROUTE]: RouteTitle & {
-    routeType: FeedbackType
+    routeType: FeedbackType | null
     language: string
-    regionCode: string
+    regionCode: string | null
     query?: string
     slug?: string
     rating?: Rating

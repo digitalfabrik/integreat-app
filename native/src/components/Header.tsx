@@ -118,14 +118,12 @@ const Header = ({
   }
 
   const navigateToFeedback = () => {
-    if (regionCode) {
-      navigation.navigate(FEEDBACK_ROUTE, {
-        routeType: route.name as FeedbackType,
-        language: languageCode,
-        regionCode,
-        slug: getSlugForRoute(),
-      })
-    }
+    navigation.navigate(FEEDBACK_ROUTE, {
+      routeType: route.name as FeedbackType,
+      language: languageCode,
+      regionCode,
+      slug: getSlugForRoute(),
+    })
   }
 
   const items = [
@@ -147,7 +145,7 @@ const Header = ({
   ]
 
   const menuItems = customMenuItems ?? [
-    ...(route.name !== NEWS_ROUTE && route.name !== SEARCH_ROUTE && route.name !== FEEDBACK_ROUTE && regionCode
+    ...(route.name !== NEWS_ROUTE && route.name !== SEARCH_ROUTE && route.name !== FEEDBACK_ROUTE
       ? [
           <HeaderMenuItem
             key='feedback'

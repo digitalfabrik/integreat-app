@@ -21,9 +21,9 @@ const Container = styled.View(({ theme }) => ({
 }))
 
 export type FeedbackContainerProps = {
-  routeType: FeedbackType
+  routeType: FeedbackType | null
   language: string
-  regionCode: string
+  regionCode: string | null
   query?: string
   slug?: string
   rating?: Rating
@@ -81,7 +81,6 @@ export const FeedbackContainer = ({
     return (
       <Container>
         <SearchFeedback
-          routeType={routeType}
           language={language}
           regionCode={regionCode}
           sendingStatus={sendingStatus}
