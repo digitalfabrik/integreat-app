@@ -23,7 +23,7 @@ class Config {
   // See https://wiki.tuerantuer.org/integreat-languages and https://iso639-3.sil.org/code_tables/639/data
   supportedLanguages: SupportedLanguagesType = {
     am: {
-      name: 'ኣማርኛ',
+      name: 'አማርኛ',
       rtl: false,
     },
     ar: {
@@ -36,7 +36,7 @@ class Config {
       rtl: false,
     },
     bs: {
-      name: 'bosanski',
+      name: 'Bosanski',
       rtl: false,
     },
     ckb: {
@@ -45,7 +45,7 @@ class Config {
       additionalFont: 'noto-sans-arabic',
     },
     cs: {
-      name: 'čeština',
+      name: 'Čeština',
       rtl: false,
     },
     da: {
@@ -57,7 +57,7 @@ class Config {
       rtl: false,
     },
     el: {
-      name: 'Ελληνικα',
+      name: 'Ελληνικά',
       rtl: false,
     },
     en: {
@@ -69,7 +69,7 @@ class Config {
       rtl: false,
     },
     fi: {
-      name: 'suomi',
+      name: 'Suomi',
       rtl: false,
     },
     fr: {
@@ -81,7 +81,7 @@ class Config {
       rtl: false,
     },
     hi: {
-      name: '(हिन्दी)',
+      name: 'हिन्दी',
       rtl: false,
     },
     hr: {
@@ -93,11 +93,11 @@ class Config {
       rtl: false,
     },
     hy: {
-      name: 'հայերեն',
+      name: 'Հայերեն',
       rtl: false,
     },
     id: {
-      name: 'Bahasa Indonesia',
+      name: 'Indonesia',
       rtl: false,
     },
     it: {
@@ -105,7 +105,7 @@ class Config {
       rtl: false,
     },
     ka: {
-      name: 'ქართული ენა',
+      name: 'ქართული',
       rtl: false,
       additionalFont: 'noto-sans-georgian',
     },
@@ -114,7 +114,7 @@ class Config {
       rtl: false,
     },
     mk: {
-      name: 'македонски',
+      name: 'Македонски',
       rtl: false,
     },
     nl: {
@@ -122,7 +122,7 @@ class Config {
       rtl: false,
     },
     om: {
-      name: 'Afaan Oromoo',
+      name: 'Oromoo',
       rtl: false,
     },
     pes: {
@@ -152,7 +152,7 @@ class Config {
       rtl: false,
     },
     rom: {
-      name: 'Romani čhib',
+      name: 'Romani',
       rtl: false,
     },
     ru: {
@@ -164,7 +164,7 @@ class Config {
       rtl: false,
     },
     so: {
-      name: 'Af Soomaali',
+      name: 'Soomaali',
       rtl: false,
     },
     sq: {
@@ -172,7 +172,7 @@ class Config {
       rtl: false,
     },
     'sr-Cyrl': {
-      name: 'српски',
+      name: 'Српски',
       rtl: false,
     },
     'sr-Latn': {
@@ -184,7 +184,7 @@ class Config {
       rtl: false,
     },
     th: {
-      name: 'ภาษาไทย',
+      name: 'ไทย',
       rtl: false,
     },
     ti: {
@@ -205,11 +205,11 @@ class Config {
       additionalFont: 'noto-sans-arabic',
     },
     vi: {
-      name: 'tiếng Việt',
+      name: 'Tiếng Việt',
       rtl: false,
     },
     wo: {
-      name: 'Wolof làkk',
+      name: 'Wolof',
       rtl: false,
     },
     'zh-CN': {
