@@ -1,0 +1,18 @@
+{
+  "common": {
+    "meta": {
+      "description": "{{appName}} sa njuumal dijitaal la bu jóge ci Maltesers. Fii dinga fi gise xibaari gox bi, xew-xew yi ak digle yi jóge ci sa kureel. Lu bees te sax ci sa làkk!"
+    }
+  },
+  "events": {
+    "title": "Xew-xew yi",
+    "error": {
+      "notFound": "Gisul xew-xew bii.",
+      "nothingFound": "Gisul benn xew-xew."
+    },
+    "export": {
+      "thisRecurrence": "Xew-xew bii rekk",
+      "allRecurrences": "Bii ak xew-xew yi di ñëw yépp"
+    }
+  }
+}

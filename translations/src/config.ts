@@ -208,6 +208,10 @@ class Config {
       name: 'tiếng Việt',
       rtl: false,
     },
+    wo: {
+      name: 'Wolof làkk',
+      rtl: false,
+    },
     'zh-CN': {
       name: '简体中文',
       rtl: false,

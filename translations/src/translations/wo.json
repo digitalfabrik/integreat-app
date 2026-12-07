@@ -1,0 +1,574 @@
+{
+  "about": {
+    "legal": "Yoon",
+    "imprint": "Kàddug kilaytéef",
+    "accessibility": "Jàppalante",
+    "aboutUs": "Li jëm ci nun",
+    "openSource": {
+      "title": "Open source (kod bu ubbeeku)",
+      "licenses": {
+        "title": "Lisans yu open source",
+        "version": "Wàll: {{version}}",
+        "license": "Lisans: {{license}}"
+      },
+      "sourceCode": "{{appName}} porogaraamu open source la. Mbooleem kodi porogaraam bi yepp ubbeeku nañu leen ci mbooloo ci <Link>GitHub</Link> ci ndigalal lisans bu MIT.",
+      "sbom": "Dencukaay bu mbooleem wàll yi ñu jële ci yeneen këru ligeeyukaay mi ngi ci <Link>Limu wàll yi (SBoM)</Link>."
+    }
+  },
+  "bescheidCheck": {
+    "shortDescription": "Dégg dogalu njiit yi",
+    "description": "Yebal ab Bescheid walla dogalu BAMF ngir ñu leeralal la ko.",
+    "introduction": "Yebal sa Bescheid ngir xam li muy tekki. Xarala bu xereñ (AI) dina la jàppale ci xàmmee ak tekki Bescheid bi. Leerante yi, ay njiiti xam-xam ñoo ko bind. Dinañu la won itam yoon yi nga wara tekki ak bérab yi la mën a jox ndimbal.",
+    "expertExplanations": "Leeral yu bawoo ci njiiti xam-xam",
+    "upload": {
+      "title": "Yebal Bescheid",
+      "dragTitle": "Dajal sa Bescheid ci bii bérab",
+      "limits": "1 Bescheid · ba ci {{maxFiles}} xët",
+      "hint": "Fexél ba xët yépp leer nàññ te bokk ci wenn Bescheid bi. Formaa yi: {{formats, list}}",
+      "takePhoto": "Nataal",
+      "selectFiles": "Tànn dencukaay yi",
+      "addPages": "Yokk yeneen xët",
+      "yourFiles": "Say dencukaay:",
+      "errors": {
+        "unsupportedType": "Formaa bi ñu nanguwul: {{fileNames}}. Formaa yi ñu nangu ñooy {{formats, list}}.",
+        "tooLarge": "Dencukaay bi dafa réy lool: {{fileNames}}. Dencukaay bu ci nekk warul romb {{maxSize}} MB.",
+        "duplicate": "Dugg na ba noppi: {{fileNames}}.",
+        "tooMany": "Mën nga yokk ba ci {{maxFiles}} dencukaay. Li duggul: {{fileNames}}."
+      }
+    },
+    "submit": "Xoolaat Bescheid bi",
+    "privacy": "Jàng naa <Link>sartu sutura bi</Link> te dëppoo naa ci ngir ñu saytu sama kayit bi ci cémb bi. Sa kayit bi dañu koy jëfandikoo rekk ngir cémb bi te dunu ko denc ba fàww.",
+    "disclaimer": "<strong>Karmat</strong> Leerante yi nit ñoo ko bind. Xarala bu xereñ (AI) bi dafay jàppale rekk ci xàmmee Bescheid bi. {{name}} du wuutul ndimbalu sariya bu xam-xam.",
+    "progress": {
+      "title": {
+        "analyzing": "Ñi ngi saytu sa Bescheid..",
+        "done": "Sa cémb pare na"
+      },
+      "description": {
+        "analyzing": "Ñi ngi jàng sa Bescheid, xàmmee xeetu kayit bi tey waajal leerante bi. Mën na jël tuuti diir.",
+        "done": "Saytu nañu sa Bescheid. Mën nga xool li ci juddoo léegi."
+      },
+      "step": "Téego {{step}}/{{total}}",
+      "steps": {
+        "uploading": "Yebal kayit bi",
+        "scanning": "Jàng kayit bi",
+        "translating": "Tekki kayit bi",
+        "evaluating": "Saytu kayit bi",
+        "preparing": "Waajal tontu bi",
+        "done": "Cémb bi jeex na"
+      },
+      "showResult": "Wonel li ci juddoo",
+      "startNewAnalysis": "Tàmbalee cémb bu bees",
+      "failed": "Mënuloon a saytu sa Bescheid bi. Jéemalal ci kaw."
+    },
+    "counselingProfile": {
+      "title": "Xibaar yu dul dampa ngir bérabi ndimbal",
+      "description": "Bii xibaar dina nu jàppale ngir won la bérabi ndimbal yu la gën a jaadu ci kanam. Laaj yépp ay coppite lañu (du dampa).",
+      "privacy": "<strong>Sutura:</strong> Say xibaar ci sa masin rekk lañu koy ligeeye. Dunu ko denc te dunu ko jox kenn.",
+      "placeholder": "Tànnal",
+      "hint": "Mën nga joxee bii xibaar ci kanam itam.",
+      "submit": "Dëggal",
+      "applied": "Say xibaar dëggal nañu leen.",
+      "residenceStatus": {
+        "label": "Melo ci biir réew mi",
+        "options": {
+          "noResidenceTitle": "Amul kayit / Sañ-sañu dëkk / Nangu dëkk",
+          "residenceTitle": "Kayitu dëkk / Kayitu dëkk bu sax",
+          "germanCitizenship": "Askanu Almaañ"
+        }
+      },
+      "age": {
+        "label": "At",
+        "options": {
+          "under18": "Lu néew ci 18 at",
+          "from18To25": "18 ba 25",
+          "from26": "26 at ak lu ko ëpp"
+        }
+      },
+      "region": {
+        "label": "Bérab"
+      }
+    },
+    "result": {
+      "title": "Saytu nanu sa Bescheid"
+    }
+  },
+  "categories": {
+    "title": "Xibaari gox bi",
+    "titleShort": "Xibaar",
+    "organization": {
+      "title": "Kómpinasiyoŋu xët wii ci {{organization}} lañu jógé.",
+      "description": "Mën nga am yeneen xibaar ci mbiru {{organization}} ci <Link>{{domain}}</Link>."
+    },
+    "pdf": {
+      "create": "Defar PDF",
+      "disabled": "Defar PDF mëntul nekk léegi ci làkk wii."
+    }
+  },
+  "chat": {
+    "subtitle": "Sa ndimbalu dijitaal ngir cëñ",
+    "description": "Amal xibaar ci dundug bés bu nekk, sarwiis yi ak ndimbal yi ci Almaañ.",
+    "bot": "Chatbot",
+    "consultant": "Kënsëltã",
+    "typing": "Mangi bind…",
+    "askChat": "Laajal {{name}}",
+    "askQuestion": "Laajal laaj",
+    "highlight": {
+      "title": "Salam!",
+      "description": "Man la <strong>{{name}}</strong>, sa ndimbalu dijitaal ngir cëñ. Tàyyéel laaj ma sa laaj."
+    },
+    "startNew": {
+      "title": "Tambali waxiin bu yees",
+      "description": "Ndax dëgg-dëgg bëgg nga tambali waxiin bu yees? Liy dundu léegi ci waxiin bi dina réer."
+    },
+    "unread_one": "1 bataaxal buñ jangul",
+    "unread_two": "{{count}} bataaxali waxiin yuñ jangul",
+    "unread_few": "{{count}} bataaxali waxiin yuñ jangul",
+    "unread_many": "{{count}} bataaxali waxiin yuñ jangul",
+    "unread_other": "{{count}} bataaxali waxiin yuñ jangul"
+  },
+  "common": {
+    "actions": {
+      "back": "Dellu ginnaaw",
+      "cancel": "Neenal",
+      "clearInput": "Fomp li ngay dugal",
+      "close": "Tëj",
+      "copy": "Duppi",
+      "minimize": "Wàññi",
+      "next": "Li ci tegu",
+      "ok": "Waaw",
+      "open": "Ubbi",
+      "openName": "Ubbi {{name}}",
+      "previous": "Li weesu",
+      "remove": "Dindi",
+      "send": "Yónnee",
+      "skip": "Rëcc",
+      "view": "Xool",
+      "openExternal": "Ubbi ci biti",
+      "goToPage": "Dem ci xët {{number}}",
+      "showMore": "Wone leneen",
+      "showLess": "Waññi li ngay wone",
+      "showFilters": "Wone tànneef yi",
+      "hideFilters": "Nëbb tànneef yi"
+    },
+    "a11y": {
+      "skipToContent": "Jàll ca ëmbit ba"
+    },
+    "state": {
+      "copied": "Duppinañu ko",
+      "updatedAt": "Yeesal gu mujj: {{date}}",
+      "loading": "Mangi yeb...",
+      "optional": "du lu manuta ñakk",
+      "enabled": "takk na",
+      "disabled": "fay na",
+      "new": "lu bees"
+    },
+    "labels": {
+      "description": "Faramfacce",
+      "menu": "Njël / Njëlbéen",
+      "getOnPlayStore": "JËLI KO — Ci Google Play Store",
+      "assistant": {
+        "title": "Ndimbalu Dijitaal",
+        "description": "Nan lañu la mën a jàppalee tey?"
+      },
+      "beta": "Beta",
+      "aiSupported": "Jàppalewu ak Xel mu Faŋŋ (IA)"
+    },
+    "meta": {
+      "description": "{{appName}} mooy sa gindikaayu dijitaal ngir dund ci Almaañ. Gisal xibaari gox bi, xéw-xéw yi ak ndigal yi. Yeesal na saa su ne te am na ci sa làkk."
+    },
+    "privacy": {
+      "title": "Càllaley kumpa",
+      "confirmation": "Jàng naa <Link>càllaley kumpa gi</Link> te nangu naa liggéey ak denc sama njoxe.",
+      "required": "Nanguwol càllaley kumpa gi, ngir yàlla."
+    },
+    "contacts": {
+      "title": "Jokkoo yi",
+      "address": {
+        "title": "Màkkaan",
+        "copy": "Duppi màkkaan bi"
+      },
+      "phone": {
+        "title": "Limu telefon",
+        "mobile": "Limu portabal"
+      },
+      "email": "Imeel",
+      "website": "Dalu web"
+    }
+  },
+  "error": {
+    "title": "Njuumte",
+    "noSuitableAppInstalled": "Amul benn aplikasioŋ bu baax bu ñu ciy samp.",
+    "forbidden": "Amuloor sañ-sañu dugg ci gox bii.",
+    "networkConnectionFailed": "Jokkoo bi ak sarwëer bi baaxul.",
+    "networkRequestFailed": "Liggéeyu laaj bi mënul am.",
+    "responseMappingFailed": "Am na njuumte ci jëfëlanteg tontu sarwëer bi.",
+    "rateLimited": "Yónnee nga laaj yu ëpp. Dimbalil te yaakaandi.",
+    "rateLimitedRetry": "Laaj yi dañoo bare léegi lool. Ëmbit bi dina yebuwat ci boppam.",
+    "seconds": "{{seconds}} s",
+    "pageNotFound": "Gisul xët wii",
+    "nothingFound": "Gisul dara.",
+    "permissionRequired": "Sañ-sañ la laaj",
+    "unknownError": "Am na njuumte lu kenn xamul li ko waral.",
+    "tryAgain": "Jéematel"
+  },
+  "events": {
+    "title": "Xéw-xéw yi",
+    "onlineMeeting": "Ndaaje ci biir internet",
+    "error": {
+      "notFound": "Gisul xéw-xéw bii.",
+      "nothingFound": "Amul benn xéw-xéw bu ñu gis."
+    },
+    "recurrence": {
+      "recurring": "lu koy délsiwat",
+      "furtherDates": "Yeneen bés",
+      "untilDate": "ba {{date}}"
+    },
+    "dateGroups": {
+      "today": "Tey",
+      "tomorrow": "Suba",
+      "nextDays": "Bi {{days}}i fan di ñëw",
+      "further": "Yeneen"
+    },
+    "export": {
+      "download": "Yóbbale",
+      "addToCalendar": "Yokk ci arminaat bi",
+      "added": "Yokk nañu ko ci arminaat bi",
+      "calendar": "Arminaat",
+      "thisRecurrence": "Xew-xew bii rekk",
+      "allRecurrences": "Bii ak mbooleem xew-xew yi di ñëw",
+      "error": {
+        "forbidden": "Dañu bañ nga dugg ci arminaat bi.",
+        "nothingFound": "Amul arminaat bu dëppoo"
+      }
+    },
+    "filter": {
+      "selectStart": "Tànnal bés bi muy tàmblee ci arminaat bi",
+      "selectEnd": "Tànnal bés bi muy jexee ci arminaat bi",
+      "from": "dale ko",
+      "to": "ba",
+      "reset": "Delloo mbir mi fa mu nekkoon: {{filter}}",
+      "error": {
+        "invalidDate": "Bés bi baaxul",
+        "endBeforeStart": "Bés bi muy tàmblee dafa war a jiitu bés bi muy jexee."
+      }
+    }
+  },
+  "feedback": {
+    "title": "Xalaat",
+    "give": "Joxe sa xalaat",
+    "description": "Tànnal ab natt walla nga bind sa xalaat.",
+    "comment": {
+      "title": "Kómentéer",
+      "description": "Bokk nu sa xalaat! Xalaat yu rafet ak yi rafetul yépp lañuy nangu, ndax daf ñuy dimbali nu gën a yeelexal {{appName}}."
+    },
+    "contactEmail": "Imeer ngir yeneen laaj",
+    "required": "Bokk nu sa xalaat ci tànn ab taxawaay walla bind benn kómentéer ngir yónnee sa xalaat.",
+    "rating": {
+      "useful": "Am na njariñ",
+      "notUseful": "Amul njariñ"
+    },
+    "thanks": {
+      "title": "Jërëjëf lool ci sa xalaat.",
+      "description": "Sa xalaat yónnee nañu ko bu baax.",
+      "addDetails": "Ndax bëgg nga yokk yeneen leeral?"
+    },
+    "search": {
+      "informationNotFound": "Gisoo li nga doon wër?",
+      "wantedInformation": "Ban xibaar moo des?",
+      "informationMissing": "Ndax am na xibaar bu manke?",
+      "searchTermDescription": "Gisuñu benn njariñ ngir baat bii:",
+      "helpToImprove": "Dimbali nu ci gën a yeelexal {{appName}}.",
+      "informUs": "Xamal nu",
+      "tryOptions": "Jéemal:",
+      "options": {
+        "useSearchTerm": "wër beneen baat walla waxiin",
+        "useSingleWord": "wër benn baat rekk",
+        "askChat": "laaj sa laaj tegu ko ci <Link>{{name}}</Link>"
+      },
+      "noResultsInUserLanguage": "Baal nu, gisuñu benn njariñ bu mel nii ci sa làkk.",
+      "noResultsInUserAndSourceLanguage": "Baal nu, gisuñu benn njariñ bu mel nii ci sa làkk walla ci Almaŋ."
+    }
+  },
+  "intro": {
+    "welcome": {
+      "title": "Dalal jàmm ci {{appName}}",
+      "description": "Ci {{appName}}, dinga gis tontu ak digle ci sa làkku ndey. Misaal: Fan laa man a gise ndimbal? Kañ laa man a liggéey?"
+    },
+    "slides": {
+      "search": {
+        "title": "Wër bu yomb",
+        "description": "Mën nga gaaw a gis xibaar yi dëggu jaare ko ci wër bi nekk ci kaw ci loxo ndeyjoor ci menii bi."
+      },
+      "languageChange": {
+        "description": "Mën nga soppi làkku {{appName}} ci menii bi nekk ci kaw."
+      },
+      "places": {
+        "title": "Pexe yi ci sa wet",
+        "description": "Ci karte bi, mën nga fee gis bérab yi ci sa wet, misaal bérab yi ñuy jàngalee làkk."
+      },
+      "offline": {
+        "title": "Mën na dox itam te amul internet",
+        "description": "Amoo internet saa su nekk? Kenn du ca jaaxle. Mën nga jëfandikoo {{appName}} doonte amul internet."
+      },
+      "news": {
+        "title": "Xibaar yu yees yi",
+        "description": "Lu bees ci sa gox? Seet ko ci {{appName}}."
+      }
+    }
+  },
+  "ios": {
+    "NSPhotoLibraryAddUsageDescription": "{{appName}} bëgg na denc nataal yi ci sa téere-nataal.",
+    "NSLocationWhenInUseUsageDescription": "{{appName}} bëgg na jëfandikoo sa berab ngir seet gox yi la gën a jege.",
+    "NSLocationAlwaysAndWhenInUseUsageDescription": "{{appName}} bëgg na jëfandikoo sa berab ngir seet gox yi la gën a jege.",
+    "NSCalendarsUsageDescription": "{{appName}} bëgg na dugg ci arminaat bi ngir yokk ci xew-xew yi.",
+    "NSCalendarsFullAccessUsageDescription": "{{appName}} bëgg na dugg ci arminaat bi ngir yokk ci xew-xew yi."
+  },
+  "languages": {
+    "change": "Soppi làkk",
+    "changed": "Làkk bi soppiku na def {{languageName}}",
+    "search": "Seet làkk",
+    "error": {
+      "noTranslation": "Amul tekki bu fi nekk",
+      "notFound": {
+        "title": "Gisul làkk bi",
+        "question": "Gisoo làkk bi?",
+        "description": "Xët wii xalaasagul ci làkk yépp. Ñungi ci liggéey ngir yokk làkk yi. Mën nga laaj sa làkk jaarale ko ci <Link>sa xalaat</Link>."
+      }
+    }
+  },
+  "malteHelpForm": {
+    "supportNote": "Bëgg nañu nga yëg sa bopp ci kaaraange ak ndimbal bu fekkee am nga jafe-jafe walla laaj. Formileeru jokkoo bii dina la may nga mën a jokkoo ak nit. Mën nga leeral lu sa laaj di laaj te tànn ci anam yu bari ngir jokkoo.",
+    "securityNote": "Sa kaaraange moo ñooyal suñu xol. Sa mbóot dinañu ko sutural ngir sa mbóot du fees mukk.",
+    "name": "Sant, tur",
+    "roomNumber": "Nimoroo néeg",
+    "howToBeContacted": "Nii laa bëgg ñu jokkoo ak man:",
+    "eMail": "Jaarale ko ci Imeel",
+    "telephone": "Jaarale ko ci telefon",
+    "telephoneNumber": "Nimoroo telefon",
+    "personally": "Ci sa bopp",
+    "contactPerson": "Nit ki ngay jokkoowal:",
+    "contactPersonAnyGender": "Góor walla jigéen, ajuwul ci nit kiy jokkoo",
+    "contactPersonGenderFemale": "Dama bëgg jigéen jokkoo ak man",
+    "contactPersonGenderMale": "Dama bëgg góor jokkoo ak man",
+    "contactReason": "Sa laaj:",
+    "maxCharacters": "Bu ëpp {{numberOfCharacters}} araf",
+    "responseHint": "Mën na leen laaj ay fan yu liggéey bala nga am tontu. Dinañu def luñu mën ngir toppatoo sa laaj bu gaaw.",
+    "submit": "Yónnee formileer bi",
+    "submitSuccessful": "Formileer bi yónneeku na bu baax",
+    "submitFailed": "Formileer bi mënu la yónneeku",
+    "submitFailedReasoning": "Su la nexee, xoolal bu baax sa jokkoo ak internet te jéemaat.",
+    "invalidEmailAddress": "Màkkaanum imeel bi nga duggal baaxul."
+  },
+  "news": {
+    "title": "Xibaar",
+    "sources": {
+      "all": "Xibaar yépp",
+      "local": "Xibaari gox bi",
+      "national": "Xibaari réew mi",
+      "allShort": "Yépp",
+      "localShort": "Gox",
+      "nationalShort": "Réew"
+    },
+    "error": {
+      "notFound": "Gisul xibaar bii.",
+      "nothingFound": "Gisul benn xibaar."
+    }
+  },
+  "places": {
+    "title": "Kàrt",
+    "accessible": "Mën nañu fa dugg",
+    "notAccessible": "Mënuñu fa dugg",
+    "error": {
+      "notFound": "Gisul berab bii.",
+      "nothingFound": "Gisul benn barab."
+    },
+    "distance": "Diggante {{distance}} km",
+    "multiPlaceCount": {
+      "address_two": "{{count}} Barab ngir màkkaan bii",
+      "address_few": "{{count}} Barab ngir màkkaan bii",
+      "address_many": "{{count}} Barab ngir màkkaan bii",
+      "address_other": "{{count}} Barab ngir màkkaan bii"
+    },
+    "zoom": {
+      "in": "Gëna yaatal",
+      "out": "Wàññi yaatuway"
+    },
+    "filter": {
+      "adjust": "Tànn barab yi",
+      "onlyOpen": "Wone rek barab yi ubbeeku leegi",
+      "categories": "Wàll yi",
+      "alphabet": "A-Z",
+      "show_zero": "Wone 0 barab",
+      "show_one": "Wone 1 barab",
+      "show_two": "Wone {{count}} barab",
+      "show_few": "Wone {{count}} barab",
+      "show_many": "Wone {{count}} barab",
+      "show_other": "Wone {{count}} barab",
+      "placeCount_zero": "0 barab",
+      "placeCount_one": "1 barab",
+      "placeCount_two": "{{count}} barab",
+      "placeCount_few": "{{count}} barab",
+      "placeCount_many": "{{count}} barab",
+      "placeCount_other": "{{count}} barab"
+    },
+    "hours": {
+      "title": "Waxtuw ubbite",
+      "allDay": "Bépp waxtu ci bés bi",
+      "open": "ubbeeku na",
+      "closed": "tëju na",
+      "temporarilyClosed": "tëj na ngir ab diir",
+      "appointment": {
+        "required": "Daje bi dafa laaj tëral ab waxtu",
+        "make": {
+          "title": "Tëralal ab daje",
+          "description": "Tëralal ab daje jaare ko ci <Link>dalub web bi</Link> walla ci telefon."
+        }
+      }
+    },
+    "weekdays": {
+      "montag": "Altine",
+      "dienstag": "Talaata",
+      "mittwoch": "Àlarba",
+      "donnerstag": "Alxames",
+      "freitag": "Àjjuma",
+      "samstag": "Gaawu",
+      "sonntag": "Diboor"
+    }
+  },
+  "regions": {
+    "title": "Diiwaan yi",
+    "welcome": {
+      "title": "Dalal jàmm ci {{appName}}.",
+      "description": "Sa gindikaay bu dijitaal ngir bépp xibaar boo soxla. Tànnal sa diiwaan."
+    },
+    "change": "Soppil sa diiwaan",
+    "notFound": "Gisul diiwaan bii.",
+    "search": {
+      "region": "Wër diiwaan",
+      "description": "Tànnal sa diiwaan walla diiwaan bi gëna màgg te gëna jege, misal: {{exampleRegion}}"
+    },
+    "nearby": {
+      "nothingFound": "Amul diiwaan bu jege.",
+      "refresh": "Yeesalal diiwaan yi jege"
+    }
+  },
+  "search": {
+    "title": "Wër",
+    "searchContent": "Wër ëmbiit",
+    "viewResult": "Xool njariñul seet gi",
+    "resultCount_zero": "0 njariñul seet",
+    "resultCount_one": "1 njariñul seet",
+    "resultCount_two": "{{count}} njariñi seet",
+    "resultCount_few": "{{count}} njariñi seet",
+    "resultCount_many": "{{count}} njariñi seet",
+    "resultCount_other": "{{count}} njariñi seet"
+  },
+  "settings": {
+    "title": "Tànneef yi",
+    "error": {
+      "save": "Mënul denc tànneef yi"
+    },
+    "sentry": {
+      "title": "Dóorug sàkkanu jëfekaay bi",
+      "description": "Gën a defar {{appName}} jaare ko ci yónnee lu yàqu ci anam bu tựomatik"
+    },
+    "pushNotifications": {
+      "title": "Yëgle push yi",
+      "description": "Jot yëgle push ngir xibaar yu mujj yu sa gox"
+    },
+    "contrast": {
+      "title": "Leer gu kawe (beta)",
+      "description": "Anamu leer gu kawe dafay gën a yombal jàng mi"
+    },
+    "externalSources": {
+      "title": "Gisiin yu biti",
+      "descriptionShort": "Waxal ban gisiin yu biti lañu may.",
+      "description": "Mën nga nangu dëggal ngir wone ëmbit yi jóge ci beneen jëfekaay. Mën nga folli sa dëggal fi lépp lu mëna xew.",
+      "source": "May ëmbit yi jóge ci {{source}}",
+      "optIn": "Nangu naa ñu wone ma ëmbit yi jóge ci gisiin wii ci biti.",
+      "allowed": "Wàll wii dafa ëmb mbir yu jóge ci gisiin wii ci biti. Mën nga tëj ëmbit yooyu ci tànneef yi.",
+      "blocked": "Ëmbit yi jóge ci gisiin wii ci biti dañu leen tëj. Mën nga may gisiin wii ci tànneef yi.",
+      "nothingFound": "Amul benn gisiin ci biti bu fi nekk."
+    }
+  },
+  "share": {
+    "title": "Séddoo",
+    "message": "Gis naa léegi: {{message}}",
+    "copyLink": "Duppil lëkkale bi",
+    "qr": {
+      "label": "Kood QR",
+      "title": "Séddoo jaare ko ci kood QR",
+      "description": "Séddoo xët wii ci anam bu yomb tey skaan kood QR bi ci beneen jëfekaay."
+    }
+  },
+  "suggestToRegion": {
+    "title": "Tàllal {{appName}} sa gox",
+    "description": "Xalaatu jëfekaay bii di Integreat dëgër na ci yaw te yaakaar nga ne sa dëkk, sa wàll walla sa gox mën na jariñu ci fajuwaay bii di numërik? Su dee noonu la, mën nga tàmbali lenn léegi ci bii bérab.",
+    "regionNotFoundCta": "Gisuloo sa gox? Defal léegi lenn!",
+    "whatToDo": "Lii nga mëna def:",
+    "steps": {
+      "getEmail": "Jëlal màkkaan imeel bu sa gox",
+      "copyText": "Duppil mbind mii",
+      "fillPlaceholders": "Dekkallal bérab yu bëgg a fees [ ] yi ak sa xibaar yi",
+      "send": "Yónneel imeel bi sa gox"
+    }
+  },
+  "tour": {
+    "title": "Gis-gis ci jëfekaay bi",
+    "welcome": "Gis-gis bu gàtt bii dina la wone jëf yu ëpp solo yi ci jëfekaay bi.",
+    "start": "Tàmbali gisuwaay bi",
+    "progress": "Tolluwaay {{current}} ci {{total}}",
+    "regionChange": {
+      "description": "Tànnal fi sa <strong>gox</strong> ngir gis xibaar yu gox bi."
+    },
+    "navigation": {
+      "title": "Joow",
+      "description": "Soppil diggante {{- navigationItems, list}} fi."
+    },
+    "categories": {
+      "title": "Gis kallaama yi",
+      "description": "Gisal xibaar ci wàll yu melni <strong>Dëkkuwaay</strong>, <strong>Njàng</strong>, <strong>Liggéey</strong> ak yeneen."
+    },
+    "searchAndLanguage": {
+      "title": "Seet ak làkk",
+      "description": "<strong>Seet</strong> xibaari gox bi, xew-xew yi ak bérab yi walla soppi <strong>làkk</strong> wi."
+    },
+    "menu": {
+      "title": "Jëf yu ci dolliku",
+      "description": "Jëfandiko fi yeneen jëf yu melni <strong>$t(categories:pdf.create)</strong>, <strong>$t(tts:title)</strong>, <strong>$t(share:title)</strong> ak <strong>{{additionalFeature}}</strong>."
+    },
+    "chat": {
+      "description": "Làmbal fi say laaj te am ay tontu yu baax ci lu gaaw."
+    },
+    "finish": {
+      "title": "Pare na!",
+      "description": "Léegi xam nga man-man yi gën a am solo. Jàmm ak {{appName}}!"
+    }
+  },
+  "tts": {
+    "title": "Jàng ko mu leer",
+    "pause": "Taxawal ndànk",
+    "play": "Tambali",
+    "error": {
+      "languageNotSupported": "Làmmiñ gi baaxul ci lii.",
+      "nothingToRead": {
+        "title": "Amul lenn lu nu mëna jàng",
+        "description": "Amul lenn lu nu mëna jàng ci xët wii."
+      },
+      "noVoices": {
+        "title": "Amul benn baat bu nu samp",
+        "description": "Gisunu benn baat. Ngir jëfandikoo jàng mu leer mi, faaw nga samp ab baat. Saytul ndigal yi jëm ci sa nosteg doxalin ci suuf."
+      }
+    }
+  },
+  "userLocation": {
+    "nearby": "Fimu jege",
+    "show": "Woneel sa bérab",
+    "loading": "Mi ngi wut sa bérab…",
+    "locationAccessRequired": "Ngir wone gox yi la jege, faw nga may kàttan giy xam sa bérab.",
+    "noPermission": "May kàttan giy xam bérab la laaj",
+    "notAvailable": "Kàttan giy xam sa bérab tëj nañu ko",
+    "timeout": "Gisul bérab bi"
+  }
+}
