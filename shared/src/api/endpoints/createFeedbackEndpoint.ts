@@ -32,13 +32,15 @@ export const ApiFeedbackTypes = {
 
 type ApiFeedbackType = (typeof ApiFeedbackTypes)[keyof typeof ApiFeedbackTypes]
 
-const CONTENT_FEEDBACK_CATEGORY = 'Inhalte'
+const DEFAULT_FEEDBACK_CATEGORY = 'Inhalte'
+const FORWARD_FEEDBACK_CATEGORY = 'Technisches Feedback'
+const FALLBACK_FEEDBACK_REGION = 'feedback'
 
 export type FeedbackType = CategoriesRouteType | EventsRouteType | PlacesRouteType | ImprintRouteType | SearchRouteType
 
 export type ParamsType = {
-  routeType: FeedbackType
-  region: string
+  routeType: FeedbackType | null
+  region: string | null
   language: string
   comment: string
   contactMail: string
@@ -48,7 +50,7 @@ export type ParamsType = {
   rating: Rating | null
 }
 
-const getFeedbackType = (routeType: FeedbackType, slug?: string): ApiFeedbackType => {
+const getFeedbackType = (routeType: FeedbackType | null, slug?: string): ApiFeedbackType => {
   switch (routeType) {
     case EVENTS_ROUTE:
       return slug ? ApiFeedbackTypes.Event : ApiFeedbackTypes.Events
@@ -75,10 +77,10 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
     .withParamsToUrlMapper(params => {
       const { region, language, routeType, slug } = params
 
-      return `${baseUrl}/api/${API_VERSION}/${region}/${language}/feedback/${getFeedbackType(routeType, slug)}/`
+      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${getFeedbackType(routeType, slug)}/`
     })
     .withParamsToBodyMapper((params: ParamsType): FormData => {
-      const { rating, comment, contactMail, query, searchTerm, slug } = params
+      const { rating, comment, contactMail, query, searchTerm, slug, region } = params
       const formData = new FormData()
 
       if (rating === RATING_POSITIVE) {
@@ -98,7 +100,8 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
         formData.append('slug', slug)
       }
 
-      formData.append('category', CONTENT_FEEDBACK_CATEGORY)
+      // If there is no region selected, we send the feedback to a dummy feedback region and forward it to the Netzwerkverwaltung by setting the right category
+      formData.append('category', region ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
       const commentWithMail = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}`
       formData.append('comment', commentWithMail)

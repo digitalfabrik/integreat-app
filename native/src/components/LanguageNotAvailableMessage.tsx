@@ -11,7 +11,7 @@ import Text from './base/Text'
 
 type LanguageNotAvailableMessageProps = {
   navigation: NavigationProps<LanguagesRouteType>
-  routeType?: FeedbackType
+  routeType: FeedbackType | null
   slug?: string
   close: () => void
 }
@@ -23,19 +23,16 @@ const LanguageNotAvailableMessage = ({
   close,
 }: LanguageNotAvailableMessageProps): ReactElement => {
   const { languageCode, regionCode } = useContext(AppContext)
-  const canGiveFeedback = !!regionCode && !!routeType
 
   const navigateToFeedback = () => {
-    if (regionCode && routeType) {
-      close()
-      navigation.navigate(FEEDBACK_ROUTE, {
-        routeType,
-        language: languageCode,
-        regionCode,
-        slug,
-        rating: 'negative',
-      })
-    }
+    close()
+    navigation.navigate(FEEDBACK_ROUTE, {
+      routeType,
+      language: languageCode,
+      regionCode,
+      slug,
+      rating: 'negative',
+    })
   }
 
   return (
@@ -43,9 +40,7 @@ const LanguageNotAvailableMessage = ({
       <Trans
         ns='languages'
         i18nKey={$ => $.languages.error.notFound.description}
-        components={{
-          Link: canGiveFeedback ? <Link onPress={navigateToFeedback}>feedback</Link> : <Text>feedback</Text>,
-        }}
+        components={{ Link: <Link onPress={navigateToFeedback} /> }}
       />
     </Text>
   )

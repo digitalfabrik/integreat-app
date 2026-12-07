@@ -28,6 +28,7 @@ describe('LanguageSelection', () => {
     params: {
       languages,
       availableLanguages,
+      routeType: null,
     },
     name: LANGUAGES_ROUTE,
   }
