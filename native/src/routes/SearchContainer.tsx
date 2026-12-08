@@ -37,7 +37,6 @@ const SearchContainer = ({ navigation, route }: SearchContainerProps): ReactElem
       {data && (
         <Search
           navigation={navigation}
-          route={route}
           regionCode={regionCode}
           userLanguageDocuments={userLanguageDocuments}
           sourceLanguageDocuments={sourceLanguageDocuments}

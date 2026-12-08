@@ -149,7 +149,7 @@ const Header = ({
   const defaultMenu = (
     <HeaderMenu
       navigation={navigation}
-      route={route}
+      routeName={route.name}
       feedbackSlug={getSlugForRoute()}
       visible={menuVisible}
       setVisible={setMenuVisible}

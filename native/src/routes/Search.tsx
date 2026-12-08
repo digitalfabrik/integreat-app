@@ -20,14 +20,13 @@ import List from '../components/List'
 import SearchHeader from '../components/SearchHeader'
 import SearchListItem from '../components/SearchListItem'
 import Text from '../components/base/Text'
-import { NavigationProps, RouteProps } from '../constants/NavigationTypes'
+import { NavigationProps } from '../constants/NavigationTypes'
 import useAnnounceSearchResultsIOS from '../hooks/useAnnounceSearchResultsIOS'
 import useCaptureError from '../hooks/useCaptureError'
 import { FeedbackContainer } from './FeedbackContainer'
 
 export type SearchProps = {
   navigation: NavigationProps<SearchRouteType>
-  route: RouteProps<SearchRouteType>
   userLanguageDocuments: ExtendedDocumentModel[]
   sourceLanguageDocuments: ExtendedDocumentModel[]
   languageCode: string
@@ -38,7 +37,6 @@ export type SearchProps = {
 
 const Search = ({
   navigation,
-  route,
   userLanguageDocuments,
   sourceLanguageDocuments,
   languageCode,
@@ -90,7 +88,7 @@ const Search = ({
 
   return (
     <Layout>
-      <SearchHeader navigation={navigation} route={route} query={query} onSearchChanged={setQuery} />
+      <SearchHeader navigation={navigation} query={query} onSearchChanged={setQuery} />
       <KeyboardAvoidingView behavior='padding' keyboardVerticalOffset={insets.top + insets.bottom} style={{ flex: 1 }}>
         {debouncedQuery.length > 0 && (
           <>

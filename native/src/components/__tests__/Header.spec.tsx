@@ -258,7 +258,7 @@ describe('Header', () => {
     expect(showSnackbar).toHaveBeenCalledWith({ text: 'error:unknownError' })
   })
 
-  it('should replace the default menu items if menu items are passed', async () => {
+  it('should keep feedback and share if menu items are replaced', async () => {
     const { getByTestId, queryByText, getByText } = await renderHeader({ menuItems: [] })
     await fireEvent.press(getByTestId('header-overflow-menu-button'))
 

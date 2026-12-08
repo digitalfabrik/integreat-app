@@ -48,7 +48,6 @@ describe('Search', () => {
     languageCode,
     regionCode,
     navigation: createNavigationMock(),
-    route: { key: 'route-0', name: SEARCH_ROUTE, params: { searchText: null } },
     initialSearchText: '',
     isChatEnabled: false,
   }

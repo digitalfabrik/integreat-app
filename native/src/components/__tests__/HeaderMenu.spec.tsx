@@ -4,7 +4,6 @@ import { Button } from 'react-native'
 
 import { CATEGORIES_ROUTE, FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
 
-import { BaseRouteProps } from '../../constants/NavigationTypes'
 import TestingAppContext from '../../testing/TestingAppContext'
 import createNavigationMock from '../../testing/createNavigationPropMock'
 import render from '../../testing/render'
@@ -16,7 +15,6 @@ jest.mock('../../utils/openExternalUrl')
 
 describe('HeaderMenu', () => {
   const navigation = createNavigationMock()
-  const route: BaseRouteProps = { key: 'route-0', name: CATEGORIES_ROUTE, params: {} }
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -31,7 +29,7 @@ describe('HeaderMenu', () => {
       <TestingAppContext>
         <HeaderMenu
           navigation={navigation}
-          route={route}
+          routeName={CATEGORIES_ROUTE}
           visible
           setVisible={setVisible}
           menuItems={[
@@ -57,10 +55,9 @@ describe('HeaderMenu', () => {
       <TestingAppContext>
         <HeaderMenu
           navigation={navigation}
-          route={route}
+          routeName={CATEGORIES_ROUTE}
           visible
           setVisible={jest.fn()}
-          menuItems={[]}
           shareUrl={shareUrl}
         />
       </TestingAppContext>,
@@ -75,10 +72,9 @@ describe('HeaderMenu', () => {
       <TestingAppContext>
         <HeaderMenu
           navigation={navigation}
-          route={route}
+          routeName={CATEGORIES_ROUTE}
           visible
           setVisible={jest.fn()}
-          menuItems={[]}
           shareUrl='https://example.com/image.png'
         />
       </TestingAppContext>,
@@ -92,11 +88,10 @@ describe('HeaderMenu', () => {
       <TestingAppContext>
         <HeaderMenu
           navigation={navigation}
-          route={route}
+          routeName={CATEGORIES_ROUTE}
           feedbackSlug='willkommen'
           visible
           setVisible={jest.fn()}
-          menuItems={[]}
         />
       </TestingAppContext>,
     )
@@ -111,14 +106,9 @@ describe('HeaderMenu', () => {
   })
 
   it('should not show feedback on the feedback route', async () => {
-    const feedbackRoute: BaseRouteProps = {
-      key: 'route-0',
-      name: FEEDBACK_ROUTE,
-      params: { routeName: CATEGORIES_ROUTE, language: 'de', regionCode: 'augsburg' },
-    }
     const { queryByText, getByText } = await render(
       <TestingAppContext>
-        <HeaderMenu navigation={navigation} route={feedbackRoute} visible setVisible={jest.fn()} menuItems={[]} />
+        <HeaderMenu navigation={navigation} routeName={FEEDBACK_ROUTE} visible setVisible={jest.fn()} />
       </TestingAppContext>,
     )
 
@@ -127,10 +117,9 @@ describe('HeaderMenu', () => {
   })
 
   it('should not show settings on the settings route', async () => {
-    const settingsRoute: BaseRouteProps = { key: 'route-0', name: SETTINGS_ROUTE, params: undefined }
     const { queryByText, getByText } = await render(
       <TestingAppContext>
-        <HeaderMenu navigation={navigation} route={settingsRoute} visible setVisible={jest.fn()} menuItems={[]} />
+        <HeaderMenu navigation={navigation} routeName={SETTINGS_ROUTE} visible setVisible={jest.fn()} />
       </TestingAppContext>,
     )
 

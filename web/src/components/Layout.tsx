@@ -5,6 +5,7 @@ import React, { ReactElement, ReactNode } from 'react'
 
 import { LAYOUT_ELEMENT_ID, MAIN_ELEMENT_ID } from '../constants/layout'
 import useDimensions, { Dimensions } from '../hooks/useDimensions'
+import FeedbackContainer from './FeedbackContainer'
 import MobileBanner from './MobileBanner'
 import SkipToContent from './SkipToContent'
 
@@ -97,6 +98,7 @@ type LayoutProps = {
   children?: ReactNode
   fitScreen?: boolean
   skipToContentVisible?: boolean
+  feedbackSlug?: string | null
 }
 
 const Layout = ({
@@ -106,6 +108,7 @@ const Layout = ({
   children,
   fitScreen = false,
   skipToContentVisible = true,
+  feedbackSlug = null,
 }: LayoutProps): ReactElement => {
   const dimensions = useDimensions()
   const { ttsPlayerHeight, bottomNavigationHeight } = dimensions
@@ -125,6 +128,7 @@ const Layout = ({
         </Main>
       </Body>
       {footer}
+      <FeedbackContainer slug={feedbackSlug} />
     </RichLayout>
   )
 }
