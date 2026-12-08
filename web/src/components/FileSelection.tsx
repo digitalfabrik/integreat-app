@@ -19,7 +19,14 @@ import { alpha, styled } from '@mui/material/styles'
 import React, { ChangeEvent, DragEvent, ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
-import { ACCEPTED_FILE_EXTENSIONS, BYTES_PER_MB, MAX_FILE_SIZE_MB, MAX_FILES } from '../constants/bescheidCheck'
+import {
+  ACCEPTED_FILE_EXTENSION_NAMES,
+  ACCEPTED_FILE_EXTENSIONS,
+  BYTES_PER_MB,
+  MAX_FILE_SIZE_MB,
+  MAX_FILES,
+} from 'shared'
+
 import useDimensions from '../hooks/useDimensions'
 import Link from './base/Link'
 
@@ -95,8 +102,6 @@ const isTooLarge = (file: File): boolean => file.size > MAX_FILE_SIZE_MB * BYTES
 // Comparing more than the name, since the iOS camera names every photo image.jpg
 const isSameFile = (file: File, otherFile: File): boolean =>
   file.name === otherFile.name && file.size === otherFile.size && file.lastModified === otherFile.lastModified
-
-const acceptedFormats = ACCEPTED_FILE_EXTENSIONS.map(extension => extension.slice(1).toUpperCase())
 
 type FileInputButtonProps = {
   label: string
@@ -223,7 +228,7 @@ const FileSelection = ({ files, setFiles }: FileSelectionProps): ReactElement =>
     unsupportedType.length > 0 &&
       t($ => $.bescheidCheck.upload.errors.unsupportedType, {
         fileNames: unsupportedType.join(', '),
-        formats: acceptedFormats,
+        formats: ACCEPTED_FILE_EXTENSION_NAMES,
       }),
     tooLarge.length > 0 &&
       t($ => $.bescheidCheck.upload.errors.tooLarge, { fileNames: tooLarge.join(', '), maxSize: MAX_FILE_SIZE_MB }),
@@ -295,7 +300,7 @@ const FileSelection = ({ files, setFiles }: FileSelectionProps): ReactElement =>
             />
           </Stack>
           <Typography variant='body2' sx={{ alignSelf: 'stretch', color: 'text.secondary' }}>
-            {t($ => $.bescheidCheck.upload.hint, { formats: acceptedFormats })}
+            {t($ => $.bescheidCheck.upload.hint, { formats: ACCEPTED_FILE_EXTENSION_NAMES })}
           </Typography>
         </>
       )}

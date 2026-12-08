@@ -132,8 +132,16 @@ type JsonBescheidCheckPageType = {
   translated_html: string
 }
 
+type JsonBescheidCheckExtractedDataType = {
+  topic?: string | null
+  required_action?: string | null
+  deadline_date?: string | null
+  deadline_text?: string | null
+}
+
 export type JsonBescheidCheckResultType = {
   classification: JsonBescheidCheckClassificationType
+  extracted_data: JsonBescheidCheckExtractedDataType
   explanation: JsonBescheidCheckExplanationType | null
   counseling: JsonBescheidCheckCounselingType | null
   pages: JsonBescheidCheckPageType[]

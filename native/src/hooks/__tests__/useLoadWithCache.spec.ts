@@ -4,9 +4,6 @@ import { EndpointBuilder, useLoadAsync } from 'shared/api'
 
 import useLoadWithCache from '../useLoadWithCache'
 
-jest.mock('react-i18next', () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
-}))
 jest.mock('../../utils/helpers', () => ({
   determineApiUrl: async () => 'https://cms-test.integreat-app.de',
 }))

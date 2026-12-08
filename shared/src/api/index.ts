@@ -50,7 +50,7 @@ export {
   default as analyzeBescheid,
   ANALYZE_BESCHEID_ENDPOINT_NAME,
   BescheidCheckAnalysisError,
-  type BescheidCheckResult,
+  type BescheidCheckResultType,
 } from './endpoints/analyzeBescheid.ts'
 export {
   default as createExtractAnswerEndpoint,

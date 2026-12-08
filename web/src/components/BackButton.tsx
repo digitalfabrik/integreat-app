@@ -37,7 +37,11 @@ const BackButton = ({ fallback }: BackButtonProps): ReactElement | null => {
   }
 
   return (
-    <StyledButton onClick={onClick} startIcon={<DirectionDependentBackIcon />} color='inherit'>
+    <StyledButton
+      onClick={onClick}
+      startIcon={<DirectionDependentBackIcon />}
+      color='inherit'
+      sx={{ displayPrint: 'none' }}>
       {t($ => $.common.actions.back)}
     </StyledButton>
   )

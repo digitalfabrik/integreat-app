@@ -1,12 +1,13 @@
 import { css } from '@emotion/react'
 import Stack from '@mui/material/Stack'
 import { styled } from '@mui/material/styles'
-import React, { ReactElement, ReactNode } from 'react'
+import React, { Fragment, ReactElement, ReactNode } from 'react'
 
 import { LAYOUT_ELEMENT_ID, MAIN_ELEMENT_ID } from '../constants/layout'
 import useDimensions, { Dimensions } from '../hooks/useDimensions'
 import MobileBanner from './MobileBanner'
 import SkipToContent from './SkipToContent'
+import PrintHidden from './base/PrintHidden'
 
 export const RichLayout = styled('div')`
   position: relative;
@@ -96,9 +97,20 @@ type LayoutProps = {
   toolbar?: ReactElement | null
   children?: ReactNode
   fitScreen?: boolean
+  skipToContentVisible?: boolean
+  printContentOnly?: boolean
 }
 
-const Layout = ({ footer, header, toolbar, children, fitScreen = false }: LayoutProps): ReactElement => {
+const Layout = ({
+  footer,
+  header,
+  toolbar,
+  children,
+  fitScreen = false,
+  skipToContentVisible = true,
+  printContentOnly = false,
+}: LayoutProps): ReactElement => {
+  const PrintWrapper = printContentOnly ? PrintHidden : Fragment
   const dimensions = useDimensions()
   const { ttsPlayerHeight, bottomNavigationHeight } = dimensions
   const extraChatButtonPadding = 16
@@ -106,17 +118,23 @@ const Layout = ({ footer, header, toolbar, children, fitScreen = false }: Layout
 
   return (
     <RichLayout id={LAYOUT_ELEMENT_ID}>
-      <SkipToContent />
-      {!fitScreen && <MobileBanner />}
-      {header}
+      {skipToContentVisible && <SkipToContent />}
+      <PrintWrapper>
+        {!fitScreen && <MobileBanner />}
+        {header}
+      </PrintWrapper>
       <Body dimensions={dimensions} fitScreen={fitScreen}>
-        {toolbar && <Aside>{toolbar}</Aside>}
+        {toolbar && (
+          <PrintWrapper>
+            <Aside>{toolbar}</Aside>
+          </PrintWrapper>
+        )}
         <Main id={MAIN_ELEMENT_ID} fitScreen={fitScreen}>
           {children}
           {!fitScreen && <Spacer sx={{ height: extraBottomSpace }} />}
         </Main>
       </Body>
-      {footer}
+      <PrintWrapper>{footer}</PrintWrapper>
     </RichLayout>
   )
 }
