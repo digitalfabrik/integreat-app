@@ -63,9 +63,8 @@ export const FeedbackContainer = ({
         language,
         comment,
         contactMail,
-        query,
+        query: searchTerm,
         slug,
-        searchTerm,
         rating: isSearchFeedback ? 'negative' : rating,
       })
       setSendingStatus('successful')

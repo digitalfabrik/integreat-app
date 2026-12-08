@@ -33,11 +33,10 @@ export type ParamsType = {
   contactMail: string
   query?: string
   slug?: string
-  searchTerm?: string
   rating: Rating | null
 }
 
-const getFeedbackType = ({ routeName, slug, query, searchTerm }: ParamsType): ApiFeedbackType | null => {
+const getFeedbackType = ({ routeName, slug, query }: ParamsType): ApiFeedbackType | null => {
   switch (routeName) {
     case EVENTS_ROUTE:
       return slug ? ApiFeedbackTypes.Event : ApiFeedbackTypes.Events
@@ -53,7 +52,7 @@ const getFeedbackType = ({ routeName, slug, query, searchTerm }: ParamsType): Ap
 
     case SEARCH_ROUTE:
       // The cms rejects search feedback without a query
-      return searchTerm || query ? ApiFeedbackTypes.Search : null
+      return query ? ApiFeedbackTypes.Search : null
 
     default:
       return null
@@ -69,7 +68,7 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
       return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${feedbackType}/`
     })
     .withParamsToBodyMapper((params: ParamsType): FormData => {
-      const { rating, comment, contactMail, query, searchTerm, slug, region, routeName } = params
+      const { rating, comment, contactMail, query, slug, region, routeName } = params
       const formData = new FormData()
 
       if (rating === RATING_POSITIVE) {
@@ -80,16 +79,15 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
         formData.append('rating', API_RATING_NEGATIVE)
       }
 
-      const queryWithSearchTerm = searchTerm || query
-      if (queryWithSearchTerm) {
-        formData.append('query', queryWithSearchTerm)
+      if (query) {
+        formData.append('query', query)
       }
 
       if (slug) {
         formData.append('slug', slug)
       }
 
-      // If there is no region selected, we send the feedback to a dummy feedback region and forward it to the Netzwerkverwaltung by setting the right category
+      // Without a region, the category forwards the feedback to the Netzwerkverwaltung
       formData.append('category', region ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
       // The CMS does not store the route for unmapped feedback types, so we add it to the comment for context

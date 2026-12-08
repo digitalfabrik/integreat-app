@@ -58,9 +58,8 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
         language: languageCode,
         comment,
         contactMail,
-        query,
+        query: searchTerm,
         slug: slug ?? undefined,
-        searchTerm,
         rating,
       })
 

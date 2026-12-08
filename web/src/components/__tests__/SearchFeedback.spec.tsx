@@ -72,7 +72,7 @@ describe('SearchFeedback', () => {
         language: 'de',
         comment: '',
         contactMail: '',
-        searchTerm: searchText,
+        query: searchText,
         rating: 'negative',
       })
       expect(router.state.location.search).not.toContain('feedback=')
