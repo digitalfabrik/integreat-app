@@ -12,7 +12,6 @@ import {
   getSlugFromPath,
   IMPRINT_ROUTE,
   LANGUAGES_ROUTE,
-  NEWS_ROUTE,
   PLACES_ROUTE,
   PlacesRouteType,
   REGIONS_ROUTE,
@@ -145,7 +144,7 @@ const Header = ({
   ]
 
   const menuItems = customMenuItems ?? [
-    ...(route.name !== NEWS_ROUTE && route.name !== SEARCH_ROUTE && route.name !== FEEDBACK_ROUTE
+    ...(route.name !== FEEDBACK_ROUTE
       ? [
           <HeaderMenuItem
             key='feedback'

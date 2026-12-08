@@ -41,7 +41,7 @@ const RegionContentMenu = ({ category, pageTitle, fitScreen }: RegionContentMenu
   const { pathname } = useLocation()
   const homePath = regionContentPath({ regionCode, languageCode })
 
-  const showFeedback = fitScreen || (dimensions.mobile && route !== NEWS_ROUTE)
+  const showFeedback = fitScreen || dimensions.mobile
 
   const items = (closeMenu: () => void) => [
     route === CATEGORIES_ROUTE ? (
