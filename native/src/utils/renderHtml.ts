@@ -115,6 +115,8 @@ const renderJS = (
     window.addEventListener('resize', adjustHeight)
     const details = document.querySelectorAll('details')
     details.forEach(detail => detail.addEventListener('toggle', adjustHeight))
+    const images = document.querySelectorAll('img')
+    images.forEach(image => image.addEventListener('load', adjustHeight))
   })();
 
   (function handleIframes() {
