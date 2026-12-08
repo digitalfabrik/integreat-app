@@ -1,7 +1,6 @@
 import React, { ReactElement } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { List as PaperList } from 'react-native-paper'
-import styled from 'styled-components/native'
 
 import { parseHTML } from 'shared'
 import { NewsModel } from 'shared/api'
@@ -34,10 +33,6 @@ const Styles = StyleSheet.create({
   },
 })
 
-export const Description = styled.View({
-  flexDirection: 'column',
-})
-
 const NewsListItem = ({ newsItem, regionCode, navigateToNews }: NewsListItemProps): ReactElement => {
   const { languageCode } = useAppContext()
   const [visitedNewsIds] = useVisitedIds({ key: 'visitedNewsIds', regionCode })
@@ -63,7 +58,7 @@ const NewsListItem = ({ newsItem, regionCode, navigateToNews }: NewsListItemProp
       descriptionNumberOfLines={0}
       title={title}
       description={
-        <Description>
+        <View>
           <Text
             variant='body2'
             numberOfLines={EXCERPT_MAX_LINES}
@@ -73,7 +68,7 @@ const NewsListItem = ({ newsItem, regionCode, navigateToNews }: NewsListItemProp
           <Text variant='body2'>
             <TimeStamp lastUpdate={newsItem.lastUpdate} showText={false} />
           </Text>
-        </Description>
+        </View>
       }
       onPress={navigateToNews}
       accessibilityLanguage={languageCode}

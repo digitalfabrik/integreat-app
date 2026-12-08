@@ -21,7 +21,6 @@ const TitleContainer = styled.View<{ language: string }>(({ language }) => ({
 
 const StyledDivider = styled(Divider)({
   marginVertical: 20,
-  marginHorizontal: 0,
 })
 
 type OpeningHoursTitleProps = {

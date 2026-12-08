@@ -6,7 +6,7 @@ const DEFAULT_HEADER_HEIGHT = 60
 const DEFAULT_HEADER_WIDTH = '70%'
 
 const StyledSkeletonHeader = styled(Skeleton)<SkeletonProps>({
-  margin: '24px 0',
+  marginBlock: 24,
 })
 
 type SkeletonHeaderProps = {

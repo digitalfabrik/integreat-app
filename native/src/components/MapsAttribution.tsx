@@ -14,19 +14,12 @@ const COLLAPSED_FONT_SIZE = 20
 
 const Attribution = styled.View({
   flexDirection: 'row',
-  display: 'flex',
   alignSelf: 'center',
 })
 
-const OpenStreetMapsLink = styled(Link)(({ theme }) => ({
+const OpenStreetMapsLink = styled(Link)({
   paddingVertical: 4,
-  paddingHorizontal: 0,
-  color: theme.colors.primary,
-  textDecorationLine: 'underline',
-  textDecorationStyle: 'solid',
-  textDecorationColor: theme.colors.primary,
-  alignSelf: 'center',
-}))
+})
 
 const styles = StyleSheet.create({
   attributionContainer: {

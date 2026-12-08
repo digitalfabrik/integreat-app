@@ -15,7 +15,6 @@ import ToggleButton from './base/ToggleButton'
 
 const Container = styled(SafeAreaView)({
   flex: 1,
-  flexDirection: 'column',
   alignItems: 'flex-start',
 })
 

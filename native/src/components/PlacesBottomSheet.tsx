@@ -28,7 +28,6 @@ const StyledBottomSheet = styled(BottomSheet)<{ isFullscreen: boolean }>(({ them
 
 const BottomSheetContent = styled.View({
   flex: 1,
-  marginVertical: 0,
   marginHorizontal: 24,
 })
 

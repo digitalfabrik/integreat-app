@@ -18,7 +18,6 @@ const Container = styled(LayoutedScrollView)({
 const ListItem = styled.View({
   flexDirection: 'row',
   marginVertical: 10,
-  marginHorizontal: 0,
   alignItems: 'center',
 })
 

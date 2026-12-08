@@ -12,7 +12,6 @@ const SelectorItemButton = styled(ListItemButton)({
   height: 48,
   minWidth: 112,
   borderRadius: 30,
-  display: 'flex',
   justifyContent: 'center',
   textAlign: 'center',
 }) as typeof ListItemButton

@@ -7,12 +7,10 @@ import styled, { useTheme } from 'styled-components/native'
 import Text from './base/Text'
 
 const InputWrapper = styled.View({
-  marginVertical: 0,
   marginHorizontal: 4,
   flexGrow: 1,
   justifyContent: 'center',
   paddingVertical: 10,
-  paddingHorizontal: 0,
 })
 
 type SearchInputProps = {

@@ -14,7 +14,6 @@ const StyledMuiSnackbar = styled(MUISnackbar)<{ dimensions: Dimensions }>(({ dim
 }))
 
 const StyledAlert = styled(Alert)({
-  display: 'flex',
   alignItems: 'center',
 
   [`& .${alertClasses.action}`]: {

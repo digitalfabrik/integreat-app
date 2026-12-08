@@ -42,7 +42,6 @@ import IconButton from './base/IconButton'
 
 const OuterWrapper = styled.View({
   flex: 1,
-  position: 'relative',
 })
 
 const MapContainer = styled.View({

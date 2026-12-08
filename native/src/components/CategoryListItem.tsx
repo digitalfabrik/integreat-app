@@ -15,7 +15,6 @@ import Text from './base/Text'
 
 export const CategoryThumbnail = styled(SimpleImage)<{ language: string }>(({ language }) => ({
   alignSelf: 'center',
-  flexShrink: 0,
   width: dimensions.categoryListItem.iconSize,
   height: dimensions.categoryListItem.iconSize,
   marginRight: isContentDirectionReversalRequired(language) ? 0 : dimensions.categoryListItem.margin,

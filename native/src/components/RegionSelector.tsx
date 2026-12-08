@@ -19,7 +19,6 @@ import Text from './base/Text'
 
 const RegionGroupContainer = styled.View({
   flex: 0,
-  flexDirection: 'column',
 })
 
 const SearchBar = styled.View({

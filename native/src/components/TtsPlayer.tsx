@@ -18,8 +18,6 @@ import Text from './base/Text'
 const StyledTtsPlayer = styled.View(({ theme }) => ({
   backgroundColor: theme.colors.surfaceVariant,
   borderRadius: 8,
-  display: 'flex',
-  flexDirection: 'column',
   justifyContent: 'center',
   alignItems: 'center',
   marginBlock: 8,
@@ -31,7 +29,6 @@ const StyledTtsPlayer = styled.View(({ theme }) => ({
 }))
 
 const StyledPanel = styled.View({
-  display: 'flex',
   flexDirection: 'row',
   direction: 'ltr',
   alignItems: 'center',

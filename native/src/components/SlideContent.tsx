@@ -5,7 +5,6 @@ import styled from 'styled-components/native'
 import Text from './base/Text'
 
 const Container = styled.View<{ width: number }>(({ width }) => ({
-  display: 'flex',
   justifyContent: 'space-around',
   paddingVertical: 32,
   paddingHorizontal: 16,
@@ -14,7 +13,6 @@ const Container = styled.View<{ width: number }>(({ width }) => ({
 }))
 
 const TextContainer = styled.View({
-  paddingVertical: 0,
   paddingHorizontal: 24,
   gap: 10,
   minHeight: 150,

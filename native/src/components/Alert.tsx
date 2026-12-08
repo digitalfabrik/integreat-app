@@ -23,7 +23,6 @@ const Content = styled.View({
   flexDirection: 'row',
   alignItems: 'flex-start',
   marginVertical: 16,
-  marginHorizontal: 0,
   gap: 8,
 })
 

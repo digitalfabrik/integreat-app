@@ -11,7 +11,6 @@ import Text from './base/Text'
 
 const StyledDivider = styled(Divider)({
   marginVertical: 20,
-  marginHorizontal: 0,
 })
 
 type ContactProps = {

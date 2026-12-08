@@ -19,7 +19,7 @@ const OptionalHint = styled('p')({
 })
 
 const PrivacyFormControl = styled(FormControl)({
-  margin: '8px 0',
+  marginBlock: 8,
 })
 
 type FeedbackProps = {

@@ -37,11 +37,11 @@ const Row = styled('div')(({ theme }) => ({
   minHeight: HEADER_HEIGHT,
   justifyContent: 'space-between',
   overflowX: 'auto',
-  padding: '0 16px',
+  paddingInline: 16,
   gap: 8,
 
   [theme.breakpoints.down('md')]: {
-    padding: '0 8px',
+    paddingInline: 8,
   },
 }))
 

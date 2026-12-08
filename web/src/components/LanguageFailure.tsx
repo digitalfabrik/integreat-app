@@ -10,7 +10,7 @@ import { SimpleAlertDialog } from './base/AlertDialog'
 import H1 from './base/H1'
 
 const ChooseLanguage = styled('p')({
-  margin: '25px 0',
+  marginBlock: 24,
   textAlign: 'center',
 })
 

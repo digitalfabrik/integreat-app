@@ -29,7 +29,7 @@ export const RichLayout = styled('div')(({ theme }) => ({
 const Body = styled('div')<{ fitScreen: boolean; dimensions: Dimensions }>(({ theme, fitScreen, dimensions }) => ({
   width: '100%',
   boxSizing: 'border-box',
-  margin: '0 auto',
+  marginInline: 'auto',
   flexGrow: 1,
   backgroundColor: theme.palette.background.default,
   overflowWrap: 'break-word',
@@ -59,16 +59,14 @@ const Main = styled('main')<{ fitScreen: boolean }>(({ theme, fitScreen }) => ({
   width: fitScreen ? '100%' : `calc(${theme.breakpoints.values.lg}px - 240px)`,
   maxWidth: fitScreen ? '100%' : 'calc(100% - 240px)',
   boxSizing: 'border-box',
-  margin: '0 auto',
-  padding: fitScreen ? 0 : '0 16px 32px',
+  marginInline: 'auto',
+  ...(fitScreen ? {} : { paddingInline: 16, paddingBottom: 32 }),
   textAlign: 'start',
   overflowWrap: 'break-word',
 
   [theme.breakpoints.down('md')]: {
-    position: 'static',
     width: '100%',
     maxWidth: 'initial',
-    marginTop: 0,
   },
 }))
 

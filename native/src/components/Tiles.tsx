@@ -8,13 +8,10 @@ import Caption from './Caption'
 import Tile from './Tile'
 
 const TilesRow = styled.View<{ language: string }>(({ language }) => ({
-  display: 'flex',
   flexDirection: contentDirection(language),
   flexWrap: 'wrap',
   alignItems: 'flex-start',
-  justifyContent: 'flex-start',
   paddingVertical: 10,
-  paddingHorizontal: 0,
 }))
 
 type TilesProps = {

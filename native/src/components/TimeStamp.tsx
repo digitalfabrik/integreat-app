@@ -8,7 +8,6 @@ import { contentDirection } from '../constants/contentDirection'
 import Text from './base/Text'
 
 const DirectionContainer = styled.View<{ language: string }>(({ language }) => ({
-  display: 'flex',
   flexDirection: contentDirection(language),
 }))
 

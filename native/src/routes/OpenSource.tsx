@@ -18,7 +18,6 @@ import useSetRouteTitle from '../hooks/useSetRouteTitle'
 import useOpenExternalUrl from '../utils/openExternalUrl'
 
 const HeaderContainer = styled.View({
-  paddingVertical: 0,
   paddingHorizontal: 16,
   gap: 16,
 })

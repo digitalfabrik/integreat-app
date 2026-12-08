@@ -9,11 +9,9 @@ import { log } from '../utils/sentry'
 import Text from './base/Text'
 
 const Container = styled.View({
-  display: 'flex',
   alignItems: 'center',
   gap: 8,
   paddingVertical: 16,
-  paddingHorizontal: 0,
 })
 
 type SwitchCmsUrlButtonProps = {

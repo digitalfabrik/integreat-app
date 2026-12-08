@@ -23,7 +23,6 @@ const AliasesWrapper = styled.View({
   flexDirection: 'row',
   flexWrap: 'wrap',
   alignItems: 'flex-start',
-  marginVertical: 0,
   marginHorizontal: 5,
 })
 

@@ -9,7 +9,6 @@ import Text from './base/Text'
 const ListItemView = styled.View<{ language: string }>(({ language }) => ({
   flexDirection: contentDirection(language),
   paddingVertical: 12,
-  paddingHorizontal: 0,
   gap: 8,
   alignItems: 'center',
 }))
@@ -17,7 +16,6 @@ const ListItemView = styled.View<{ language: string }>(({ language }) => ({
 const Thumbnail = styled(SimpleImage)({
   width: 75,
   height: 75,
-  flexShrink: 0,
 })
 
 const Description = styled.View({

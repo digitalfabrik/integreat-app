@@ -8,12 +8,9 @@ import Icon from './base/Icon'
 import Text from './base/Text'
 
 const FooterContainer = styled.View({
-  display: 'flex',
-  flexDirection: 'column',
   alignItems: 'center',
   paddingTop: '5%',
   paddingHorizontal: 24,
-  paddingBottom: 0,
 })
 
 const StyledIcon = styled(Icon)({

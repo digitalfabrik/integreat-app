@@ -17,7 +17,6 @@ const NearbyMessageContainer = styled.View({
   justifyContent: 'space-between',
 })
 const RetryButtonContainer = styled.View({
-  flexDirection: 'column',
   height: 46,
 })
 

@@ -9,7 +9,6 @@ const ButtonContainer = styled.View({
   width: '100%',
   flexDirection: 'row',
   justifyContent: 'space-between',
-  paddingVertical: 0,
   paddingHorizontal: 20,
 })
 

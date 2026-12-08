@@ -16,7 +16,6 @@ import useDateFilter from '../hooks/useDateFilter'
 import { ListEmptyComponent } from './List'
 
 const ListContainer = styled(Layout)({
-  paddingVertical: 0,
   paddingHorizontal: 8,
 })
 

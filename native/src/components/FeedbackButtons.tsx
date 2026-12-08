@@ -12,7 +12,6 @@ const Container = styled.View({
   justifyContent: 'center',
   alignItems: 'center',
   marginVertical: 12,
-  marginHorizontal: 0,
 })
 
 const Spacing = styled.View({

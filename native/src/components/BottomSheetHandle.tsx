@@ -11,7 +11,6 @@ const Handle = styled.Pressable({
   justifyContent: 'center',
   width: '100%',
   paddingTop: 12,
-  paddingHorizontal: 0,
   paddingBottom: 8,
 })
 
@@ -21,7 +20,6 @@ const StyledIcon = styled(Icon)({
 })
 
 const StyledTitle = styled(Text)({
-  marginVertical: 0,
   marginHorizontal: 24,
 })
 

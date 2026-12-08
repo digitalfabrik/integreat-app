@@ -60,8 +60,6 @@ const ActiveIndicator = styled.View(({ theme }) => ({
   left: '10%',
   right: '10%',
   height: ACTIVE_TAB_HEIGHT,
-  borderTopLeftRadius: 0,
-  borderTopRightRadius: 0,
   borderBottomRightRadius: 20,
   borderBottomLeftRadius: 20,
   backgroundColor: theme.colors.primary,

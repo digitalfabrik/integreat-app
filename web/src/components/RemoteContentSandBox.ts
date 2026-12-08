@@ -41,7 +41,7 @@ const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boole
 
     '& figcaption': {
       fontStyle: 'italic',
-      padding: '0 15px',
+      paddingInline: 16,
     },
 
     '& table': {
@@ -95,7 +95,7 @@ const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boole
       maskSize: 'contain',
       maskRepeat: 'no-repeat',
       verticalAlign: 'middle',
-      margin: '0 4px',
+      marginInline: 4,
     },
 
     '& iframe': {

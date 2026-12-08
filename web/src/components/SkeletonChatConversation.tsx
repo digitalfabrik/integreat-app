@@ -13,7 +13,6 @@ const StyledRight = styled(Box)({
 
 const StyledLeft = styled(Box)({
   display: 'flex',
-  justifyContent: 'flex-start',
   gap: 6,
   width: '100%',
 })

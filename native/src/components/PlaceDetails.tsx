@@ -26,7 +26,6 @@ const StyledContactsContainer = styled.View({
 
 const StyledDivider = styled(Divider)({
   marginVertical: 20,
-  marginHorizontal: 0,
 })
 
 type PlaceDetailsProps = {

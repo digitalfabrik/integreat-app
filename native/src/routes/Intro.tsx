@@ -22,7 +22,6 @@ import { AppContext } from '../contexts/AppContext'
 
 const Container = styled.View<{ width: number }>(({ theme, width }) => ({
   flex: 1,
-  flexDirection: 'column',
   width,
   paddingBottom: '30%',
   backgroundColor: theme.colors.background,
