@@ -13,10 +13,6 @@ const Attribution = styled(Typography)({
   alignItems: 'center',
 })
 
-const StyledLink = styled(Link)({
-  textDecoration: 'underline',
-})
-
 type MapAttributionProps = {
   className?: string
 }
@@ -26,7 +22,7 @@ const MapAttribution = ({ className }: MapAttributionProps): ReactElement => {
   return (
     <Attribution className={className} sx={{ fontSize: 8, lineHeight: 2, color: 'black' }}>
       {icon}
-      <StyledLink to={url}>{linkText}</StyledLink>
+      <Link to={url}>{linkText}</Link>
       {label}
     </Attribution>
   )

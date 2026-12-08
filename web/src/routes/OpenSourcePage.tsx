@@ -45,14 +45,14 @@ const OpenSourcePage = ({ languageCode }: OpenSourcePageProps): ReactElement => 
             ns='about'
             i18nKey={$ => $.about.openSource.sourceCode}
             values={{ appName: buildConfig().appName }}
-            components={{ Link: <Link to={repoUrl} highlighted /> }}
+            components={{ Link: <Link to={repoUrl} /> }}
           />
         </Typography>
         <Typography variant='body1' component='p'>
           <Trans
             ns='about'
             i18nKey={$ => $.about.openSource.sbom}
-            components={{ Link: <Link to={sbomUrl(__VERSION_NAME__)} highlighted /> }}
+            components={{ Link: <Link to={sbomUrl(__VERSION_NAME__)} /> }}
           />
         </Typography>
         <Box>

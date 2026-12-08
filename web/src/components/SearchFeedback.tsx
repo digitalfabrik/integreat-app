@@ -145,7 +145,7 @@ const SearchFeedback = ({ hasResults, isChatEnabled }: SearchFeedbackProps): Rea
               ns='feedback'
               i18nKey={$ => $.feedback.search.options.askChat}
               values={{ name: getChatName(appName) }}
-              components={{ Link: <Link to={navigateToChat} highlighted /> }}
+              components={{ Link: <Link to={navigateToChat} /> }}
             />
           </Option>
         )}
@@ -160,7 +160,7 @@ const SearchFeedback = ({ hasResults, isChatEnabled }: SearchFeedbackProps): Rea
           <Typography component='p' dir={contentDirection}>
             {t($ => $.feedback.thanks.addDetails)}
           </Typography>
-          <StyledLink variant='body1' to={navigateToFeedback} highlighted>
+          <StyledLink variant='body1' to={navigateToFeedback}>
             {t($ => $.feedback.give)}
           </StyledLink>
         </StyledAlert>

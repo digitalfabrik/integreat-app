@@ -19,7 +19,7 @@ const LanguageNotAvailableMessage = ({
     <Trans
       ns='languages'
       i18nKey={$ => $.languages.error.notFound.description}
-      components={{ Link: feedbackAvailable ? <Link to={to} onClick={close} highlighted /> : <span /> }}
+      components={{ Link: feedbackAvailable ? <Link to={to} onClick={close} /> : <span /> }}
     />
   )
 }

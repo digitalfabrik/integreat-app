@@ -32,7 +32,7 @@ export const HeaderLogo = ({ link }: HeaderLogoProps): ReactElement => {
   const { mobile } = useDimensions()
 
   return (
-    <StyledLink to={link} aria-label={appName}>
+    <StyledLink to={link} aria-label={appName} disableHighlight>
       <Svg src={mobile ? srcMobile : src} width='100%' height='100%' />
     </StyledLink>
   )
