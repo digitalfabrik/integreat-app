@@ -12,8 +12,8 @@ import React, { useState } from 'react'
 import { Trans, useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
-import { getChatName, SendingStatusType, SEARCH_ROUTE, RATING_NEGATIVE, parseQueryParams, toQueryParams } from 'shared'
-import { createFeedbackEndpoint } from 'shared/api'
+import { getChatName, SEARCH_ROUTE, RATING_NEGATIVE, parseQueryParams, toQueryParams } from 'shared'
+import { useSendFeedback } from 'shared/api'
 import { config } from 'translations'
 
 import { FeedbackHintIcon } from '../assets'
@@ -88,36 +88,23 @@ const SearchFeedback = ({ hasResults, isChatEnabled }: SearchFeedbackProps): Rea
   const { searchText } = parseQueryParams(queryParams)
   const [dismissed, setDismissed] = useState(false)
 
-  const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
+  const { sendingStatus, setSendingStatus, sendFeedback } = useSendFeedback(cmsApiBaseUrl, captureError)
   const submitted = sendingStatus === 'successful' || sendingStatus === 'failed'
 
   const navigateToChat = `?${toQueryParams({ chat: true })}`
 
   const navigateToFeedback = `?${toQueryParams({ feedback: RATING_NEGATIVE })}`
 
-  const handleSubmit = () => {
-    setSendingStatus('sending')
-
-    const request = async () => {
-      const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
-      await feedbackEndpoint.request({
-        routeName: SEARCH_ROUTE,
-        region: regionCode,
-        language: languageCode,
-        comment: '',
-        contactMail: '',
-        query: searchText,
-        rating: RATING_NEGATIVE,
-      })
-
-      setSendingStatus('successful')
-    }
-
-    request().catch(error => {
-      captureError(error)
-      setSendingStatus('failed')
+  const handleSubmit = () =>
+    sendFeedback({
+      routeName: SEARCH_ROUTE,
+      region: regionCode,
+      language: languageCode,
+      comment: '',
+      contactMail: '',
+      query: searchText,
+      rating: RATING_NEGATIVE,
     })
-  }
 
   const fallbackLanguage = config.sourceLanguage
   const title = hasResults

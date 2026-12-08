@@ -4,8 +4,8 @@ import React, { ReactElement, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
-import { FEEDBACK_QUERY_KEY, parseQueryParams, Rating, SEARCH_ROUTE, SendingStatusType } from 'shared'
-import { createFeedbackEndpoint } from 'shared/api'
+import { FEEDBACK_QUERY_KEY, parseQueryParams, Rating, SEARCH_ROUTE } from 'shared'
+import { useSendFeedback } from 'shared/api'
 
 import { cmsApiBaseUrl } from '../constants/urls'
 import useQueryParam from '../hooks/useQueryParam'
@@ -30,9 +30,9 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
 
   const [comment, setComment] = useState<string>('')
   const [contactMail, setContactMail] = useState<string>('')
-  const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
   const [snackbarOpen, setSnackbarOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState<string | undefined>(query)
+  const { sendingStatus, sendFeedback } = useSendFeedback(cmsApiBaseUrl, captureError)
 
   const setRating = (newRating: Rating | null) => setFeedbackQueryParam(newRating ?? true)
 
@@ -47,32 +47,21 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
     setSearchTerm(query)
   }
 
-  const handleSubmit = () => {
-    setSendingStatus('sending')
-
-    const request = async () => {
-      const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
-      await feedbackEndpoint.request({
-        routeName: route,
-        region: regionCode ?? null,
-        language: languageCode,
-        comment,
-        contactMail,
-        query: searchTerm,
-        slug: slug ?? undefined,
-        rating,
-      })
-
-      setSendingStatus('successful')
-      setSnackbarOpen(true)
+  const handleSubmit = async () => {
+    const successful = await sendFeedback({
+      routeName: route,
+      region: regionCode ?? null,
+      language: languageCode,
+      comment,
+      contactMail,
+      query: searchTerm,
+      slug: slug ?? undefined,
+      rating,
+    })
+    setSnackbarOpen(true)
+    if (successful) {
       closeAndReset()
     }
-
-    request().catch(err => {
-      captureError(err)
-      setSendingStatus('failed')
-      setSnackbarOpen(true)
-    })
   }
 
   return (
