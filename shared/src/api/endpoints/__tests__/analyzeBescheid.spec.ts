@@ -1,8 +1,6 @@
 /**
  * @jest-environment node
  */
-import { Settings } from 'luxon'
-
 import { BESCHEID_ENDPOINT_URL } from '../../../constants/bescheidCheck.ts'
 import FetchError from '../../errors/FetchError.ts'
 import ResponseError from '../../errors/ResponseError.ts'
@@ -22,7 +20,7 @@ const mockResponse = (chunks: string[], status = 200) => {
 }
 
 describe('analyzeBescheid', () => {
-  const file = new File(['content'], 'page1.pdf')
+  const file = new File(['%PDF /Type /Pages /Type /Page'], 'page1.pdf')
   const onStage = jest.fn()
   const params = { languageCode: 'ar', regionCode: 'muenchen', files: [file], onStage }
   const result = {
@@ -44,7 +42,16 @@ describe('analyzeBescheid', () => {
       bescheid_type: 'ablehnung-einfach',
       region: 'muenchen',
     },
-    pages: [{ page_no: 1, original_html: '<p>Bescheid</p>', translated_html: '<p>Decision</p>', paragraphs: [] }],
+    source_language: 'de',
+    target_language: 'ar',
+    pages: [
+      {
+        page_no: 1,
+        original_html: '<div class="bc-page"><p data-para-id="p-1-0">Bescheid</p></div>',
+        translated_html: '<div class="bc-page"><p data-para-id="p-1-0">قرار</p></div>',
+        paragraphs: [],
+      },
+    ],
   }
 
   beforeEach(() => {
@@ -71,7 +78,15 @@ describe('analyzeBescheid', () => {
         counselingName: 'General migration counseling',
         region: 'muenchen',
       },
-      pages: [{ pageNumber: 1, originalHtml: '<p>Bescheid</p>', translatedHtml: '<p>Decision</p>' }],
+      sourceLanguage: 'de',
+      targetLanguage: 'ar',
+      pages: [{ pageNumber: 1, paragraphs: [{ id: 'p-1-0', original: 'Bescheid', translation: 'قرار' }] }],
+      pagesByFile: [
+        {
+          fileName: 'page1.pdf',
+          pages: [{ pageNumber: 1, paragraphs: [{ id: 'p-1-0', original: 'Bescheid', translation: 'قرار' }] }],
+        },
+      ],
     })
 
     const formData = new FormData()
@@ -83,28 +98,6 @@ describe('analyzeBescheid', () => {
       signal: expect.any(AbortSignal),
     })
     expect(onStage.mock.calls).toEqual([['scanning'], ['translating'], ['evaluating'], ['preparing']])
-  })
-
-  it('should map the deadline date and missing extracted data', async () => {
-    mockResponse([event('result', { ...result, extracted_data: { deadline_date: '2026-12-08' } })])
-    const { actionRequired, deadline } = await analyzeBescheid(params)
-
-    expect(actionRequired).toBe(false)
-    expect(deadline.date?.toISODate()).toBe('2026-12-08')
-
-    mockResponse([event('result', { ...result, extracted_data: {} })])
-
-    expect(await analyzeBescheid(params)).toEqual(
-      expect.objectContaining({ topic: null, actionRequired: false, deadline: { date: null, text: null } }),
-    )
-  })
-
-  it('should ignore an invalid deadline date', async () => {
-    Settings.throwOnInvalid = true
-    mockResponse([event('result', { ...result, extracted_data: { deadline_date: '08.12.2026' } })])
-
-    expect((await analyzeBescheid(params)).deadline).toEqual({ date: null, text: null })
-    Settings.throwOnInvalid = false
   })
 
   it('should abort the request if the passed signal is aborted', async () => {

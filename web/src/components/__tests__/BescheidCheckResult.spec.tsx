@@ -21,7 +21,17 @@ describe('BescheidCheckResult', () => {
       url: 'https://example.com/ablehnung-einfach',
     },
     counseling: null,
-    pages: [],
+    sourceLanguage: 'de',
+    targetLanguage: 'en',
+    pages: [
+      {
+        pageNumber: 1,
+        paragraphs: [
+          { id: 'p-1-0', original: 'Der Antrag wird abgelehnt.', translation: 'The application is rejected.' },
+        ],
+      },
+    ],
+    pagesByFile: null,
   }
   const unsupportedResult: BescheidCheckResultType = {
     ...result,
@@ -48,6 +58,7 @@ describe('BescheidCheckResult', () => {
     expect(getByText('bescheidCheck:result.deadline')).toBeTruthy()
     expect(getByText('innerhalb von zwei Wochen nach Zustellung')).toBeTruthy()
     expect(queryByText('Ablehnung des Asylantrags')).toBeNull()
+    expect(getByText('The application is rejected.')).toBeTruthy()
   })
 
   it('should fall back to the topic if the backend returned no explanation', () => {
@@ -94,6 +105,7 @@ describe('BescheidCheckResult', () => {
     expect(getByText('bescheidCheck:result.notRecognized.title')).toBeTruthy()
     expect(getByText(/bescheidCheck:result\.notRecognized\.description/)).toBeTruthy()
     expect(getByText('bescheidCheck:result.notRecognized.steps.tryAgain.title')).toBeTruthy()
+    expect(getByText('The application is rejected.')).toBeTruthy()
     expect(queryByText('bescheidCheck:result.title')).toBeNull()
     expect(queryByText('bescheidCheck:result.documentTypeRecognized')).toBeNull()
   })

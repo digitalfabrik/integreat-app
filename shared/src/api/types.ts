@@ -126,7 +126,7 @@ type JsonBescheidCheckCounselingType = {
   region: string
 }
 
-type JsonBescheidCheckPageType = {
+export type JsonBescheidCheckPageType = {
   page_no: number
   original_html: string
   translated_html: string
@@ -142,6 +142,8 @@ type JsonBescheidCheckExtractedDataType = {
 export type JsonBescheidCheckResultType = {
   classification: JsonBescheidCheckClassificationType
   extracted_data: JsonBescheidCheckExtractedDataType
+  source_language: string
+  target_language: string
   explanation: JsonBescheidCheckExplanationType | null
   counseling: JsonBescheidCheckCounselingType | null
   pages: JsonBescheidCheckPageType[]

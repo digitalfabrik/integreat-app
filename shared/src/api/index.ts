@@ -12,6 +12,11 @@ export { default as EndpointBuilder } from './EndpointBuilder.ts'
 export { default as Payload } from './Payload.ts'
 export { default as mapAvailableLanguages } from './mapping/mapAvailableLanguages.ts'
 export type { ChatMessagesReturn } from './mapping/mapChatMessages.ts'
+export type {
+  BescheidCheckFilePagesType,
+  BescheidCheckPageType,
+  BescheidCheckResultType,
+} from './mapping/mapBescheidCheckResultJson.ts'
 export * from './types.ts'
 export * from './constants/index.ts'
 export * from './endpoints/testing/index.ts'
@@ -50,7 +55,6 @@ export {
   default as analyzeBescheid,
   ANALYZE_BESCHEID_ENDPOINT_NAME,
   BescheidCheckAnalysisError,
-  type BescheidCheckResultType,
 } from './endpoints/analyzeBescheid.ts'
 export {
   default as createExtractAnswerEndpoint,
