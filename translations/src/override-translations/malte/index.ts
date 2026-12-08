@@ -44,6 +44,7 @@ import tr from './tr.json' with { type: 'json' }
 import uk from './uk.json' with { type: 'json' }
 import ur from './ur.json' with { type: 'json' }
 import vi from './vi.json' with { type: 'json' }
+import wo from './wo.json' with { type: 'json' }
 import zhCN from './zh-CN.json' with { type: 'json' }
 
 const translations = {
@@ -92,6 +93,7 @@ const translations = {
   uk,
   ur,
   vi,
+  wo,
   'zh-CN': zhCN,
 } satisfies TranslationsType
 
