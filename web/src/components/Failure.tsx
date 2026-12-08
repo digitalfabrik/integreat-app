@@ -19,11 +19,7 @@ const Failure = ({ errorMessage, goToPath, className }: FailureProps): ReactElem
       sx={{ alignItems: 'center', textAlign: 'center', paddingTop: 8, paddingInline: 2, gap: 3 }}>
       <SentimentVeryDissatisfiedIcon fontSize='large' />
       <div role='alert'>{errorMessage} </div>
-      {!!goToPath && (
-        <Link to={goToPath} highlighted>
-          {t($ => $.common.actions.back)}
-        </Link>
-      )}
+      {!!goToPath && <Link to={goToPath}>{t($ => $.common.actions.back)}</Link>}
     </Stack>
   )
 }

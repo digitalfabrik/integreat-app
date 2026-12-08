@@ -19,7 +19,7 @@ const PageDetail = ({ information, secondaryInformation, path, icon, tooltip }: 
     <Tooltip title={tooltip}>
       <Stack direction='row' sx={{ flexWrap: 'wrap', gap: 1 }}>
         {path ? (
-          <Link to={path} highlighted>
+          <Link to={path}>
             <Typography>{information}</Typography>
           </Link>
         ) : (

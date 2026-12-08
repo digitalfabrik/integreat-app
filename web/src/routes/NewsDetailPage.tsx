@@ -103,7 +103,10 @@ const NewsDetailPage = ({ region, pathname, regionCode, languageCode }: RegionRo
           showLastUpdateText={false}
           footer={
             news.source !== LOCAL_NEWS_SOURCE && (
-              <CenteredLink to={news.externalUrl} aria-label={getNewsSourceLabel({ source: news.source, t })}>
+              <CenteredLink
+                to={news.externalUrl}
+                aria-label={getNewsSourceLabel({ source: news.source, t })}
+                disableHighlight>
                 <Svg src={news.source === AMAL_NEWS_SOURCE ? AmalNewsLogo : TuNewsLogo} height={64} width='100%' />
               </CenteredLink>
             )

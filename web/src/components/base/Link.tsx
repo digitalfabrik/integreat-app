@@ -9,15 +9,15 @@ type LinkProps = Omit<MuiLinkProps, 'href'> & {
   to: string
   children?: ReactNode
   className?: string
-  highlighted?: boolean
+  disableHighlight?: boolean
 }
 
-const Link = ({ to, children, className, highlighted = false, ...props }: LinkProps): ReactElement => {
+const Link = ({ to, children, className, disableHighlight = false, ...props }: LinkProps): ReactElement => {
   const { contentDirection } = useTheme()
   const commonProps: MuiLinkProps = {
     className,
-    underline: highlighted ? 'always' : 'none',
-    color: highlighted ? 'primary' : 'inherit',
+    underline: disableHighlight ? 'none' : 'always',
+    color: disableHighlight ? 'inherit' : 'primary',
     ...props,
     dir: contentDirection,
   }
