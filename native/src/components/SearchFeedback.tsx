@@ -4,7 +4,8 @@ import { View } from 'react-native'
 import { Button, Card } from 'react-native-paper'
 import styled, { useTheme } from 'styled-components/native'
 
-import { CHAT_ROUTE, FEEDBACK_ROUTE, getChatName, RATING_NEGATIVE, SEARCH_ROUTE, SendingStatusType } from 'shared'
+import { CHAT_ROUTE, FEEDBACK_ROUTE, getChatName, RATING_NEGATIVE, SEARCH_ROUTE } from 'shared'
+import { useSendFeedback } from 'shared/api'
 import { config } from 'translations'
 
 import { FeedbackHintIcon } from '../assets'
@@ -13,11 +14,20 @@ import Icon from '../components/base/Icon'
 import Text from '../components/base/Text'
 import buildConfig from '../constants/buildConfig'
 import useNavigate from '../hooks/useNavigate'
+import { determineApiUrl } from '../utils/helpers'
+import { captureError } from '../utils/sentry'
 import Alert from './Alert'
 
 const InformButton = styled(Button)`
   width: 80%;
   background-color: ${props => props.theme.colors.background};
+`
+
+const Container = styled.View`
+  flex: 1;
+  background-color: ${props => props.theme.colors.background};
+  padding: 8px 20px;
+  gap: 8px;
 `
 
 const BulletItemWrapper = styled.View`
@@ -50,31 +60,35 @@ const BulletItem = ({ children }: { children: ReactNode }): ReactElement => (
 
 type SearchFeedbackProps = {
   language: string
-  regionCode: string | null
-  query?: string
-  slug?: string
-  sendingStatus: SendingStatusType
-  handleSubmit: () => void
-  hasResults?: boolean
+  regionCode: string
+  query: string
+  hasResults: boolean
   isChatEnabled: boolean
-  setSendingStatus: (sendingStatus: SendingStatusType) => void
 }
 
 const SearchFeedback = ({
   language,
   regionCode,
   query,
-  slug,
-  sendingStatus,
-  handleSubmit,
   hasResults,
   isChatEnabled,
-  setSendingStatus,
 }: SearchFeedbackProps): ReactElement => {
   const { t } = useTranslation()
   const theme = useTheme()
   const { navigation } = useNavigate()
   const [dismissed, setDismissed] = useState(false)
+  const { sendingStatus, setSendingStatus, sendFeedback } = useSendFeedback(determineApiUrl, captureError)
+
+  const handleSubmit = () =>
+    sendFeedback({
+      routeName: SEARCH_ROUTE,
+      region: regionCode,
+      language,
+      comment: '',
+      contactMail: '',
+      query,
+      rating: RATING_NEGATIVE,
+    })
 
   const submitted = sendingStatus === 'successful' || sendingStatus === 'failed'
   const navigateToFeedback = () => {
@@ -83,7 +97,6 @@ const SearchFeedback = ({
       language,
       regionCode,
       query,
-      slug,
       rating: RATING_NEGATIVE,
     })
   }
@@ -98,7 +111,7 @@ const SearchFeedback = ({
       )
 
   return (
-    <>
+    <Container>
       <Text variant='subtitle1'>{title}</Text>
       <Text variant='subtitle2'>{t($ => $.feedback.search.tryOptions)}</Text>
       <BulletItemWrapper>
@@ -158,7 +171,7 @@ const SearchFeedback = ({
           </Card.Content>
         </StyledCard>
       )}
-    </>
+    </Container>
   )
 }
 

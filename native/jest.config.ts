@@ -36,6 +36,8 @@ export default {
   automock: false,
   moduleNameMapper: {
     '\\.svg': '<rootDir>/src/__mocks__/svgrMock.ts',
+    // Use the local copy of react for shared hooks etc.
+    '^react$': '<rootDir>/node_modules/react',
   },
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
   transform: {
