@@ -7,7 +7,6 @@ export const useRouteParams = (): { regionCode?: string; languageCode: string; r
   const { pathname } = useLocation()
   const slug = params['*']?.split('/')[0]
   const regionContentRoute = slug && RESERVED_REGION_CONTENT_SLUGS.includes(slug) ? slug : CATEGORIES_ROUTE
-  // Routes outside of region content have the route as first path segment
   const route = params.regionCode ? regionContentRoute : pathname.split('/')[1] || CATEGORIES_ROUTE
   // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return { regionCode: params.regionCode, languageCode: params.languageCode!, route }

@@ -51,7 +51,7 @@ const getFeedbackType = ({ routeName, slug, query }: ParamsType): ApiFeedbackTyp
       return slug ? ApiFeedbackTypes.Page : ApiFeedbackTypes.Categories
 
     case SEARCH_ROUTE:
-      // The cms rejects search feedback without a query
+      // The CMS rejects search feedback without a query
       return query ? ApiFeedbackTypes.Search : null
 
     default:
@@ -90,7 +90,6 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
       // Without a region, the category forwards the feedback to the Netzwerkverwaltung
       formData.append('category', region ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
-      // The CMS does not store the route for unmapped feedback types, so we add it to the comment for context
       const routeInformation = getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
       const fullComment = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}${routeInformation}`
       formData.append('comment', fullComment)
