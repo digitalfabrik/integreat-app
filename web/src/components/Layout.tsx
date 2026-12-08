@@ -94,6 +94,7 @@ type LayoutProps = {
   fitScreen?: boolean
   skipToContentVisible?: boolean
   feedbackSlug?: string | null
+  feedbackRegionCode?: string | null
   printContentOnly?: boolean
 }
 
@@ -105,6 +106,7 @@ const Layout = ({
   fitScreen = false,
   skipToContentVisible = true,
   feedbackSlug = null,
+  feedbackRegionCode = null,
   printContentOnly = false,
 }: LayoutProps): ReactElement => {
   const PrintWrapper = printContentOnly ? PrintHidden : Fragment
@@ -132,7 +134,7 @@ const Layout = ({
         </Main>
       </Body>
       <PrintWrapper>{footer}</PrintWrapper>
-      <FeedbackContainer slug={feedbackSlug} />
+      <FeedbackContainer slug={feedbackSlug} regionCode={feedbackRegionCode} />
     </RichLayout>
   )
 }

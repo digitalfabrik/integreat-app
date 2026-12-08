@@ -86,6 +86,7 @@ const RegionContentLayout = ({
       fitScreen={fitScreen}
       skipToContentVisible={!chatVisible}
       feedbackSlug={slug}
+      feedbackRegionCode={region.code}
       header={
         <RegionContentHeader
           category={category}
