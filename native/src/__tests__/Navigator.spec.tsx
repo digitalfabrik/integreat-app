@@ -83,7 +83,7 @@ jest.mock('../routes/LanguageSelection', () => {
 
   return () => <Text>LanguageSelection</Text>
 })
-jest.mock('../routes/FeedbackContainer', () => {
+jest.mock('../routes/Feedback', () => {
   const { Text } = require('react-native-paper')
 
   return () => <Text>Feedback</Text>

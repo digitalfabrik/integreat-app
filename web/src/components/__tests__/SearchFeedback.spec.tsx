@@ -7,9 +7,10 @@ import { SEARCH_ROUTE } from 'shared'
 import SearchFeedback from '../SearchFeedback'
 
 const mockRequest = jest.fn()
-jest.mock('shared/api', () => ({
-  ...jest.requireActual('shared/api'),
-  createFeedbackEndpoint: () => ({ request: mockRequest }),
+jest.mock('shared/api/endpoints/createFeedbackEndpoint', () => ({
+  ...jest.requireActual('shared/api/endpoints/createFeedbackEndpoint'),
+  __esModule: true,
+  default: () => ({ request: mockRequest }),
 }))
 
 const searchText = 'test'

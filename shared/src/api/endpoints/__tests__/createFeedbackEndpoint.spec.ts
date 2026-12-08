@@ -159,4 +159,24 @@ describe('feedback', () => {
       }),
     ).toEqual(formData)
   })
+
+  it('should send feedback without region to the fallback region and forward it as technical feedback', () => {
+    const params = {
+      region: null,
+      language: 'de',
+      rating: RATING_POSITIVE,
+      routeName: CATEGORIES_ROUTE,
+      comment: 'comment',
+      contactMail: '',
+    }
+    const formData = new FormData()
+    formData.append('rating', 'up')
+    formData.append('category', 'Technisches Feedback')
+    formData.append('comment', 'comment    Kontaktadresse: Keine Angabe')
+
+    expect(feedback.mapParamsToUrl(params)).toBe(
+      `https://integreat-api-url.de/api/${API_VERSION}/feedback/de/feedback/categories/`,
+    )
+    expect(feedback.mapParamsToBody!(params)).toEqual(formData)
+  })
 })

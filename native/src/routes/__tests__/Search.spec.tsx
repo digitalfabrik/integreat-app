@@ -94,10 +94,10 @@ describe('Search', () => {
   })
 
   it('should navigate to feedback with the current query', async () => {
-    const { getByPlaceholderText, getByTestId, getByText } = await renderSearch(props)
+    const { getByPlaceholderText, getByLabelText, getByText } = await renderSearch(props)
 
     await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('settings:title'))
     await fireEvent.press(getByText('feedback:title'))
 
     expect(props.navigation.navigate).toHaveBeenCalledWith(

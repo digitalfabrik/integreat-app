@@ -94,4 +94,12 @@ describe('NewsPage', () => {
     )
     expect(container).toBeEmptyDOMElement()
   })
+
+  it('should show the feedback toolbar on desktop', () => {
+    mocked(useDimensions).mockReturnValue({ ...mockDimensions, mobile: false, desktop: true })
+    const { getByText } = renderNews()
+
+    expect(getByText('feedback:rating.useful')).toBeTruthy()
+    expect(getByText('feedback:rating.notUseful')).toBeTruthy()
+  })
 })

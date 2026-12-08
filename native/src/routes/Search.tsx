@@ -4,26 +4,18 @@ import { KeyboardAvoidingView } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTheme } from 'styled-components/native'
 
-import {
-  MAX_SEARCH_RESULTS,
-  parseHTML,
-  RATING_NEGATIVE,
-  SEARCH_ROUTE,
-  SearchRouteType,
-  useDebounce,
-  useSearch,
-} from 'shared'
+import { MAX_SEARCH_RESULTS, parseHTML, SearchRouteType, useDebounce, useSearch } from 'shared'
 import { ExtendedDocumentModel } from 'shared/api'
 
 import Layout from '../components/Layout'
 import List from '../components/List'
+import SearchFeedback from '../components/SearchFeedback'
 import SearchHeader from '../components/SearchHeader'
 import SearchListItem from '../components/SearchListItem'
 import Text from '../components/base/Text'
 import { NavigationProps } from '../constants/NavigationTypes'
 import useAnnounceSearchResultsIOS from '../hooks/useAnnounceSearchResultsIOS'
 import useCaptureError from '../hooks/useCaptureError'
-import { FeedbackContainer } from './FeedbackContainer'
 
 export type SearchProps = {
   navigation: NavigationProps<SearchRouteType>
@@ -60,12 +52,10 @@ const Search = ({
   const hasResults = searchResults.length > 0
 
   const searchFeedback = (
-    <FeedbackContainer
+    <SearchFeedback
       key={debouncedQuery}
-      routeName={SEARCH_ROUTE}
       language={languageCode}
       regionCode={regionCode}
-      rating={hasResults ? undefined : RATING_NEGATIVE}
       query={debouncedQuery}
       hasResults={hasResults}
       isChatEnabled={isChatEnabled}

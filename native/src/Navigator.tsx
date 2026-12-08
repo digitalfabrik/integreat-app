@@ -38,7 +38,7 @@ import { useAppContext } from './hooks/useRegionAppContext'
 import useSnackbar from './hooks/useSnackbar'
 import Chat from './routes/Chat'
 import ExternalSources from './routes/ExternalSources'
-import FeedbackContainer from './routes/FeedbackContainer'
+import Feedback from './routes/Feedback'
 import ImageView from './routes/ImageView'
 import ImprintContainer from './routes/ImprintContainer'
 import Intro from './routes/Intro'
@@ -152,7 +152,7 @@ const Navigator = (): ReactElement | null => {
       </Stack.Group>
 
       <Stack.Group screenOptions={{ header: minimalMenuHeader }}>
-        <Stack.Screen name={FEEDBACK_ROUTE} component={FeedbackContainer} />
+        <Stack.Screen name={FEEDBACK_ROUTE} component={Feedback} />
         <Stack.Screen name={REGIONS_ROUTE} component={Regions} />
         <Stack.Screen name={SETTINGS_ROUTE} component={Settings} />
         <Stack.Screen name={OPEN_SOURCE_ROUTE} component={OpenSource} />
