@@ -1,12 +1,13 @@
-import React, { ReactElement, useState } from 'react'
+import React, { ReactElement, useContext, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Share } from 'react-native'
 import { IconButton, Menu, useTheme } from 'react-native-paper'
 
-import { SETTINGS_ROUTE } from 'shared'
+import { FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
 
-import { BaseNavigationProps } from '../constants/NavigationTypes'
+import { BaseNavigationProps, BaseRouteProps } from '../constants/NavigationTypes'
 import buildConfig from '../constants/buildConfig'
+import { AppContext } from '../contexts/AppContext'
 import useSnackbar from '../hooks/useSnackbar'
 import { withDividers } from '../utils'
 import useOpenExternalUrl from '../utils/openExternalUrl'
@@ -16,6 +17,8 @@ import QrCodeModal from './QrCodeModal'
 
 type HeaderMenuProps = {
   navigation: BaseNavigationProps
+  route: BaseRouteProps
+  feedbackSlug?: string
   visible: boolean
   setVisible: (visible: boolean) => void
   menuItems: ReactElement[]
@@ -25,6 +28,8 @@ type HeaderMenuProps = {
 
 const HeaderMenu = ({
   navigation,
+  route,
+  feedbackSlug,
   menuItems = [],
   shareUrl,
   pageTitle,
@@ -36,6 +41,7 @@ const HeaderMenu = ({
   const showSnackbar = useSnackbar()
   const openExternalUrl = useOpenExternalUrl()
   const [qrModalVisible, setQrModalVisible] = useState(false)
+  const { languageCode, regionCode } = useContext(AppContext)
 
   const closeMenu = () => setVisible(false)
 
@@ -60,7 +66,26 @@ const HeaderMenu = ({
     }
   }
 
+  const navigateToFeedback = () =>
+    navigation.navigate(FEEDBACK_ROUTE, {
+      routeName: route.name,
+      language: languageCode,
+      regionCode,
+      slug: feedbackSlug,
+    })
+
   const items = [
+    ...(route.name !== FEEDBACK_ROUTE
+      ? [
+          <HeaderMenuItem
+            key='feedback'
+            title={t($ => $.feedback.title)}
+            onPress={navigateToFeedback}
+            closeMenu={closeMenu}
+            icon='comment-text-outline'
+          />,
+        ]
+      : []),
     ...menuItems,
     ...(shareUrl?.toLowerCase().includes('.pdf')
       ? [
@@ -91,13 +116,17 @@ const HeaderMenu = ({
           />,
         ]
       : []),
-    <HeaderMenuItem
-      key='settings'
-      title={t($ => $.settings.title)}
-      onPress={() => navigation.navigate(SETTINGS_ROUTE)}
-      closeMenu={closeMenu}
-      icon='cog-outline'
-    />,
+    ...(route.name !== SETTINGS_ROUTE
+      ? [
+          <HeaderMenuItem
+            key='settings'
+            title={t($ => $.settings.title)}
+            onPress={() => navigation.navigate(SETTINGS_ROUTE)}
+            closeMenu={closeMenu}
+            icon='cog-outline'
+          />,
+        ]
+      : []),
   ]
 
   return (

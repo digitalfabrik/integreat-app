@@ -27,6 +27,7 @@ describe('RegionContentHeader', () => {
         languageChangePaths={languageChangePaths}
         category={undefined}
         pageTitle='Test Page'
+        showFeedback
       />,
     )
 

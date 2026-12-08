@@ -262,7 +262,7 @@ describe('Header', () => {
     const { getByTestId, queryByText, getByText } = await renderHeader({ menuItems: [] })
     await fireEvent.press(getByTestId('header-overflow-menu-button'))
 
-    expect(queryByText('feedback:title')).toBeNull()
+    expect(getByText('feedback:title')).toBeTruthy()
     expect(queryByText('tts:title')).toBeNull()
     expect(getByText('share:title')).toBeTruthy()
   })

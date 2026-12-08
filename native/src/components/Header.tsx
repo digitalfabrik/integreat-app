@@ -8,7 +8,6 @@ import {
   CategoriesRouteType,
   EVENTS_ROUTE,
   EventsRouteType,
-  FEEDBACK_ROUTE,
   getSlugFromPath,
   IMPRINT_ROUTE,
   LANGUAGES_ROUTE,
@@ -54,7 +53,7 @@ type HeaderProps = {
   regionName?: string
   forceText?: boolean
   goBack?: () => void
-  menu?: ReactElement | null
+  menu?: ReactElement
   menuItems?: ReactElement[]
   additionalMenuItems?: HeaderMenuItemConfig[]
 }
@@ -74,7 +73,7 @@ const Header = ({
   additionalMenuItems = [],
 }: HeaderProps): ReactElement | null => {
   const [menuVisible, setMenuVisible] = useState(false)
-  const { languageCode, regionCode } = useContext(AppContext)
+  const { languageCode } = useContext(AppContext)
   const { t } = useTranslation()
   const showSnackbar = useSnackbar()
   const { showTtsPlayer } = useTtsPlayer()
@@ -116,15 +115,6 @@ const Header = ({
     }
   }
 
-  const navigateToFeedback = () => {
-    navigation.navigate(FEEDBACK_ROUTE, {
-      routeName: route.name,
-      language: languageCode,
-      regionCode,
-      slug: getSlugForRoute(),
-    })
-  }
-
   const items = [
     <HeaderActionItem
       key='search'
@@ -144,17 +134,6 @@ const Header = ({
   ]
 
   const menuItems = customMenuItems ?? [
-    ...(route.name !== FEEDBACK_ROUTE
-      ? [
-          <HeaderMenuItem
-            key='feedback'
-            title={t($ => $.feedback.title)}
-            onPress={navigateToFeedback}
-            closeMenu={() => setMenuVisible(false)}
-            icon='comment-text-outline'
-          />,
-        ]
-      : []),
     ...additionalMenuItems.map(({ key, ...item }) => (
       <HeaderMenuItem key={key} {...item} closeMenu={() => setMenuVisible(false)} />
     )),
@@ -170,6 +149,8 @@ const Header = ({
   const defaultMenu = (
     <HeaderMenu
       navigation={navigation}
+      route={route}
+      feedbackSlug={getSlugForRoute()}
       visible={menuVisible}
       setVisible={setMenuVisible}
       menuItems={menuItems}
@@ -183,8 +164,7 @@ const Header = ({
       <Horizontal>
         <HeaderBox route={route} navigation={navigation} goBack={goBack} regionName={regionName} />
         <ActionButtons items={items} />
-        {/* Passing null should hide the menu, so don't simplify this to menu ?? defaultMenu */}
-        {menu !== undefined ? menu : defaultMenu}
+        {menu ?? defaultMenu}
       </Horizontal>
     </HeaderContainer>
   )
