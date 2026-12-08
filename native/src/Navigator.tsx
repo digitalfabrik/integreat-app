@@ -148,12 +148,12 @@ const Navigator = (): ReactElement | null => {
 
       <Stack.Group screenOptions={{ header: defaultHeader }}>
         <Stack.Screen name={IMPRINT_ROUTE} component={ImprintContainer} />
-        <Stack.Screen name={FEEDBACK_ROUTE} component={FeedbackContainer} />
         <Stack.Screen name={CHAT_ROUTE} component={Chat} />
-        <Stack.Screen name={REGIONS_ROUTE} component={Regions} />
       </Stack.Group>
 
       <Stack.Group screenOptions={{ header: minimalMenuHeader }}>
+        <Stack.Screen name={FEEDBACK_ROUTE} component={FeedbackContainer} />
+        <Stack.Screen name={REGIONS_ROUTE} component={Regions} />
         <Stack.Screen name={SETTINGS_ROUTE} component={Settings} />
         <Stack.Screen name={OPEN_SOURCE_ROUTE} component={OpenSource} />
         <Stack.Screen name={EXTERNAL_SOURCES_ROUTE} component={ExternalSources} />
