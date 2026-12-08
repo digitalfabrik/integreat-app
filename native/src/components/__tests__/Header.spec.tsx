@@ -6,7 +6,10 @@ import {
   BOTTOM_TAB_ROUTE,
   CATEGORIES_ROUTE,
   CATEGORIES_TAB_ROUTE,
+  EVENTS_ROUTE,
+  FEEDBACK_ROUTE,
   CategoriesRouteType,
+  EventsRouteType,
   EVENTS_TAB_ROUTE,
   LANGUAGES_ROUTE,
   IMPRINT_ROUTE,
@@ -99,7 +102,7 @@ describe('Header', () => {
     languages?: LanguageModel[]
     availableLanguages?: string[]
     shareUrl?: string
-    route?: RouteProps<CategoriesRouteType | PlacesRouteType | ImprintRouteType | NewsRouteType>
+    route?: RouteProps<CategoriesRouteType | EventsRouteType | PlacesRouteType | ImprintRouteType | NewsRouteType>
     menuItems?: ReactElement[]
   }) =>
     render(
@@ -375,4 +378,26 @@ describe('Header', () => {
     await fireEvent.press(getByTestId('header-overflow-menu-button'))
     expect(queryByText(t('categories:pdf.create'))).toBeNull()
   })
+
+  it.each`
+    route                                                                                    | routeName           | slug
+    ${{ key: 'key-0', name: CATEGORIES_ROUTE, params: { path: '/augsburg/de/willkommen' } }} | ${CATEGORIES_ROUTE} | ${'willkommen'}
+    ${{ key: 'key-0', name: EVENTS_ROUTE, params: { slug: 'event-1' } }}                     | ${EVENTS_ROUTE}     | ${'event-1'}
+    ${{ key: 'key-0', name: IMPRINT_ROUTE, params: {} }}                                     | ${IMPRINT_ROUTE}    | ${IMPRINT_ROUTE}
+  `(
+    'should navigate to feedback for $routeName with the slug of the current page',
+    async ({ route, routeName, slug }) => {
+      const { getByLabelText, getByText } = await renderHeader({ route })
+      await fireEvent.press(getByLabelText('settings:title'))
+      await fireEvent.press(getByText('feedback:title'))
+
+      expect(navigation.navigate).toHaveBeenCalledWith(FEEDBACK_ROUTE, {
+        routeName,
+        language: languageModel.code,
+        regionCode: regionModel.code,
+        slug,
+        query: undefined,
+      })
+    },
+  )
 })
