@@ -17,13 +17,14 @@ import Snackbar from './base/Snackbar'
 
 type FeedbackContainerProps = {
   slug: string | null
+  regionCode: string | null
 }
 
-const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | null => {
+const FeedbackContainer = ({ slug, regionCode }: FeedbackContainerProps): ReactElement | null => {
   const [feedbackQueryParam, setFeedbackQueryParam] = useQueryParam(FEEDBACK_QUERY_KEY)
   const [queryParams] = useSearchParams()
   const { t } = useTranslation()
-  const { route, regionCode, languageCode } = useRouteParams()
+  const { route, languageCode } = useRouteParams()
   const { searchText } = parseQueryParams(queryParams)
   const query = route === SEARCH_ROUTE ? searchText : undefined
   const rating = typeof feedbackQueryParam === 'string' ? feedbackQueryParam : null
@@ -54,7 +55,7 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
       const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
       await feedbackEndpoint.request({
         routeName: route,
-        region: regionCode ?? null,
+        region: regionCode,
         language: languageCode,
         comment,
         contactMail,

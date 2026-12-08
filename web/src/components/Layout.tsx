@@ -99,6 +99,7 @@ type LayoutProps = {
   fitScreen?: boolean
   skipToContentVisible?: boolean
   feedbackSlug?: string | null
+  feedbackRegionCode?: string | null
 }
 
 const Layout = ({
@@ -109,6 +110,7 @@ const Layout = ({
   fitScreen = false,
   skipToContentVisible = true,
   feedbackSlug = null,
+  feedbackRegionCode = null,
 }: LayoutProps): ReactElement => {
   const dimensions = useDimensions()
   const { ttsPlayerHeight, bottomNavigationHeight } = dimensions
@@ -128,7 +130,7 @@ const Layout = ({
         </Main>
       </Body>
       {footer}
-      <FeedbackContainer slug={feedbackSlug} />
+      <FeedbackContainer slug={feedbackSlug} regionCode={feedbackRegionCode} />
     </RichLayout>
   )
 }

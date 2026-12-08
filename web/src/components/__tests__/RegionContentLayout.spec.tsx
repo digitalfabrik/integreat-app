@@ -16,7 +16,9 @@ jest.mock('../../hooks/useDimensions')
 jest.mock('../../hooks/useQueryFromEndpoint')
 jest.mock('../Footer', () => () => <div>Footer</div>)
 jest.mock('../RegionContentHeader', () => () => <div>RegionContentHeader</div>)
-jest.mock('../FeedbackContainer', () => () => <div>FeedbackContainer</div>)
+jest.mock('../FeedbackContainer', () => ({ regionCode }: { regionCode: string | null }) => (
+  <div>{`FeedbackContainer ${regionCode}`}</div>
+))
 
 describe('RegionContentLayout', () => {
   beforeEach(jest.clearAllMocks)
@@ -123,9 +125,9 @@ describe('RegionContentLayout', () => {
     expect(() => getByText('Footer')).toThrow()
   })
 
-  it('should show FeedbackContainer', () => {
+  it('should show FeedbackContainer for the region', () => {
     const { getByText } = renderRegionContentLayout(false)
-    expect(getByText('FeedbackContainer')).toBeTruthy()
+    expect(getByText(`FeedbackContainer ${regionModel.code}`)).toBeTruthy()
   })
 
   describe('skip to content', () => {

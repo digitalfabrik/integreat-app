@@ -3,7 +3,7 @@ import React from 'react'
 
 import { MAIN_IMPRINT_ROUTE, RATING_POSITIVE } from 'shared'
 
-import { RoutePatterns } from '../../routes'
+import { regionContentPattern, RoutePatterns } from '../../routes'
 import { renderRoute } from '../../testing/render'
 import GeneralHeader from '../GeneralHeader'
 import Layout from '../Layout'
@@ -19,10 +19,10 @@ jest.mock('shared/api', () => ({
 describe('GeneralHeader', () => {
   beforeEach(jest.clearAllMocks)
 
-  it('should send feedback without a region', () => {
+  const sendFeedback = (pathname: string, routePattern: string) => {
     const { getByLabelText, getByText } = renderRoute(<Layout header={<GeneralHeader languageCode='de' />} />, {
-      pathname: `/${MAIN_IMPRINT_ROUTE}/de`,
-      routePattern: RoutePatterns[MAIN_IMPRINT_ROUTE],
+      pathname,
+      routePattern,
     })
 
     fireEvent.click(getByLabelText('common:labels.menu'))
@@ -30,10 +30,21 @@ describe('GeneralHeader', () => {
     fireEvent.click(getByText('feedback:rating.useful'))
     getByText('common:privacy.confirmation').click()
     fireEvent.click(getByText('common:actions.send'))
+  }
+
+  it('should send feedback without a region', () => {
+    sendFeedback(`/${MAIN_IMPRINT_ROUTE}/de`, RoutePatterns[MAIN_IMPRINT_ROUTE])
 
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith(
       expect.objectContaining({ routeName: MAIN_IMPRINT_ROUTE, region: null, language: 'de', rating: RATING_POSITIVE }),
     )
+  })
+
+  it('should send feedback without a region on region error pages', () => {
+    sendFeedback('/invalid/de', regionContentPattern)
+
+    expect(mockRequest).toHaveBeenCalledTimes(1)
+    expect(mockRequest).toHaveBeenCalledWith(expect.objectContaining({ region: null, language: 'de' }))
   })
 })

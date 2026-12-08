@@ -31,7 +31,7 @@ describe('FeedbackContainer', () => {
     renderAllRoutes(path, {
       RegionContentElement: (
         <>
-          <FeedbackContainer slug={null} />
+          <FeedbackContainer slug={null} regionCode='augsburg' />
           {opener}
         </>
       ),
