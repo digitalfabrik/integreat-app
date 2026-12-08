@@ -368,7 +368,7 @@
       "description": "Terima notifikasi push untuk berita lokal terbaru"
     },
     "contrast": {
-      "title": "Kontras tinggi (beta)",
+      "title": "Kontras tinggi",
       "description": "Mode kontras meningkatkan keterbacaan"
     },
     "externalSources": {

@@ -368,7 +368,7 @@
       "description": "Nhận thông báo đẩy về các tin tức mới nhất tại địa phương"
     },
     "contrast": {
-      "title": "Độ tương phản cao (thử nghiệm)",
+      "title": "Độ tương phản cao",
       "description": "Chế độ tương phản cao giúp cải thiện khả năng đọc"
     },
     "externalSources": {

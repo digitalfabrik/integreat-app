@@ -368,7 +368,7 @@
       "description": "Primaj push obaveštenja za najnovije lokalne vesti"
     },
     "contrast": {
-      "title": "Visok kontrast (beta)",
+      "title": "Visok kontrast",
       "description": "Režim visokog kontrasta poboljšava čitljivost"
     },
     "externalSources": {
