@@ -118,8 +118,8 @@
       "description": "Man la <strong>{{name}}</strong>, sa ndimbalu dijitaal ngir cëñ. Tàyyéel laaj ma sa laaj."
     },
     "startNew": {
-      "title": "Tambali waxiin bu yees",
-      "description": "Ndax dëgg-dëgg bëgg nga tambali waxiin bu yees? Liy dundu léegi ci waxiin bi dina réer."
+      "title": "Tàmbali waxiin bu yees",
+      "description": "Ndax dëgg-dëgg bëgg nga tàmbali waxiin bu yees? Liy dundu léegi ci waxiin bi dina réer."
     },
     "unread_one": "1 bataaxal buñ jangul",
     "unread_two": "{{count}} bataaxali waxiin yuñ jangul",
@@ -147,7 +147,7 @@
       "openExternal": "Ubbi ci biti",
       "goToPage": "Dem ci xët {{number}}",
       "showMore": "Wone leneen",
-      "showLess": "Waññi li ngay wone",
+      "showLess": "Wàññi li ngay wone",
       "showFilters": "Wone tànneef yi",
       "hideFilters": "Nëbb tànneef yi"
     },
@@ -165,7 +165,7 @@
     },
     "labels": {
       "description": "Faramfacce",
-      "menu": "Njël / Njëlbéen",
+      "menu": "Njël",
       "getOnPlayStore": "JËLI KO — Ci Google Play Store",
       "assistant": {
         "title": "Ndimbalu Dijitaal",
@@ -175,7 +175,7 @@
       "aiSupported": "Jàppalewu ak Xel mu Faŋŋ (IA)"
     },
     "meta": {
-      "description": "{{appName}} mooy sa gindikaayu dijitaal ngir dund ci Almaañ. Gisal xibaari gox bi, xéw-xéw yi ak ndigal yi. Yeesal na saa su ne te am na ci sa làkk."
+      "description": "{{appName}} mooy sa gindikaayu dijitaal ngir dund ci Almaañ. Gisal xibaari gox bi, xew-xew yi ak ndigal yi. Yeesal na saa su ne te am na ci sa làkk."
     },
     "privacy": {
       "title": "Càllaley kumpa",
@@ -213,11 +213,11 @@
     "tryAgain": "Jéematel"
   },
   "events": {
-    "title": "Xéw-xéw yi",
+    "title": "Xew-xew yi",
     "onlineMeeting": "Ndaaje ci biir internet",
     "error": {
-      "notFound": "Gisul xéw-xéw bii.",
-      "nothingFound": "Amul benn xéw-xéw bu ñu gis."
+      "notFound": "Gisul xew-xew bii.",
+      "nothingFound": "Amul benn xew-xew bu ñu gis."
     },
     "recurrence": {
       "recurring": "lu koy délsiwat",
@@ -396,7 +396,7 @@
     },
     "filter": {
       "adjust": "Tànn barab yi",
-      "onlyOpen": "Wone rek barab yi ubbeeku leegi",
+      "onlyOpen": "Wone rekk barab yi ubbeeku leegi",
       "categories": "Wàll yi",
       "alphabet": "A-Z",
       "show_zero": "Wone 0 barab",
@@ -549,7 +549,7 @@
   "tts": {
     "title": "Jàng ko mu leer",
     "pause": "Taxawal ndànk",
-    "play": "Tambali",
+    "play": "Tàmbali",
     "error": {
       "languageNotSupported": "Làmmiñ gi baaxul ci lii.",
       "nothingToRead": {
