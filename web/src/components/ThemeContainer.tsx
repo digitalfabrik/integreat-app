@@ -8,7 +8,7 @@ import rtlPlugin from '@mui/stylis-plugin-rtl'
 import React, { ReactElement, ReactNode, useMemo } from 'react'
 import { prefixer } from 'stylis'
 
-import { parseQueryParams, ThemeType } from 'shared'
+import { parseQueryParams, parseTheme, THEME_DARK, THEME_LIGHT, ThemeType } from 'shared'
 import { UiDirectionType } from 'translations'
 
 import buildConfig from '../constants/buildConfig'
@@ -29,14 +29,14 @@ const rtlCache = createCache({
 })
 
 const createTheme = (themeType: ThemeType, contentDirection: UiDirectionType): Omit<Theme, 'toggleTheme'> => {
-  const isContrast = themeType === 'contrast'
-  const theme = isContrast ? buildConfig().darkTheme : buildConfig().lightTheme
+  const dark = themeType === THEME_DARK
+  const theme = dark ? buildConfig().darkTheme : buildConfig().lightTheme
   const typography = prepareTypography(buildConfig().fonts)
 
   return responsiveFontSizes(
     createMuiTheme({
       contentDirection,
-      isContrastTheme: isContrast,
+      dark,
       breakpoints: {
         values: BREAKPOINTS,
       },
@@ -225,10 +225,10 @@ const ThemeContainer = ({ children, contentDirection }: ThemeContainerProps): Re
     initialValue: 'light',
   })
 
-  const themeType = queryTheme ?? storageThemeType
+  const themeType = queryTheme ?? parseTheme(storageThemeType) ?? THEME_LIGHT
 
   const theme = useMemo(() => {
-    const toggleTheme = () => setStorageThemeType(themeType === 'light' ? 'contrast' : 'light')
+    const toggleTheme = () => setStorageThemeType(themeType === THEME_LIGHT ? THEME_DARK : THEME_LIGHT)
     return { ...createTheme(themeType, contentDirection), toggleTheme }
   }, [contentDirection, themeType, setStorageThemeType])
 

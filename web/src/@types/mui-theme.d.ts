@@ -12,13 +12,13 @@ declare module '@mui/material/Typography' {
 declare module '@mui/material/styles' {
   interface Theme {
     contentDirection: UiDirectionType
-    isContrastTheme: boolean
+    dark: boolean
     toggleTheme: () => void
   }
 
   interface ThemeOptions {
     contentDirection: UiDirectionType
-    isContrastTheme: boolean
+    dark: boolean
   }
 
   interface TypeBackground {

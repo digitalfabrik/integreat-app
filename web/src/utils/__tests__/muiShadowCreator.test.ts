@@ -23,8 +23,8 @@ describe('muiShadowCreator', () => {
     }
   })
 
-  it('should create shadows with the correct RGB color and shadow for contrast mode starting at index 1', () => {
-    const themeType = 'contrast'
+  it('should create shadows with the correct RGB color and shadow for dark theme starting at index 1', () => {
+    const themeType = 'dark'
     const result = muiShadowCreator(themeType)
     for (let index = 1; index < MUI_SHADOW_ARRAY_LENGTH; index += 1) {
       expect(result[index]).toBe(
