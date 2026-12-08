@@ -9,7 +9,8 @@ import {
   OPEN_SOURCE_ROUTE,
   MAIN_IMPRINT_ROUTE,
   SettingsRouteType,
-  ThemeType,
+  THEME_DARK,
+  THEME_LIGHT,
 } from 'shared'
 
 import { SnackbarType } from '../components/SnackbarContainer'
@@ -93,9 +94,9 @@ const createSettingsSections = ({
   {
     title: t($ => $.settings.contrast.title),
     description: t($ => $.settings.contrast.description),
-    getSettingValue: (settings: SettingsType) => settings.selectedTheme === 'contrast',
+    getSettingValue: (settings: SettingsType) => settings.selectedTheme === THEME_DARK,
     onPress: () => {
-      const newTheme: ThemeType = settings.selectedTheme === 'light' ? 'contrast' : 'light'
+      const newTheme = settings.selectedTheme === THEME_LIGHT ? THEME_DARK : THEME_LIGHT
       updateSettings({ selectedTheme: newTheme })
     },
   },

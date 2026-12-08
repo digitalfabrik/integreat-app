@@ -51,9 +51,9 @@ describe('useQueryParam', () => {
   })
 
   it('should preserve other query params when updating one', () => {
-    const result = renderUseQueryParam('chat', '/?theme=contrast')
+    const result = renderUseQueryParam('chat', '/?theme=dark')
     act(() => result.current.setValue(true))
-    expect(result.current.search).toContain('theme=contrast')
+    expect(result.current.search).toContain('theme=dark')
     expect(result.current.search).toContain('chat=true')
   })
 })

@@ -18,7 +18,7 @@ const StyledButton = styled(MuiToggleButton)(({ theme }) => ({
   wordBreak: 'break-word',
   hyphens: 'auto',
 
-  ...(theme.isContrastTheme && {
+  ...(theme.dark && {
     '&.Mui-selected': {
       color: theme.palette.primary.contrastText,
       backgroundColor: theme.palette.primary.main,

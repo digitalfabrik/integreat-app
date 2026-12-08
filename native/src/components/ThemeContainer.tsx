@@ -2,7 +2,7 @@ import React, { ReactElement, useMemo } from 'react'
 import { configureFonts, PaperProvider } from 'react-native-paper'
 import { DefaultTheme, ThemeProvider } from 'styled-components/native'
 
-import { ThemeType } from 'shared'
+import { THEME_DARK, ThemeType } from 'shared'
 
 import buildConfig from '../constants/buildConfig'
 import { prepareTypography } from '../constants/typography'
@@ -27,12 +27,13 @@ type ThemeContainerProps = {
 }
 
 export const theme = (themeType: ThemeType): DefaultTheme => {
-  const palette = themeType === 'contrast' ? buildConfig().darkTheme.palette : buildConfig().lightTheme.palette
+  const dark = themeType === THEME_DARK
+  const palette = dark ? buildConfig().darkTheme.palette : buildConfig().lightTheme.palette
   // Replicate the colors for alerts of mui on web, see https://mui.com/material-ui/react-alert/
-  const alert = themeType === 'contrast' ? darkAlertColors : lightAlertColors
+  const alert = dark ? darkAlertColors : lightAlertColors
 
   return {
-    dark: themeType === 'contrast',
+    dark,
     fonts: configureFonts({ config: prepareTypography(buildConfig().fonts) }),
     colors: {
       primary: palette.primary.main,

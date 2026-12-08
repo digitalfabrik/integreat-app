@@ -7,8 +7,8 @@ import { THEME_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import ThemeContainer from '../ThemeContainer'
 
 const TestChild = () => {
-  const { isContrastTheme } = useTheme()
-  return <span>{isContrastTheme ? 'contrast' : 'light'}</span>
+  const { dark } = useTheme()
+  return <span>{dark ? 'dark' : 'light'}</span>
 }
 
 const renderThemeContainer = () =>
@@ -25,20 +25,37 @@ describe('ThemeContainer', () => {
 
   it('should prefer the theme query param over the stored theme', () => {
     localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify('light'))
+    window.history.replaceState({}, '', '/test?theme=dark')
+
+    const { getByText } = renderThemeContainer()
+
+    expect(getByText('dark')).toBeInTheDocument()
+  })
+
+  it('should fall back to the stored theme when no theme query param is present', () => {
+    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify('dark'))
+    window.history.replaceState({}, '', '/test')
+
+    const { getByText } = renderThemeContainer()
+
+    expect(getByText('dark')).toBeInTheDocument()
+  })
+
+  it('should use the dark theme for the legacy contrast theme query param', () => {
     window.history.replaceState({}, '', '/test?theme=contrast')
 
     const { getByText } = renderThemeContainer()
 
-    expect(getByText('contrast')).toBeInTheDocument()
+    expect(getByText('dark')).toBeInTheDocument()
   })
 
-  it('should fall back to the stored theme when no theme query param is present', () => {
+  it('should use the dark theme for the legacy stored contrast theme', () => {
     localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify('contrast'))
     window.history.replaceState({}, '', '/test')
 
     const { getByText } = renderThemeContainer()
 
-    expect(getByText('contrast')).toBeInTheDocument()
+    expect(getByText('dark')).toBeInTheDocument()
   })
 
   it('should keep outlined chips visible on keyboard focus', () => {

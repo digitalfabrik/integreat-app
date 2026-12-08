@@ -41,7 +41,7 @@ const RemoteContent = ({
   const [contentIframeSources, setContentIframeSources] = useState<IframeSources>({})
   const { mobile, window } = useDimensions()
   const { t } = useTranslation()
-  const { isContrastTheme } = useTheme()
+  const { dark } = useTheme()
 
   const handleAnchorClick = useCallback(
     (event: MouseEvent) => {
@@ -73,7 +73,7 @@ const RemoteContent = ({
         element.style.removeProperty('color')
       }
       if (element instanceof HTMLImageElement && element.src.endsWith('.svg')) {
-        if (isContrastTheme) {
+        if (dark) {
           element.style.setProperty('filter', 'invert(1)')
         } else {
           element.style.removeProperty('filter')
@@ -120,7 +120,7 @@ const RemoteContent = ({
     addExternalSource,
     mobile,
     window.width,
-    isContrastTheme,
+    dark,
   ])
 
   const dangerouslySetInnerHTML = useMemo(
