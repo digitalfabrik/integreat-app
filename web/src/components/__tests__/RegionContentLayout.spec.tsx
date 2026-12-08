@@ -15,9 +15,14 @@ import RegionContentLayout from '../RegionContentLayout'
 jest.mock('../../hooks/useDimensions')
 jest.mock('../../hooks/useQueryFromEndpoint')
 jest.mock('../Footer', () => () => <div>Footer</div>)
-jest.mock('../RegionContentHeader', () => () => <div>RegionContentHeader</div>)
-jest.mock('../FeedbackContainer', () => ({ regionCode }: { regionCode: string | null }) => (
-  <div>{`FeedbackContainer ${regionCode}`}</div>
+jest.mock('../RegionContentHeader', () => ({ showFeedback }: { showFeedback: boolean }) => (
+  <div>
+    <div>RegionContentHeader</div>
+    {showFeedback && <div>FeedbackMenuItem</div>}
+  </div>
+))
+jest.mock('../FeedbackContainer', () => ({ slug }: { slug: string | null }) => (
+  <div>{`FeedbackContainer ${slug ?? 'without slug'}`}</div>
 ))
 
 describe('RegionContentLayout', () => {
@@ -74,7 +79,8 @@ describe('RegionContentLayout', () => {
       region = regionModel,
       path = '/augsburg/de',
       category,
-    }: { region?: RegionModel; path?: string; category?: CategoryModel } = {},
+      slug = null,
+    }: { region?: RegionModel; path?: string; category?: CategoryModel; slug?: string | null } = {},
   ): RenderResult =>
     renderAllRoutes(path, {
       RegionContentElement: (
@@ -85,7 +91,7 @@ describe('RegionContentLayout', () => {
           languageCode={language}
           languageChangePaths={languageChangePaths}
           pageTitle='Test Page'
-          slug={null}
+          slug={slug}
           isLoading={isLoading}>
           <MockNode />
         </RegionContentLayout>
@@ -125,10 +131,24 @@ describe('RegionContentLayout', () => {
     expect(() => getByText('Footer')).toThrow()
   })
 
-  it('should show FeedbackContainer for the region', () => {
-    const { getByText } = renderRegionContentLayout(false)
-    expect(getByText(`FeedbackContainer ${regionModel.code}`)).toBeTruthy()
+  it('should show FeedbackContainer with the slug of the page', () => {
+    const { getByText } = renderRegionContentLayout(false, undefined, { slug: 'willkommen' })
+    expect(getByText('FeedbackContainer willkommen')).toBeTruthy()
   })
+
+  it.each([
+    { desktop: false, hasToolbar: true, menuItemVisible: true },
+    { desktop: false, hasToolbar: false, menuItemVisible: true },
+    { desktop: true, hasToolbar: false, menuItemVisible: true },
+    { desktop: true, hasToolbar: true, menuItemVisible: false },
+  ])(
+    'should show the feedback menu item: $menuItemVisible (desktop: $desktop, toolbar: $hasToolbar)',
+    ({ desktop, hasToolbar, menuItemVisible }) => {
+      mocked(useDimensions).mockImplementation(() => ({ ...mockDimensions, desktop, mobile: !desktop }))
+      const { queryByText } = renderRegionContentLayout(false, hasToolbar ? <div>Toolbar</div> : undefined)
+      expect(queryByText('FeedbackMenuItem') !== null).toBe(menuItemVisible)
+    },
+  )
 
   describe('skip to content', () => {
     const skipToContent = 'common:a11y.skipToContent'
