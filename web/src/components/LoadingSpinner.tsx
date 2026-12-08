@@ -3,19 +3,11 @@ import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 
 /** From https://github.com/ConnorAtherton/loaders.css/blob/master/loaders.css */
-const lineScaleParty = keyframes`
-  0% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(0.5);
-  }
-
-  100% {
-    transform: scale(1);
-  }
-`
+const lineScaleParty = keyframes({
+  '0%': { transform: 'scale(1)' },
+  '50%': { transform: 'scale(0.5)' },
+  '100%': { transform: 'scale(1)' },
+})
 
 const Spinner = styled('div')(({ theme }) => ({
   marginTop: 50,

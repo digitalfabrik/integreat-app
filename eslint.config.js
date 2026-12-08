@@ -129,7 +129,7 @@ export default defineConfig([
         ...airbnbRules.base.style.rules['no-restricted-syntax'],
         {
           selector:
-            "TaggedTemplateExpression > .tag Identifier[name='styled'], TaggedTemplateExpression > Identifier.tag[name='css']",
+            "TaggedTemplateExpression > .tag Identifier[name='styled'], TaggedTemplateExpression > Identifier.tag[name=/^(css|keyframes)$/]",
           message: 'Use the object syntax for styles, e.g. styled(Component)(({ theme }) => ({ ... })).',
         },
       ],
