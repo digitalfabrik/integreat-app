@@ -368,7 +368,7 @@
       "description": "Přijímat push oznámení o nejnovějších místních zprávách"
     },
     "contrast": {
-      "title": "Vysoký kontrast (beta)",
+      "title": "Vysoký kontrast",
       "description": "Režim vysokého kontrastu zlepšuje čitelnost"
     },
     "externalSources": {

@@ -21,7 +21,7 @@ const StyledListItem = styled(ListItem)`
 const StyledImage = styled('img')`
   width: 40px;
   height: 40px;
-  filter: ${props => (props.theme.isContrastTheme ? 'invert(1)' : 'none')};
+  filter: ${props => (props.theme.dark ? 'invert(1)' : 'none')};
   object-fit: contain;
 `
 const StyledListItemButton = styled(ListItemButton)`

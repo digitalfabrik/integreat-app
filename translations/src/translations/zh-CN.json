@@ -368,7 +368,7 @@
       "description": "接收最新本地资讯的推送通知"
     },
     "contrast": {
-      "title": "高对比度（测试版）",
+      "title": "高对比度",
       "description": "开启高对比度模式以提升可读性"
     },
     "externalSources": {

@@ -368,7 +368,7 @@
       "description": "Recibir notificaciones push con las últimas noticias locales"
     },
     "contrast": {
-      "title": "Alto contraste (beta)",
+      "title": "Alto contraste",
       "description": "El modo de contraste mejora la legibilidad"
     },
     "externalSources": {

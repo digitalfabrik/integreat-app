@@ -478,7 +478,7 @@
       "description": "Push-Benachrichtigungen für die neuesten lokalen Nachrichten erhalten"
     },
     "contrast": {
-      "title": "Hoher Kontrast (beta)",
+      "title": "Hoher Kontrast",
       "description": "Mit dem Kontrastmodus wird die Lesbarkeit verbessert"
     },
     "externalSources": {

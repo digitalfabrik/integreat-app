@@ -480,7 +480,7 @@ const resources = {
       "description": "Receive push notifications for the latest local news"
     },
     "contrast": {
-      "title": "High Contrast (beta)",
+      "title": "High Contrast",
       "description": "The contrast mode improves the readability"
     },
     "externalSources": {

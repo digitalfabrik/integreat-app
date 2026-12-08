@@ -150,10 +150,10 @@ const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boole
     border-radius: 4px;
     background-repeat: no-repeat;
     background-color: ${props =>
-      props.theme.isContrastTheme ? `${props.theme.palette.text.primary}10` : 'rgb(127 127 127 / 15%)'};
+      props.theme.dark ? `${props.theme.palette.text.primary}10` : 'rgb(127 127 127 / 15%)'};
     background-image:
       linear-gradient(to right, ${props => props.theme.palette.background.default}F0 0 100%),
-      url(${props => (props.theme.isContrastTheme ? PersonLightIcon : PersonIcon)});
+      url(${props => (props.theme.dark ? PersonLightIcon : PersonIcon)});
     background-blend-mode: difference;
     background-position:
       calc(100% + 32px) 100%,

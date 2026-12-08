@@ -368,7 +368,7 @@
       "description": "En güncel yerel haberler için anlık bildirimler al"
     },
     "contrast": {
-      "title": "Yüksek kontrast (beta)",
+      "title": "Yüksek kontrast",
       "description": "Kontrast modu okunabilirliği artırır"
     },
     "externalSources": {

@@ -368,7 +368,7 @@
       "description": "Recevoir des notifications push pour les dernières actualités locales"
     },
     "contrast": {
-      "title": "Contraste élevé (bêta)",
+      "title": "Contraste élevé",
       "description": "Le mode contraste élevé améliore la lisibilité"
     },
     "externalSources": {

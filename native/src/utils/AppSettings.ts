@@ -1,7 +1,7 @@
 import LegacyAsyncStorage, { AsyncStorage, createAsyncStorage } from '@react-native-async-storage/async-storage'
 import { mapValues } from 'lodash'
 
-import { ExternalSourcePermissions, ThemeType, VisitedIdsType } from 'shared'
+import { ExternalSourcePermissions, parseTheme, ThemeType, VisitedIdsType } from 'shared'
 
 import { log, captureError } from './sentry'
 
@@ -93,7 +93,11 @@ class AppSettings {
         return defaultSettings[key as keyof SettingsType]
       }
 
-      return JSON.parse(value) ?? defaultSettings[key as keyof SettingsType]
+      const parsedValue = JSON.parse(value)
+      if (key === 'selectedTheme') {
+        return parseTheme(parsedValue) ?? defaultSettings.selectedTheme
+      }
+      return parsedValue ?? defaultSettings[key as keyof SettingsType]
     })
   }
 
