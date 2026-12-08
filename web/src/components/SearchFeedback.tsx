@@ -106,7 +106,7 @@ const SearchFeedback = ({ hasResults, isChatEnabled }: SearchFeedbackProps): Rea
         language: languageCode,
         comment: '',
         contactMail: '',
-        searchTerm: searchText,
+        query: searchText,
         rating: RATING_NEGATIVE,
       })
 

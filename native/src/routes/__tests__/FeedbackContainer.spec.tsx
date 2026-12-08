@@ -59,7 +59,6 @@ describe('FeedbackContainer', () => {
       comment: '',
       contactMail: '',
       query: undefined,
-      searchTerm: undefined,
     })
   })
 
@@ -85,7 +84,6 @@ describe('FeedbackContainer', () => {
       comment,
       contactMail,
       query: undefined,
-      searchTerm: undefined,
     })
   })
 
@@ -125,7 +123,6 @@ describe('FeedbackContainer', () => {
       comment: '',
       contactMail: '',
       query,
-      searchTerm: query,
       slug: undefined,
     })
   })
@@ -153,7 +150,6 @@ describe('FeedbackContainer', () => {
       comment: '',
       contactMail: '',
       query,
-      searchTerm: query,
       slug: undefined,
     })
   })

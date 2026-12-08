@@ -81,7 +81,6 @@ describe('FeedbackContainer', () => {
       contactMail: '',
       rating: RATING_POSITIVE,
       query,
-      searchTerm: query,
       slug: undefined,
     })
   })
@@ -141,8 +140,7 @@ describe('FeedbackContainer', () => {
       comment: '',
       contactMail: '',
       rating: RATING_NEGATIVE,
-      query,
-      searchTerm: fullSearchTerm,
+      query: fullSearchTerm,
       slug: undefined,
     })
   })

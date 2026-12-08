@@ -59,8 +59,7 @@ describe('feedback', () => {
         routeName: CATEGORIES_ROUTE,
         comment: 'comment',
         contactMail: '',
-        query: 'query',
-        searchTerm: 'query full',
+        query: 'query full',
       }),
     ).toEqual(formData)
   })
@@ -82,7 +81,6 @@ describe('feedback', () => {
         comment: '',
         contactMail: '',
         query: '',
-        searchTerm: '',
       }),
     ).toEqual(formData)
   })
@@ -103,7 +101,6 @@ describe('feedback', () => {
         comment: '',
         contactMail: '',
         query: '',
-        searchTerm: '',
       }),
     ).toEqual(formData)
   })
