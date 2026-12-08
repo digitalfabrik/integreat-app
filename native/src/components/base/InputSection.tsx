@@ -9,9 +9,9 @@ import { isRTLText } from '../../constants/contentDirection'
 const DEFAULT_MULTI_LINE_NUMBER = 3
 const LINE_HEIGHT = 24
 
-const Container = styled.View`
-  gap: 4px;
-`
+const Container = styled.View({
+  gap: 4,
+})
 
 type InputSectionProps = {
   title?: string

@@ -8,12 +8,13 @@ import useSnackbar from '../hooks/useSnackbar'
 import { log } from '../utils/sentry'
 import Text from './base/Text'
 
-const Container = styled.View`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 16px 0;
-`
+const Container = styled.View({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
+  paddingVertical: 16,
+  paddingHorizontal: 0,
+})
 
 type SwitchCmsUrlButtonProps = {
   clearResourcesAndCache: () => void

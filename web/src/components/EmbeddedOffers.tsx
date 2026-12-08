@@ -8,9 +8,9 @@ import { RegionRouteProps } from '../routes'
 import MalteHelpForm from './MalteHelpForm'
 import SprungbrettOffer from './SprungbrettOffer'
 
-const Container = styled('div')<{ withMargin: boolean }>`
-  ${props => props.withMargin && 'margin-top: 48px;'}
-`
+const Container = styled('div')<{ withMargin: boolean }>(({ withMargin }) => ({
+  ...(withMargin ? { marginTop: 48 } : {}),
+}))
 
 type EmbeddedOffersProps = {
   category: CategoryModel

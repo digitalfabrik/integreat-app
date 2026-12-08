@@ -13,17 +13,18 @@ import Text from './base/Text'
 
 const MARGIN_TOP = 8
 
-const EntryContainer = styled.View<{ language: string }>`
-  display: flex;
-  flex-direction: ${props => contentDirection(props.language)};
-  justify-content: space-between;
-  padding: 4px 16px;
-`
+const EntryContainer = styled.View<{ language: string }>(({ language }) => ({
+  display: 'flex',
+  flexDirection: contentDirection(language),
+  justifyContent: 'space-between',
+  paddingVertical: 4,
+  paddingHorizontal: 16,
+}))
 
-const Timeslot = styled.View`
-  display: flex;
-  flex-direction: column;
-`
+const Timeslot = styled.View({
+  display: 'flex',
+  flexDirection: 'column',
+})
 
 const styles = StyleSheet.create({
   entryRow: {

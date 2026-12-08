@@ -17,12 +17,12 @@ import useLoadRegions from '../hooks/useLoadRegions'
 import useSetRouteTitle from '../hooks/useSetRouteTitle'
 import LoadingErrorHandler from './LoadingErrorHandler'
 
-const Wrapper = styled(View)`
-  background-color: ${props => props.theme.colors.background};
-  padding: 20px;
-  flex-grow: 1;
-  gap: 16px;
-`
+const Wrapper = styled(View)(({ theme }) => ({
+  backgroundColor: theme.colors.background,
+  padding: 20,
+  flexGrow: 1,
+  gap: 16,
+}))
 
 type RegionsProps = {
   navigation: NavigationProps<RegionsRouteType>

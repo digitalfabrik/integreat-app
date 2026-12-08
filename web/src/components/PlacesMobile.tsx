@@ -26,20 +26,20 @@ const StyledIconButton = styled(IconButton)(({ theme }) => ({
   },
 }))
 
-const AttributionContainer = styled('div')<{ dimensions: Dimensions }>`
-  position: fixed;
-  right: 0;
-  bottom: calc(min(var(--rsbs-overlay-h, 0), ${props => props.dimensions.bottomSheet.snapPoints.medium}px));
-`
+const AttributionContainer = styled('div')<{ dimensions: Dimensions }>(({ dimensions }) => ({
+  position: 'fixed',
+  right: 0,
+  bottom: `calc(min(var(--rsbs-overlay-h, 0), ${dimensions.bottomSheet.snapPoints.medium}px))`,
+}))
 
-const MapControlsContainer = styled(AttributionContainer)`
-  right: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 24px;
-`
+const MapControlsContainer = styled(AttributionContainer)({
+  right: 16,
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  gap: 8,
+  marginBottom: 24,
+})
 
 const SkeletonPlaceContent = () => (
   <Stack sx={{ paddingX: 2 }}>

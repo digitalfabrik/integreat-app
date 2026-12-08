@@ -14,13 +14,13 @@ import buildConfig from '../constants/buildConfig'
 import FeedbackButtons from './FeedbackButtons'
 import PrivacyCheckbox from './PrivacyCheckbox'
 
-const OptionalHint = styled('p')`
-  text-align: end;
-`
+const OptionalHint = styled('p')({
+  textAlign: 'end',
+})
 
-const PrivacyFormControl = styled(FormControl)`
-  margin: 8px 0;
-`
+const PrivacyFormControl = styled(FormControl)({
+  margin: '8px 0',
+})
 
 type FeedbackProps = {
   language: string

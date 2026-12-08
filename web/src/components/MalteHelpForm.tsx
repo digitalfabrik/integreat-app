@@ -26,17 +26,17 @@ import Link from './base/Link'
 import RadioGroup from './base/RadioGroup'
 import Snackbar from './base/Snackbar'
 
-const Note = styled('div')`
-  display: flex;
-  padding-bottom: 10px;
-  gap: 20px;
-`
+const Note = styled('div')({
+  display: 'flex',
+  paddingBottom: 10,
+  gap: 20,
+})
 
-const Form = styled('form')`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-`
+const Form = styled('form')({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 12,
+})
 
 type MalteHelpFormProps = {
   pageTitle: string

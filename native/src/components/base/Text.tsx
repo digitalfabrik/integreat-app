@@ -6,9 +6,9 @@ import { TypographyVariant } from 'build-configs/TypographyType'
 
 const PaperText = customText<TypographyVariant>()
 
-const StyledText = styled(PaperText)`
-  color: ${props => props.theme.colors.onSurface};
-`
+const StyledText = styled(PaperText)(({ theme }) => ({
+  color: theme.colors.onSurface,
+}))
 
 type TextProps = React.ComponentProps<typeof PaperText>
 

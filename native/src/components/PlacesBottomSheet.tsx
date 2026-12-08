@@ -22,20 +22,21 @@ import Text from './base/Text'
 
 const SCROLL_OFFSET = 0.5
 
-const StyledBottomSheet = styled(BottomSheet)<{ isFullscreen: boolean }>`
-  ${props => props.isFullscreen && `background-color: ${props.theme.colors.background};`}
-`
+const StyledBottomSheet = styled(BottomSheet)<{ isFullscreen: boolean }>(({ theme, isFullscreen }) => ({
+  ...(isFullscreen ? { backgroundColor: theme.colors.background } : {}),
+}))
 
-const BottomSheetContent = styled.View`
-  flex: 1;
-  margin: 0 24px;
-`
+const BottomSheetContent = styled.View({
+  flex: 1,
+  marginVertical: 0,
+  marginHorizontal: 24,
+})
 
-const PlaceDetailsOverlay = styled.View`
-  position: absolute;
-  inset: 0;
-  background-color: ${props => props.theme.colors.background};
-`
+const PlaceDetailsOverlay = styled.View(({ theme }) => ({
+  position: 'absolute',
+  inset: 0,
+  backgroundColor: theme.colors.background,
+}))
 
 const PlaceListDivider = () => {
   // This is an alternative to <Divider/> because it has render issues inside BottomSheetFlatList

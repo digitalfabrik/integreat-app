@@ -13,9 +13,9 @@ import List from '../components/base/List'
 import buildConfig from '../constants/buildConfig'
 import useLocalStorage, { EXTERNAL_SOURCES_STORAGE_KEY } from '../hooks/useLocalStorage'
 
-const Description = styled('div')`
-  margin-bottom: 24px;
-`
+const Description = styled('div')({
+  marginBottom: 24,
+})
 
 type ExternalSourcesPageProps = { languageCode: string }
 

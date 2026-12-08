@@ -6,29 +6,30 @@ import { contentDirection } from '../constants/contentDirection'
 import SimpleImage, { ImageSourceType } from './SimpleImage'
 import Text from './base/Text'
 
-const ListItemView = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  padding: 12px 0;
-  gap: 8px;
-  align-items: center;
-`
+const ListItemView = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  paddingVertical: 12,
+  paddingHorizontal: 0,
+  gap: 8,
+  alignItems: 'center',
+}))
 
-const Thumbnail = styled(SimpleImage)`
-  width: 75px;
-  height: 75px;
-  flex-shrink: 0;
-`
+const Thumbnail = styled(SimpleImage)({
+  width: 75,
+  height: 75,
+  flexShrink: 0,
+})
 
-const Description = styled.View`
-  height: 100%;
-  flex: 1;
-`
+const Description = styled.View({
+  height: '100%',
+  flex: 1,
+})
 
-const TitleRow = styled.View`
-  flex-direction: row;
-  gap: 8px;
-  justify-content: space-between;
-`
+const TitleRow = styled.View({
+  flexDirection: 'row',
+  gap: 8,
+  justifyContent: 'space-between',
+})
 
 type ListItemProps = {
   thumbnail: ImageSourceType

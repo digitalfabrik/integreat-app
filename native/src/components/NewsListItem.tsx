@@ -34,9 +34,9 @@ const Styles = StyleSheet.create({
   },
 })
 
-export const Description = styled.View`
-  flex-direction: column;
-`
+export const Description = styled.View({
+  flexDirection: 'column',
+})
 
 const NewsListItem = ({ newsItem, regionCode, navigateToNews }: NewsListItemProps): ReactElement => {
   const { languageCode } = useAppContext()

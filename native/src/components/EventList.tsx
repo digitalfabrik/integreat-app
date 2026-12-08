@@ -15,9 +15,10 @@ import { contentAlignment } from '../constants/contentDirection'
 import useDateFilter from '../hooks/useDateFilter'
 import { ListEmptyComponent } from './List'
 
-const ListContainer = styled(Layout)`
-  padding: 0 8px;
-`
+const ListContainer = styled(Layout)({
+  paddingVertical: 0,
+  paddingHorizontal: 8,
+})
 
 type EventSection = {
   title: string | null

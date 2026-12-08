@@ -9,19 +9,19 @@ import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 
-const StyledTextField = styled(TextField)`
-  width: 100%;
+const StyledTextField = styled(TextField)({
+  width: '100%',
 
-  .${outlinedInputClasses.root} {
-    border-radius: 24px;
-    padding: 0 12px;
-    height: 48px;
-  }
+  [`& .${outlinedInputClasses.root}`]: {
+    borderRadius: 24,
+    padding: '0 12px',
+    height: 48,
+  },
 
-  .${formHelperTextClasses.root} {
-    margin-inline-start: 24px;
-  }
-`
+  [`& .${formHelperTextClasses.root}`]: {
+    marginInlineStart: 24,
+  },
+})
 
 type SearchInputProps = {
   id: string

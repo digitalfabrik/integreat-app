@@ -13,14 +13,14 @@ const StyledMuiSnackbar = styled(MUISnackbar)<{ dimensions: Dimensions }>(({ dim
   marginBottom: dimensions.bottomNavigationHeight,
 }))
 
-const StyledAlert = styled(Alert)`
-  display: flex;
-  align-items: center;
+const StyledAlert = styled(Alert)({
+  display: 'flex',
+  alignItems: 'center',
 
-  .${alertClasses.action} {
-    padding: 0 8px;
-  }
-`
+  [`& .${alertClasses.action}`]: {
+    padding: '0 8px',
+  },
+})
 
 export type SnackbarProps = {
   open: boolean

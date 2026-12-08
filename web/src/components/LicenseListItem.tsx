@@ -7,9 +7,9 @@ import { useTranslation } from 'react-i18next'
 
 import Link from './base/Link'
 
-const StyledParagraph = styled('p')`
-  margin: 0;
-`
+const StyledParagraph = styled('p')({
+  margin: 0,
+})
 
 type LicenseListItemProps = {
   name: string

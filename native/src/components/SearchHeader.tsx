@@ -9,12 +9,12 @@ import { NavigationProps } from '../constants/NavigationTypes'
 import { HeaderContainer } from './Header'
 import SearchInput from './SearchInput'
 
-const Horizontal = styled.View`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  flex: 1;
-  flex-direction: row;
-  align-items: center;
-`
+const Horizontal = styled.View(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+}))
 
 type SearchHeaderProps = {
   navigation: NavigationProps<SearchRouteType>

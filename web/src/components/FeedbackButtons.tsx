@@ -11,11 +11,11 @@ import { Rating, RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
 import SpacedToggleButtonGroup from './SpacedToggleButtonGroup'
 import ToggleButton from './base/ToggleButton'
 
-const StyledToggleButtonGroup = styled(SpacedToggleButtonGroup)`
-  display: flex;
-  justify-content: center;
-  gap: 16px;
-`
+const StyledToggleButtonGroup = styled(SpacedToggleButtonGroup)({
+  display: 'flex',
+  justifyContent: 'center',
+  gap: 16,
+})
 
 type FeedbackButtonsProps = {
   rating: Rating | null

@@ -14,64 +14,62 @@ import { TTS_PLAYER_ELEMENT_ID } from '../constants/layout'
 import { useScrollDimensions } from '../hooks/useDimensions'
 import useUpdateDimensions from '../hooks/useUpdateDimensions'
 
-const StyledTtsPlayer = styled('dialog')<{ bottom: number }>`
-  background-color: ${props => props.theme.palette.background.accent};
-  color: ${props => props.theme.palette.text.primary};
-  border-radius: 8px;
-  width: 300px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 32px 24px 24px;
-  position: fixed;
-  margin-bottom: 12px;
-  bottom: ${props => props.bottom}px;
-  gap: 16px;
-  border-color: transparent;
+const StyledTtsPlayer = styled('dialog')<{ bottom: number }>(({ theme, bottom }) => ({
+  backgroundColor: theme.palette.background.accent,
+  color: theme.palette.text.primary,
+  borderRadius: 8,
+  width: 300,
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  alignItems: 'center',
+  padding: '32px 24px 24px',
+  position: 'fixed',
+  marginBottom: 12,
+  bottom,
+  gap: 16,
+  borderColor: 'transparent',
 
-  /* Position tts player above bottom sheet */
-  z-index: 10;
-`
+  // Position tts player above bottom sheet
+  zIndex: 10,
+}))
 
-const StyledPanel = styled('div')`
-  display: flex;
-  align-items: center;
-  gap: 20px;
-`
+const StyledPanel = styled('div')({
+  display: 'flex',
+  alignItems: 'center',
+  gap: 20,
+})
 
-const PlayButton = styled(Button)`
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  transition:
-    box-shadow 0.2s ease,
-    transform 0.1s ease;
-  width: 48px;
-  height: 48px;
-  border-radius: 48px;
-`
+const PlayButton = styled(Button)({
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  transition: 'box-shadow 0.2s ease, transform 0.1s ease',
+  width: 48,
+  height: 48,
+  borderRadius: 48,
+})
 
-const StyledIconButton = styled(IconButton)`
-  display: flex;
-  gap: 4px;
-  align-items: center;
-`
+const StyledIconButton = styled(IconButton)({
+  display: 'flex',
+  gap: 4,
+  alignItems: 'center',
+})
 
-const HeaderText = styled(Typography)`
-  display: inline-block;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  align-self: center;
-  max-width: 100%;
-` as typeof Typography
+const HeaderText = styled(Typography)({
+  display: 'inline-block',
+  whiteSpace: 'nowrap',
+  textOverflow: 'ellipsis',
+  overflow: 'hidden',
+  alignSelf: 'center',
+  maxWidth: '100%',
+}) as typeof Typography
 
-const CloseIconButton = styled(IconButton)`
-  top: 0;
-  right: 0;
-  position: absolute;
-`
+const CloseIconButton = styled(IconButton)({
+  top: 0,
+  right: 0,
+  position: 'absolute',
+})
 
 type TtsPlayerProps = {
   isPlaying: boolean

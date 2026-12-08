@@ -7,13 +7,15 @@ import { contentDirection } from '../constants/contentDirection'
 import Caption from './Caption'
 import Tile from './Tile'
 
-const TilesRow = styled.View<{ language: string }>`
-  display: flex;
-  flex-flow: ${props => contentDirection(props.language)} wrap;
-  align-items: flex-start;
-  justify-content: flex-start;
-  padding: 10px 0;
-`
+const TilesRow = styled.View<{ language: string }>(({ language }) => ({
+  display: 'flex',
+  flexDirection: contentDirection(language),
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+  justifyContent: 'flex-start',
+  paddingVertical: 10,
+  paddingHorizontal: 0,
+}))
 
 type TilesProps = {
   title?: string

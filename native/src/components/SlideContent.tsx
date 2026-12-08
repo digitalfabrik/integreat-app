@@ -4,23 +4,25 @@ import styled from 'styled-components/native'
 
 import Text from './base/Text'
 
-const Container = styled.View<{ width: number }>`
-  display: flex;
-  justify-content: space-around;
-  padding: 32px 16px;
-  flex: 1;
-  width: ${props => props.width}px;
-`
+const Container = styled.View<{ width: number }>(({ width }) => ({
+  display: 'flex',
+  justifyContent: 'space-around',
+  paddingVertical: 32,
+  paddingHorizontal: 16,
+  flex: 1,
+  width,
+}))
 
-const TextContainer = styled.View`
-  padding: 0 24px;
-  gap: 10px;
-  min-height: 150px;
-`
+const TextContainer = styled.View({
+  paddingVertical: 0,
+  paddingHorizontal: 24,
+  gap: 10,
+  minHeight: 150,
+})
 
-const ContentContainer = styled.View<{ description: boolean }>`
-  flex: ${props => (props.description ? 2 : 2 + 1)};
-`
+const ContentContainer = styled.View<{ description: boolean }>(({ description }) => ({
+  flex: description ? 2 : 2 + 1,
+}))
 
 export type SlideContentType = {
   key: string

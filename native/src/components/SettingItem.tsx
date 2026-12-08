@@ -11,36 +11,36 @@ import Text from './base/Text'
 const TITLE_FONT_SIZE_REGULAR = 14
 const TITLE_FONT_SIZE_BIG = 16
 
-const PadView = styled.View`
-  padding: 16px;
-  flex-direction: row;
-  align-items: center;
-  background-color: ${props => props.theme.colors.background};
-`
+const PadView = styled.View(({ theme }) => ({
+  padding: 16,
+  flexDirection: 'row',
+  alignItems: 'center',
+  backgroundColor: theme.colors.background,
+}))
 
-const ContentContainer = styled.View`
-  flex: 1;
-  justify-content: center;
-  align-items: flex-start;
-`
+const ContentContainer = styled.View({
+  flex: 1,
+  justifyContent: 'center',
+  alignItems: 'flex-start',
+})
 
-const FlexEndContainer = styled.View<{ language: string }>`
-  justify-content: center;
-  align-items: flex-end;
-  padding-${props => contentAlignment(props.language)}: 24px;
-`
+const FlexEndContainer = styled.View<{ language: string }>(({ language }) => ({
+  justifyContent: 'center',
+  alignItems: 'flex-end',
+  ...(contentAlignment(language) === 'left' ? { paddingLeft: 24 } : { paddingRight: 24 }),
+}))
 
-const BadgeContainer = styled.View`
-  flex-direction: row;
-  align-items: center;
-`
+const BadgeContainer = styled.View({
+  flexDirection: 'row',
+  alignItems: 'center',
+})
 
-const Badge = styled.View<{ enabled: boolean }>`
-  width: 8px;
-  height: 8px;
-  border-radius: 4px;
-  background-color: ${props => (props.enabled ? 'limegreen' : 'red')};
-`
+const Badge = styled.View<{ enabled: boolean }>(({ enabled }) => ({
+  width: 8,
+  height: 8,
+  borderRadius: 4,
+  backgroundColor: enabled ? 'limegreen' : 'red',
+}))
 
 type SettingItemValueProps = {
   onPress: () => void

@@ -13,15 +13,16 @@ import HoursList from './HoursList'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const TitleContainer = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  justify-content: space-between;
-  width: 99%;
-`
+const TitleContainer = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  justifyContent: 'space-between',
+  width: '99%',
+}))
 
-const StyledDivider = styled(Divider)`
-  margin: 20px 0;
-`
+const StyledDivider = styled(Divider)({
+  marginVertical: 20,
+  marginHorizontal: 0,
+})
 
 type OpeningHoursTitleProps = {
   isCurrentlyOpen: boolean

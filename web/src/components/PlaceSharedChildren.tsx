@@ -10,9 +10,9 @@ import PlaceDetails from './PlaceDetails'
 import PlaceListItem from './PlaceListItem'
 import List from './base/List'
 
-const StyledFailure = styled(Failure)`
-  padding: 0;
-`
+const StyledFailure = styled(Failure)({
+  padding: 0,
+})
 
 type PlaceSharedChildrenProps = {
   places: PlaceModel[]

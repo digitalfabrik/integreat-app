@@ -7,17 +7,19 @@ import buildConfig, { buildConfigAssets } from '../constants/buildConfig'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const FooterContainer = styled.View`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 5% 24px 0;
-`
+const FooterContainer = styled.View({
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  paddingTop: '5%',
+  paddingHorizontal: 24,
+  paddingBottom: 0,
+})
 
-const StyledIcon = styled(Icon)`
-  height: 100px;
-  width: 35%;
-`
+const StyledIcon = styled(Icon)({
+  height: 100,
+  width: '35%',
+})
 
 type SuggestToRegionFooterProps = {
   navigateToSuggestToRegion: () => void

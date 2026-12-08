@@ -9,9 +9,10 @@ import OfficeHours from './OfficeHours'
 import PlaceDetailRow from './PlaceDetailRow'
 import Text from './base/Text'
 
-const StyledDivider = styled(Divider)`
-  margin: 20px 0;
-`
+const StyledDivider = styled(Divider)({
+  marginVertical: 20,
+  marginHorizontal: 0,
+})
 
 type ContactProps = {
   contact: ContactModel

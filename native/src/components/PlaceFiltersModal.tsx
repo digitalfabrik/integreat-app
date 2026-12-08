@@ -13,43 +13,44 @@ import Switch from './base/Switch'
 import Text from './base/Text'
 import ToggleButton from './base/ToggleButton'
 
-const Container = styled(SafeAreaView)`
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-`
+const Container = styled(SafeAreaView)({
+  flex: 1,
+  flexDirection: 'column',
+  alignItems: 'flex-start',
+})
 
-const Section = styled.View`
-  padding-top: 16px;
-  width: 100%;
-`
+const Section = styled.View({
+  paddingTop: 16,
+  width: '100%',
+})
 
-const Row = styled.View`
-  flex-direction: row;
-  padding-top: 16px;
-`
-const StyledRow = styled(Row)`
-  align-items: center;
-  justify-content: center;
-`
+const Row = styled.View({
+  flexDirection: 'row',
+  paddingTop: 16,
+})
+const StyledRow = styled(Row)({
+  alignItems: 'center',
+  justifyContent: 'center',
+})
 
-const FlexEnd = styled.View`
-  justify-content: flex-end;
-`
+const FlexEnd = styled.View({
+  justifyContent: 'flex-end',
+})
 
-const TileRow = styled(Row)`
-  place-content: space-between center;
-  flex-wrap: wrap;
-  gap: 16px;
-`
+const TileRow = styled(Row)({
+  alignContent: 'space-between',
+  justifyContent: 'center',
+  flexWrap: 'wrap',
+  gap: 16,
+})
 
-const StyledToggleButton = styled(ToggleButton)`
-  margin-bottom: 8px;
-`
+const StyledToggleButton = styled(ToggleButton)({
+  marginBottom: 8,
+})
 
-const StyledSvgUri = styled(SvgUri)<{ active: boolean }>`
-  color: ${props => (props.active ? props.theme.colors.onPrimary : props.theme.colors.onSurface)};
-`
+const StyledSvgUri = styled(SvgUri)<{ active: boolean }>(({ theme, active }) => ({
+  color: active ? theme.colors.onPrimary : theme.colors.onSurface,
+}))
 
 export type PlaceFilters = {
   placeCategoryFilter: PlaceCategoryModel | undefined

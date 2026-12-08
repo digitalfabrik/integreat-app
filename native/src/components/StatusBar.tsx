@@ -3,9 +3,9 @@ import { StatusBar as ReactNativeStatusBar } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styled, { useTheme } from 'styled-components/native'
 
-const StatusBarContainer = styled.View`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-`
+const StatusBarContainer = styled.View(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+}))
 
 const StatusBar = (): ReactElement => {
   const theme = useTheme()

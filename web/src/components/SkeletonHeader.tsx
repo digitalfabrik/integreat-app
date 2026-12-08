@@ -5,9 +5,9 @@ import React, { ReactElement } from 'react'
 const DEFAULT_HEADER_HEIGHT = 60
 const DEFAULT_HEADER_WIDTH = '70%'
 
-const StyledSkeletonHeader = styled(Skeleton)<SkeletonProps>`
-  margin: 24px 0;
-`
+const StyledSkeletonHeader = styled(Skeleton)<SkeletonProps>({
+  margin: '24px 0',
+})
 
 type SkeletonHeaderProps = {
   width?: number | string

@@ -8,10 +8,10 @@ import { conditionalA11yProps } from '../../utils/helpers'
 import Text from '../base/Text'
 import FormInput from './FormInput'
 
-const Wrapper = styled.View`
-  flex-direction: row;
-  align-items: center;
-`
+const Wrapper = styled.View({
+  flexDirection: 'row',
+  alignItems: 'center',
+})
 
 type RadioButtonType<T extends FieldValues> = {
   key: string

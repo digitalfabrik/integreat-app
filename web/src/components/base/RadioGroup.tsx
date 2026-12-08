@@ -7,9 +7,9 @@ import TextField from '@mui/material/TextField'
 import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 
-const StyledFormControl = styled(FormControl)`
-  margin-top: 20px;
-`
+const StyledFormControl = styled(FormControl)({
+  marginTop: 20,
+})
 export type InputProps = {
   id: string
   value: string

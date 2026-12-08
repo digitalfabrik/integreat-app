@@ -11,15 +11,15 @@ import getFooterLinks from '../utils/getFooterLinks'
 import FooterListItem from './FooterListItem'
 import List from './base/List'
 
-const FooterContainer = styled('footer')`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: ${props => props.theme.spacing(2)};
-  background-color: ${props => props.theme.palette.background.accent};
-  padding: 8px;
-`
+const FooterContainer = styled('footer')(({ theme }) => ({
+  display: 'flex',
+  flexWrap: 'wrap',
+  justifyContent: 'center',
+  alignItems: 'center',
+  gap: theme.spacing(2),
+  backgroundColor: theme.palette.background.accent,
+  padding: 8,
+}))
 
 const StyledList = styled(List)({
   display: 'flex',

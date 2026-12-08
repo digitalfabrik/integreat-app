@@ -26,19 +26,19 @@ const styles = StyleSheet.create({
   },
 })
 
-const LocationRow = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  align-items: center;
-  gap: 4px;
-`
+const LocationRow = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  alignItems: 'center',
+  gap: 4,
+}))
 
-const TitleRow = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  gap: 8px;
-`
+const TitleRow = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  width: '100%',
+  gap: 8,
+}))
 
 const placeholderThumbnails = [EventThumbnailPlaceholder1, EventThumbnailPlaceholder2, EventThumbnailPlaceholder3]
 

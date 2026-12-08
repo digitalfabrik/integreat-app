@@ -2,10 +2,10 @@ import React, { ReactElement, ReactNode } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import styled from 'styled-components/native'
 
-const Wrapper = styled.View`
-  flex: 1;
-  background-color: ${props => props.theme.colors.background};
-`
+const Wrapper = styled.View(({ theme }) => ({
+  flex: 1,
+  backgroundColor: theme.colors.background,
+}))
 
 type LayoutProps = {
   children?: ReactNode

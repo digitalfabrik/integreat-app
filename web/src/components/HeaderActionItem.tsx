@@ -6,14 +6,14 @@ import React, { ReactElement } from 'react'
 
 import Link from './base/Link'
 
-const StyledButton = styled(MuiButton)`
-  padding: 2px 12px;
-  border: 1px solid;
-` as typeof MuiButton
+const StyledButton = styled(MuiButton)({
+  padding: '2px 12px',
+  border: '1px solid',
+}) as typeof MuiButton
 
-const StyledIconButton = styled(IconButton)`
-  border: 1px solid;
-` as typeof IconButton
+const StyledIconButton = styled(IconButton)({
+  border: '1px solid',
+}) as typeof IconButton
 
 type HeaderActionItemLinkProps = {
   text: string

@@ -1,9 +1,10 @@
-import { css } from 'styled-components/native'
+import { CSSObject, DefaultTheme } from 'styled-components/native'
 
-export const elevatedStyle = css`
-  shadow-color: ${props => props.theme.colors.onSurface};
-  shadow-offset: 0 2px;
-  shadow-opacity: 0.2;
-  shadow-radius: 3px;
-  elevation: 5;
-`
+// styled-components/native serializes style objects to CSS: nested values must be CSS strings and numeric elevation and shadowOpacity would get a px unit
+export const elevatedStyle = (theme: DefaultTheme): CSSObject => ({
+  shadowColor: theme.colors.onSurface,
+  shadowOffset: '0 2px',
+  shadowOpacity: '0.2',
+  shadowRadius: 3,
+  elevation: '5',
+})

@@ -24,20 +24,20 @@ import ToggleTextButtonGroup from './ToggleTextButtonGroup'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const NewsSourceLogo = styled(Icon)`
-  width: 100%;
-  height: 64px;
-`
+const NewsSourceLogo = styled(Icon)({
+  width: '100%',
+  height: 64,
+})
 
-const NewsSourceLink = styled(Pressable)`
-  padding-block: 32px;
-`
+const NewsSourceLink = styled(Pressable)({
+  paddingBlock: 32,
+})
 
-const ListHeaderContainer = styled(View)`
-  padding-inline: 16px;
-  padding-bottom: 16px;
-  gap: 8px;
-`
+const ListHeaderContainer = styled(View)({
+  paddingInline: 16,
+  paddingBottom: 16,
+  gap: 8,
+})
 
 type NewsProps = {
   news: NewsModel[]

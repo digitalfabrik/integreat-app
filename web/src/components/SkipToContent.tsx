@@ -8,20 +8,20 @@ import { useTranslation } from 'react-i18next'
 
 import { MAIN_ELEMENT_ID } from '../constants/layout'
 
-const StyledButton = styled(Button)`
-  position: fixed;
-  left: 16px;
-  top: -100px;
-  gap: 8px;
-  background-color: ${props => props.theme.palette.background.paper};
-  z-index: 10000;
-  transition: top 0.2s;
+const StyledButton = styled(Button)(({ theme }) => ({
+  position: 'fixed',
+  left: 16,
+  top: -100,
+  gap: 8,
+  backgroundColor: theme.palette.background.paper,
+  zIndex: 10000,
+  transition: 'top 0.2s',
 
-  :focus {
-    top: 20px;
-    outline: 2px solid ${props => props.theme.palette.primary.main} !important;
-  }
-`
+  '&:focus': {
+    top: 20,
+    outline: `2px solid ${theme.palette.primary.main} !important`,
+  },
+}))
 
 const SkipToContent = (): ReactElement => {
   const { t } = useTranslation()

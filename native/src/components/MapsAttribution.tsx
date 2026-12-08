@@ -12,18 +12,21 @@ import Text from './base/Text'
 const EXPANDED_FONT_SIZE = 14
 const COLLAPSED_FONT_SIZE = 20
 
-const Attribution = styled.View`
-  flex-direction: row;
-  display: flex;
-  align-self: center;
-`
+const Attribution = styled.View({
+  flexDirection: 'row',
+  display: 'flex',
+  alignSelf: 'center',
+})
 
-const OpenStreetMapsLink = styled(Link)`
-  padding: 4px 0;
-  color: ${props => props.theme.colors.primary};
-  text-decoration: underline solid ${props => props.theme.colors.primary};
-  align-self: center;
-`
+const OpenStreetMapsLink = styled(Link)(({ theme }) => ({
+  paddingVertical: 4,
+  paddingHorizontal: 0,
+  color: theme.colors.primary,
+  textDecorationLine: 'underline',
+  textDecorationStyle: 'solid',
+  textDecorationColor: theme.colors.primary,
+  alignSelf: 'center',
+}))
 
 const styles = StyleSheet.create({
   attributionContainer: {

@@ -9,10 +9,10 @@ import LanguageSelection, { LanguageChangePath } from './LanguageSelection'
 import { SimpleAlertDialog } from './base/AlertDialog'
 import H1 from './base/H1'
 
-const ChooseLanguage = styled('p')`
-  margin: 25px 0;
-  text-align: center;
-`
+const ChooseLanguage = styled('p')({
+  margin: '25px 0',
+  textAlign: 'center',
+})
 
 type LanguageFailureProps = {
   regionModel: RegionModel

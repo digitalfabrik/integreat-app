@@ -6,25 +6,25 @@ import SimpleImage from './SimpleImage'
 
 const MAX_SIZE = 180
 
-const ThumbnailWrapper = styled.View<{ width: number; height: number }>`
-  width: ${props => props.width}px;
-  height: ${props => props.height}px;
-  border-radius: 8px;
-  overflow: hidden;
-  align-self: flex-start;
-`
+const ThumbnailWrapper = styled.View<{ width: number; height: number }>(({ width, height }) => ({
+  width,
+  height,
+  borderRadius: 8,
+  overflow: 'hidden',
+  alignSelf: 'flex-start',
+}))
 
-const Thumbnail = styled(SimpleImage)`
-  height: 100%;
-  width: 100%;
-`
+const Thumbnail = styled(SimpleImage)({
+  height: '100%',
+  width: '100%',
+})
 
-const WhiteBackground = styled.View`
-  position: absolute;
-  height: 100%;
-  width: 100%;
-  background-color: #fff;
-`
+const WhiteBackground = styled.View({
+  position: 'absolute',
+  height: '100%',
+  width: '100%',
+  backgroundColor: '#fff',
+})
 
 type CustomThumbnailProps = {
   src: string

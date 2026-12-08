@@ -5,14 +5,14 @@ import styled, { useTheme } from 'styled-components/native'
 
 import Text from './base/Text'
 
-const Container = styled.View`
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-`
+const Container = styled.View({
+  width: '100%',
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  justifyContent: 'center',
+  alignItems: 'center',
+})
 
 const ProgressSpinner = (): ReactElement => {
   const { t } = useTranslation()

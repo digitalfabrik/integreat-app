@@ -5,13 +5,14 @@ import styled from 'styled-components/native'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const Container = styled.View<{ paddingTop: boolean }>`
-  padding-top: ${props => (props.paddingTop ? '20px' : 0)};
-`
+const Container = styled.View<{ paddingTop: boolean }>(({ paddingTop }) => ({
+  ...(paddingTop ? { paddingTop: 20 } : { paddingTop: 0 }),
+}))
 
-const StyledIcon = styled(Icon)`
-  margin: 10px auto;
-`
+const StyledIcon = styled(Icon)({
+  marginVertical: 10,
+  marginHorizontal: 'auto',
+})
 
 type NothingFoundProps = {
   paddingTop?: boolean

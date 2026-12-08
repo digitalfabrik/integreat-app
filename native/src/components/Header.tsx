@@ -32,18 +32,18 @@ import HeaderBox from './HeaderBox'
 import HeaderMenu from './HeaderMenu'
 import HeaderMenuItem, { HeaderMenuItemConfig } from './HeaderMenuItem'
 
-const Horizontal = styled.View`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  flex: 1;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-`
+const Horizontal = styled.View(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  flex: 1,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+}))
 
-export const HeaderContainer = styled(Surface).attrs({ elevation: 1 })`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  height: ${dimensions.headerHeight}px;
-`
+export const HeaderContainer = styled(Surface).attrs({ elevation: 1 })(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  height: dimensions.headerHeight,
+}))
 
 type HeaderProps = {
   route: BaseRouteProps

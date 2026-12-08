@@ -12,9 +12,9 @@ import NewChip from './NewChip'
 import Page from './Page'
 import PageDetail from './PageDetail'
 
-const PageDetailsContainer = styled.View`
-  gap: 8px;
-`
+const PageDetailsContainer = styled.View({
+  gap: 8,
+})
 
 type EventDetailProps = {
   event: EventModel

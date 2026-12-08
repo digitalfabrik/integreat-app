@@ -13,9 +13,9 @@ import useResourceCache from '../hooks/useResourceCache'
 import { getLocalFilePath } from '../utils/helpers'
 import useOpenExternalUrl from '../utils/openExternalUrl'
 
-const StyledPdfRendererView = styled(PdfRendererView)`
-  background-color: ${props => props.theme.colors.background};
-`
+const StyledPdfRendererView = styled(PdfRendererView)(({ theme }) => ({
+  backgroundColor: theme.colors.background,
+}))
 
 type PdfViewProps = {
   route: RouteProps<PdfViewRouteType>

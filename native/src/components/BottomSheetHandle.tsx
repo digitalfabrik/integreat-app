@@ -6,21 +6,24 @@ import dimensions from '../constants/dimensions'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const Handle = styled.Pressable`
-  min-height: ${dimensions.bottomSheetHandle.height}px;
-  justify-content: center;
-  width: 100%;
-  padding: 12px 0 8px;
-`
+const Handle = styled.Pressable({
+  minHeight: dimensions.bottomSheetHandle.height,
+  justifyContent: 'center',
+  width: '100%',
+  paddingTop: 12,
+  paddingHorizontal: 0,
+  paddingBottom: 8,
+})
 
-const StyledIcon = styled(Icon)`
-  align-self: center;
-  transform: scaleX(1.5);
-`
+const StyledIcon = styled(Icon)({
+  alignSelf: 'center',
+  transform: 'scaleX(1.5)',
+})
 
-const StyledTitle = styled(Text)`
-  margin: 0 24px;
-`
+const StyledTitle = styled(Text)({
+  marginVertical: 0,
+  marginHorizontal: 24,
+})
 
 type BottomSheetHandleProps = {
   nextFocusForward?: number

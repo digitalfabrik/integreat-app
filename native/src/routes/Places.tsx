@@ -18,14 +18,14 @@ import dimensions from '../constants/dimensions'
 import { UseLocalHistoryReturn } from '../hooks/useLocalStackHistory'
 import useUserLocation from '../hooks/useUserLocation'
 
-const StyledSvgUri = styled(SvgUri)`
-  color: ${props => props.theme.colors.onSurfaceVariant};
-  margin-inline-start: 4px;
-`
+const StyledSvgUri = styled(SvgUri)(({ theme }) => ({
+  color: theme.colors.onSurfaceVariant,
+  marginInlineStart: 4,
+}))
 
-const Container = styled.View`
-  flex: 1;
-`
+const Container = styled.View({
+  flex: 1,
+})
 
 const ChipContainer = styled.View({
   flexDirection: 'row',

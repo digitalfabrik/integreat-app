@@ -8,9 +8,9 @@ import useResourceCache from '../hooks/useResourceCache'
 import { getCachedResource } from '../utils/helpers'
 import Icon from './base/Icon'
 
-const StyledImage = styled.Image<{ aspectRatio?: number }>`
-  ${props => props.aspectRatio !== undefined && `aspect-ratio: ${props.aspectRatio};`}
-`
+const StyledImage = styled.Image<{ aspectRatio?: number }>(({ aspectRatio }) => ({
+  ...(aspectRatio !== undefined ? { aspectRatio } : {}),
+}))
 
 type AspectRatioImageProps = {
   source: string

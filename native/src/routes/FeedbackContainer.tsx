@@ -12,12 +12,13 @@ import useSetRouteTitle from '../hooks/useSetRouteTitle'
 import { determineApiUrl } from '../utils/helpers'
 import { captureError } from '../utils/sentry'
 
-const Container = styled.View`
-  flex: 1;
-  background-color: ${props => props.theme.colors.background};
-  padding: 8px 20px;
-  gap: 8px;
-`
+const Container = styled.View(({ theme }) => ({
+  flex: 1,
+  backgroundColor: theme.colors.background,
+  paddingVertical: 8,
+  paddingHorizontal: 20,
+  gap: 8,
+}))
 
 export type FeedbackContainerProps = {
   routeType: FeedbackType

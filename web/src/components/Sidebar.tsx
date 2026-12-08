@@ -11,23 +11,23 @@ import useDimensions from '../hooks/useDimensions'
 import useLockedBody from '../hooks/useLockedBody'
 import { HeaderContainer } from './Header'
 
-const StyledDrawer = styled(Drawer)`
-  .${drawerClasses.paper} {
-    width: 400px;
+const StyledDrawer = styled(Drawer)(({ theme }) => ({
+  [`& .${drawerClasses.paper}`]: {
+    width: 400,
 
-    ${props => props.theme.breakpoints.down('sm')} {
-      width: 100%;
-    }
-  }
-`
+    [theme.breakpoints.down('sm')]: {
+      width: '100%',
+    },
+  },
+}))
 
-const Header = styled(HeaderContainer)`
-  position: fixed;
-  width: inherit;
+const Header = styled(HeaderContainer)({
+  position: 'fixed',
+  width: 'inherit',
 
-  /* Position header above sidebar content */
-  z-index: 1;
-`
+  // Position header above sidebar content
+  zIndex: 1,
+})
 
 type SidebarProps = {
   children: ReactNode

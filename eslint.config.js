@@ -1,5 +1,5 @@
 import js from '@eslint/js'
-import { configs, plugins } from 'eslint-config-airbnb-extended'
+import { configs, plugins, rules as airbnbRules } from 'eslint-config-airbnb-extended'
 import { rules as prettierConfigRules } from 'eslint-config-prettier'
 import jest from 'eslint-plugin-jest'
 import jsxA11Y from 'eslint-plugin-jsx-a11y'
@@ -122,6 +122,15 @@ export default defineConfig([
               message: 'Use import from "shared/api" instead (you might need to add it as an export in index.ts).',
             },
           ],
+        },
+      ],
+
+      'no-restricted-syntax': [
+        ...airbnbRules.base.style.rules['no-restricted-syntax'],
+        {
+          selector:
+            "TaggedTemplateExpression > .tag Identifier[name='styled'], TaggedTemplateExpression > Identifier.tag[name='css']",
+          message: 'Use the object syntax for styles, e.g. styled(Component)(({ theme }) => ({ ... })).',
         },
       ],
 

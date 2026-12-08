@@ -20,20 +20,20 @@ import { NavigationProps } from '../constants/NavigationTypes'
 import buildConfig from '../constants/buildConfig'
 import { AppContext } from '../contexts/AppContext'
 
-const Container = styled.View<{ width: number }>`
-  flex: 1;
-  flex-direction: column;
-  width: ${props => props.width}px;
-  padding-bottom: 30%;
-  background-color: ${props => props.theme.colors.background};
-`
+const Container = styled.View<{ width: number }>(({ theme, width }) => ({
+  flex: 1,
+  flexDirection: 'column',
+  width,
+  paddingBottom: '30%',
+  backgroundColor: theme.colors.background,
+}))
 
-const StyledIcon = styled(Icon)`
-  height: 100%;
-  width: 80%;
-  color: ${props => props.theme.colors.secondary};
-  align-self: center;
-`
+const StyledIcon = styled(Icon)(({ theme }) => ({
+  height: '100%',
+  width: '80%',
+  color: theme.colors.secondary,
+  alignSelf: 'center',
+}))
 
 type IntroProps = {
   navigation: NavigationProps<IntroRouteType>

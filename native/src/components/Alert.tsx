@@ -5,35 +5,36 @@ import styled, { useTheme } from 'styled-components/native'
 
 import Text from '../components/base/Text'
 
-const AlertContainer = styled.View<{ $backgroundColor: string }>`
-  justify-content: center;
-  align-items: center;
-  background-color: ${props => props.$backgroundColor};
-  border-radius: 8px;
-  padding: 16px;
-`
+const AlertContainer = styled.View<{ $backgroundColor: string }>(({ $backgroundColor }) => ({
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: $backgroundColor,
+  borderRadius: 8,
+  padding: 16,
+}))
 
-const CloseButton = styled(IconButton)`
-  position: absolute;
-  top: 0;
-  right: 4px;
-`
+const CloseButton = styled(IconButton)({
+  position: 'absolute',
+  top: 0,
+  right: 4,
+})
 
-const Content = styled.View`
-  flex-direction: row;
-  align-items: flex-start;
-  margin: 16px 0;
-  gap: 8px;
-`
+const Content = styled.View({
+  flexDirection: 'row',
+  alignItems: 'flex-start',
+  marginVertical: 16,
+  marginHorizontal: 0,
+  gap: 8,
+})
 
-const TextWrapper = styled.View`
-  flex: 1;
-  gap: 4px;
-`
+const TextWrapper = styled.View({
+  flex: 1,
+  gap: 4,
+})
 
-const StyledText = styled(Text)<{ $color: string }>`
-  color: ${props => props.$color};
-`
+const StyledText = styled(Text)<{ $color: string }>(({ $color }) => ({
+  color: $color,
+}))
 
 type AlertSeverity = 'success' | 'info' | 'warning' | 'error'
 

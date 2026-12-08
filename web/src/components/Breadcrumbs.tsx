@@ -15,27 +15,27 @@ import Breadcrumb, { BreadcrumbProps } from './Breadcrumb'
 import Link from './base/Link'
 import Menu from './base/Menu'
 
-const StyledMuiBreadcrumbs = styled(MuiBreadcrumbs)`
-  .${breadcrumbsClasses.ol} {
-    flex-wrap: nowrap;
-    overflow: hidden;
-  }
+const StyledMuiBreadcrumbs = styled(MuiBreadcrumbs)({
+  [`& .${breadcrumbsClasses.ol}`]: {
+    flexWrap: 'nowrap',
+    overflow: 'hidden',
+  },
 
-  .${breadcrumbsClasses.separator} {
-    margin: 0 4px;
-  }
+  [`& .${breadcrumbsClasses.separator}`]: {
+    margin: '0 4px',
+  },
 
-  .${breadcrumbsClasses.li} {
-    overflow: hidden;
-    flex: 1;
-    max-width: max-content;
-    transition: flex 0.4s linear;
+  [`& .${breadcrumbsClasses.li}`]: {
+    overflow: 'hidden',
+    flex: 1,
+    maxWidth: 'max-content',
+    transition: 'flex 0.4s linear',
 
-    &:hover {
-      flex: 3;
-    }
-  }
-`
+    '&:hover': {
+      flex: 3,
+    },
+  },
+})
 
 type BreadcrumbsProps = {
   breadcrumbs: BreadcrumbProps[]

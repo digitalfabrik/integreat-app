@@ -14,9 +14,9 @@ import TtsPlayer from './TtsPlayer'
 const TTS_TIMEOUT = 2000
 const TTS_RETRY_INTERVAL = 250
 
-const StyledBackdrop = styled(Backdrop)`
-  z-index: 100;
-`
+const StyledBackdrop = styled(Backdrop)({
+  zIndex: 100,
+})
 
 type TtsContainerProps = {
   languageCode: string

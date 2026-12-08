@@ -9,21 +9,21 @@ import React, { ReactElement } from 'react'
 const NUM_SKELETON_LIST_ITEMS = 6
 const LIST_ITEM_HEIGHT = 64
 
-const StyledList = styled(List)`
-  width: 100%;
-`
+const StyledList = styled(List)({
+  width: '100%',
+})
 
-const StyledListItem = styled(ListItem)`
-  justify-content: center;
-  align-items: flex-start;
-  width: 100%;
-  gap: 12px;
-`
+const StyledListItem = styled(ListItem)({
+  justifyContent: 'center',
+  alignItems: 'flex-start',
+  width: '100%',
+  gap: 12,
+})
 
-const SkeletonText = styled(Skeleton)`
-  width: ${({ width }) => width ?? '80%'};
-  height: ${({ height }) => height ?? '40px'};
-`
+const SkeletonText = styled(Skeleton)(({ width, height }) => ({
+  width: width ?? '80%',
+  height: height ?? '40px',
+}))
 
 type ListSkeletonProps = {
   listItemIcon?: ReactElement

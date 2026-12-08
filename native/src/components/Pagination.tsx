@@ -5,21 +5,23 @@ import { StyleSheet } from 'react-native'
 import { TouchableRipple } from 'react-native-paper'
 import styled from 'styled-components/native'
 
-const DotsContainer = styled.View`
-  height: 12px;
-  padding: 10px 10px 20px;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  background-color: ${props => props.theme.colors.background};
-`
+const DotsContainer = styled.View(({ theme }) => ({
+  height: 12,
+  paddingTop: 10,
+  paddingHorizontal: 10,
+  paddingBottom: 20,
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  backgroundColor: theme.colors.background,
+}))
 
-const Dot = styled.View<{ isActive: boolean }>`
-  width: 12px;
-  height: 12px;
-  border-radius: 6px;
-  background-color: ${props => (props.isActive ? props.theme.colors.onSurface : props.theme.colors.action.disabled)};
-`
+const Dot = styled.View<{ isActive: boolean }>(({ theme, isActive }) => ({
+  width: 12,
+  height: 12,
+  borderRadius: 6,
+  backgroundColor: isActive ? theme.colors.onSurface : theme.colors.action.disabled,
+}))
 
 const styles = StyleSheet.create({
   TouchableRippleStyle: {

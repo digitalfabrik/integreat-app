@@ -5,16 +5,17 @@ import styled, { useTheme } from 'styled-components/native'
 
 import Pagination from './Pagination'
 
-const ButtonContainer = styled.View`
-  width: 100%;
-  flex-direction: row;
-  justify-content: space-between;
-  padding: 0 20px;
-`
+const ButtonContainer = styled.View({
+  width: '100%',
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  paddingVertical: 0,
+  paddingHorizontal: 20,
+})
 
-const SideFooterContainer = styled.View`
-  gap: 20px;
-`
+const SideFooterContainer = styled.View({
+  gap: 20,
+})
 
 type SlideFooterProps = {
   slideCount: number

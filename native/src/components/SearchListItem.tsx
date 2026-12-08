@@ -12,12 +12,12 @@ import { contentAlignment } from '../constants/contentDirection'
 import useNavigate from '../hooks/useNavigate'
 import Highlighter from './Highlighter'
 
-const HighlighterCategoryTitle = styled(Highlighter)<{ language: string }>`
-  text-align: ${props => contentAlignment(props.language)};
-  color: ${props => props.theme.colors.onSurface};
-  font-weight: bold;
-  flex-shrink: 1;
-`
+const HighlighterCategoryTitle = styled(Highlighter)<{ language: string }>(({ theme, language }) => ({
+  textAlign: contentAlignment(language),
+  color: theme.colors.onSurface,
+  fontWeight: 'bold',
+  flexShrink: 1,
+}))
 
 type SearchListItemProps = {
   title: string

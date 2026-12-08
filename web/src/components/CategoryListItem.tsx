@@ -13,20 +13,20 @@ import { CategoryModel } from 'shared/api'
 import Link from './base/Link'
 import List from './base/List'
 
-const StyledListItem = styled(ListItem)`
-  flex-direction: column;
-  align-items: stretch;
-`
+const StyledListItem = styled(ListItem)({
+  flexDirection: 'column',
+  alignItems: 'stretch',
+})
 
-const StyledImage = styled('img')`
-  width: 40px;
-  height: 40px;
-  filter: ${props => (props.theme.isContrastTheme ? 'invert(1)' : 'none')};
-  object-fit: contain;
-`
-const StyledListItemButton = styled(ListItemButton)`
-  min-height: 56px;
-` as typeof ListItemButton
+const StyledImage = styled('img')(({ theme }) => ({
+  width: 40,
+  height: 40,
+  filter: theme.isContrastTheme ? 'invert(1)' : 'none',
+  objectFit: 'contain',
+}))
+const StyledListItemButton = styled(ListItemButton)({
+  minHeight: 56,
+}) as typeof ListItemButton
 
 type CategoryListItemProps = {
   category: CategoryModel

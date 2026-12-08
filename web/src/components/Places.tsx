@@ -24,10 +24,10 @@ import useDimensions, { Dimensions } from '../hooks/useDimensions'
 import moveViewportToRegion from '../utils/moveViewportToRegion'
 import PlaceFiltersOverlayButtons from './PlaceFiltersOverlayButtons'
 
-const Container = styled('div')<{ dimensions: Dimensions }>`
-  display: flex;
-  height: calc(100vh - ${props => props.dimensions.headerHeight}px);
-`
+const Container = styled('div')<{ dimensions: Dimensions }>(({ dimensions }) => ({
+  display: 'flex',
+  height: `calc(100vh - ${dimensions.headerHeight}px)`,
+}))
 
 type PlaceProps = {
   places: PlaceModel[]
