@@ -40,9 +40,12 @@ const CloseButton = styled(IconButton)(({ theme }) => ({
   insetInlineEnd: theme.spacing(1),
 }))
 
-const focus = (element: HTMLElement | null) => {
-  // Wait for the step action to complete before focusing the content
-  requestAnimationFrame(() => element?.focus())
+// VoiceOver on iOS keeps its focus indicator where the element was when focused, so wait until the popover stopped moving
+const focusAfterMoving = (element: HTMLElement | null) => {
+  const popover = element?.closest('.reactour__popover')
+  const focus = (event: Event) => event.target === popover && element?.focus()
+  popover?.addEventListener('transitionend', focus)
+  return () => popover?.removeEventListener('transitionend', focus)
 }
 
 const TourPopover = ({ steps, currentStep, setCurrentStep, setIsOpen }: PopoverContentProps): ReactElement | null => {
@@ -67,6 +70,9 @@ const TourPopover = ({ steps, currentStep, setCurrentStep, setIsOpen }: PopoverC
 
   return (
     <StyledPaper
+      role='dialog'
+      aria-modal
+      aria-labelledby={TOUR_STEP_TITLE_ELEMENT_ID}
       elevation={0}
       arrowPosition={step.position}
       arrowAlignment={step.arrowAlignment ?? 'left'}
@@ -78,7 +84,7 @@ const TourPopover = ({ steps, currentStep, setCurrentStep, setIsOpen }: PopoverC
         </CloseButton>
         <StepContent
           key={currentStep}
-          ref={focus}
+          ref={focusAfterMoving}
           role='group'
           aria-labelledby={TOUR_STEP_TITLE_ELEMENT_ID}
           aria-describedby={TOUR_STEP_DESCRIPTION_ELEMENT_ID}
