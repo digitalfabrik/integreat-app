@@ -368,7 +368,7 @@
       "description": "Modtag push-notifikationer om de seneste lokale nyheder"
     },
     "contrast": {
-      "title": "Høj kontrast (beta)",
+      "title": "Høj kontrast",
       "description": "Kontrasttilstand forbedrer læsbarheden"
     },
     "externalSources": {

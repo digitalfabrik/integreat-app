@@ -368,7 +368,7 @@
       "description": "Pushmeldingen ontvangen voor het laatste lokale nieuws"
     },
     "contrast": {
-      "title": "Hoog contrast (bèta)",
+      "title": "Hoog contrast",
       "description": "De contrastmodus verbetert de leesbaarheid"
     },
     "externalSources": {
