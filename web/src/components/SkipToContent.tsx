@@ -33,6 +33,7 @@ const SkipToContent = (): ReactElement => {
       <StyledButton
         disableFocusRipple
         href={`#${MAIN_ELEMENT_ID}`}
+        sx={{ displayPrint: 'none' }}
         onFocus={() => setBackdropOpen(true)}
         onBlur={() => setBackdropOpen(false)}>
         {t($ => $.common.a11y.skipToContent)}

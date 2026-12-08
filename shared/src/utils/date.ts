@@ -4,6 +4,14 @@ type FormatOptions = {
   locale: string
 }
 
+export const parseDate = (value: string | null | undefined): DateTime | undefined => {
+  try {
+    return value ? DateTime.fromISO(value) : undefined
+  } catch (_) {
+    return undefined
+  }
+}
+
 export const getWeekdayFromIndex = (index: number, { locale }: FormatOptions): string => {
   // Use a day that we know to be a Monday, add ${index} days to it, then return that day's weekday translation
   const baseMonday = DateTime.fromObject({ day: 22, month: 9, year: 2025 })
