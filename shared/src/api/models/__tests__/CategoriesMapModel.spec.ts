@@ -1,91 +1,30 @@
-import { DateTime } from 'luxon'
-
+import { createCategory, createRootCategory } from '../../../testing/index.ts'
 import CategoriesMapModel from '../CategoriesMapModel.ts'
-import CategoryModel from '../CategoryModel.ts'
 
 describe('CategoriesMapModel', () => {
-  const farsiCategory = new CategoryModel({
-    id: 1,
-    root: false,
+  const farsiCategory = createCategory({
     path: '/augsburg/fa/erste-schritte/نقشه-شهر',
-    title: 'نقشه شهر',
-    content: '',
     parentPath: '/augsburg/fa/erste-schritte',
-    thumbnail: 'https://cms.integreat-app.de/augsburg/wp-content/uploads/sites/2/2015/09/pin66-150x150.png',
-    order: 3,
-    availableLanguages: { ar: '/augsburg/ar/erste-schritte/خريطة-المدينة' },
-    lastUpdate: DateTime.fromISO('2016-01-07 10:36:24'),
-    publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-    organization: null,
-    embeddedOffers: [],
-    slugHistory: [],
   })
-  const categories = [
-    new CategoryModel({
-      id: 2,
-      root: true,
-      path: '/augsburg/de',
-      title: 'augsburg',
-      parentPath: '',
-      availableLanguages: {},
-      content: 'exampleContent0',
-      lastUpdate: DateTime.fromISO('2016-01-07 10:36:24'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-      order: 0,
-      thumbnail: 'thumb-nail',
-      organization: null,
-      embeddedOffers: [],
-      slugHistory: [],
-    }),
-    new CategoryModel({
-      id: 3,
-      root: false,
-      path: '/augsburg/de/willkommen',
-      parentPath: '/augsburg/de',
-      title: 'willkommen',
-      order: 1,
-      availableLanguages: {},
-      content: 'exampleContent0',
-      lastUpdate: DateTime.fromISO('2016-01-07 10:36:24'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-      thumbnail: 'thumb-nail',
-      organization: null,
-      embeddedOffers: [],
-      slugHistory: [],
-    }),
-    new CategoryModel({
-      id: 4,
-      root: false,
-      path: '/augsburg/de/erste-schritte',
-      parentPath: '/augsburg/de',
-      title: 'erste-schritte',
-      order: 2,
-      availableLanguages: {},
-      content: 'exampleContent0',
-      lastUpdate: DateTime.fromISO('2016-01-07 10:36:24'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-      thumbnail: 'thumb-nail',
-      organization: null,
-      embeddedOffers: [],
-      slugHistory: [],
-    }),
-    new CategoryModel({
-      id: 1,
-      root: false,
-      path: '/augsburg/de/erste-schritte/asylantrag',
-      parentPath: '/augsburg/de/erste-schritte',
-      title: 'asylantrag',
-      order: 3,
-      availableLanguages: {},
-      content: 'exampleContent0',
-      lastUpdate: DateTime.fromISO('2016-01-07 10:36:24'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-      thumbnail: 'thumb-nail',
-      organization: null,
-      embeddedOffers: [],
-      slugHistory: [],
-    }),
-  ]
+  const rootCategory = createRootCategory()
+  const welcomeCategory = createCategory({
+    id: 1,
+    path: '/augsburg/de/willkommen',
+    parentPath: rootCategory.path,
+    order: 1,
+  })
+  const firstStepsCategory = createCategory({
+    id: 2,
+    path: '/augsburg/de/erste-schritte',
+    parentPath: rootCategory.path,
+    order: 2,
+  })
+  const asylumCategory = createCategory({
+    id: 3,
+    path: '/augsburg/de/erste-schritte/asylantrag',
+    parentPath: firstStepsCategory.path,
+  })
+  const categories = [rootCategory, welcomeCategory, firstStepsCategory, asylumCategory]
   const categoriesMapModel = new CategoriesMapModel(categories)
   const category1 = categoriesMapModel.findCategoryByPath('/augsburg/de/')
   const category2 = categoriesMapModel.findCategoryByPath('/augsburg/de/willkommen')

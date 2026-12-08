@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react-native'
 import React, { FC, ReactNode } from 'react'
 import { Text } from 'react-native'
 
-import { PlaceModelBuilder } from 'shared/api'
+import { createPlace, createPlaceCategory } from 'shared/testing'
 
 import TestingAppContext from '../../testing/TestingAppContext'
 import renderWithTheme from '../../testing/render'
@@ -25,10 +25,10 @@ describe('PlacesBottomSheet', () => {
     jest.clearAllMocks()
   })
 
-  const places = new PlaceModelBuilder(3).build()
-  const place0 = places[0]!
-  const place1 = places[1]!
-  const place2 = places[2]!
+  const place0 = createPlace({ id: 1 })
+  const place1 = createPlace({ id: 2 })
+  const place2 = createPlace({ id: 3, category: createPlaceCategory({ id: 6, name: 'Dienstleistung' }) })
+  const places = [place0, place1, place2]
   const deselectAll = jest.fn()
   const selectPlace = jest.fn()
 

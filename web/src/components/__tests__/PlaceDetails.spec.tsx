@@ -1,12 +1,22 @@
 import React from 'react'
 
-import { PlaceModelBuilder } from 'shared/api'
+import { createContact, createOrganization, createPlace } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import PlaceDetails from '../PlaceDetails'
 
 describe('PlaceDetails', () => {
-  const places = new PlaceModelBuilder(3).build()
+  const places = [
+    createPlace({
+      id: 1,
+      content: 'Content of place 1',
+      contacts: [createContact()],
+      organization: createOrganization(),
+      barrierFree: true,
+    }),
+    createPlace({ id: 2, barrierFree: false }),
+    createPlace({ id: 3, barrierFree: null }),
+  ]
   const distance = 3
 
   it('should render the place information', () => {
@@ -74,6 +84,6 @@ describe('PlaceDetails', () => {
   it('should show the PLACE organization if there is one', () => {
     const place = places[0]!
     const { getByText } = renderWithRouterAndTheme(<PlaceDetails place={place} distance={distance} />)
-    expect(getByText('Tür an Tür')).toBeTruthy()
+    expect(getByText(place.organization!.name)).toBeTruthy()
   })
 })

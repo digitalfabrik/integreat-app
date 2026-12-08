@@ -2,10 +2,18 @@ import { waitFor } from '@testing-library/react-native'
 import { DateTime } from 'luxon'
 import { rrulestr } from 'rrule'
 
-import { DateModel, EventModel } from 'shared/api'
-import CategoriesMapModelBuilder from 'shared/api/endpoints/testing/CategoriesMapModelBuilder'
-import EventModelBuilder from 'shared/api/endpoints/testing/EventModelBuilder'
-import RegionModelBuilder from 'shared/api/endpoints/testing/RegionModelBuilder'
+import { CategoriesMapModel, DateModel } from 'shared/api'
+import {
+  createCategory,
+  createDate,
+  createEvent,
+  createFeaturedImage,
+  createLocationWithoutCoordinates,
+  createOffer,
+  createOrganization,
+  createRegion,
+  createRootCategory,
+} from 'shared/testing'
 
 import BlobUtil from '../../__mocks__/react-native-blob-util'
 import {
@@ -28,9 +36,43 @@ afterEach(() => {
 describe('DatabaseConnector', () => {
   const region = 'augsburg'
   const language = 'de'
-  const testRegions = new RegionModelBuilder(2).build()
-  const testCategoriesMap = new CategoriesMapModelBuilder(region, language, 2, 2).build()
-  const testEvents = new EventModelBuilder('testSeed', 2, region, language).build()
+  const testRegions = [
+    createRegion({
+      code: 'augsburg',
+      prefix: 'Stadt',
+      eventsEnabled: true,
+      localNewsEnabled: true,
+      aliases: { Konigsbrunn: { latitude: 48.267499, longitude: 10.889586 } },
+    }),
+    createRegion({ code: 'oldtown', live: false, chatPrivacyPolicyUrl: 'https://example.com/privacy' }),
+  ]
+  const rootCategory = createRootCategory({ path: `/${region}/${language}` })
+  const parentCategory = createCategory({
+    id: 1,
+    parentPath: rootCategory.path,
+    thumbnail: 'https://cms.integreat-app.de/thumbnails/category_1.png',
+    availableLanguages: { en: `/${region}/en/category-1` },
+    organization: createOrganization(),
+    embeddedOffers: [createOffer()],
+    slugHistory: ['old-slug'],
+  })
+  const testCategoriesMap = new CategoriesMapModel([
+    rootCategory,
+    parentCategory,
+    createCategory({ id: 2, parentPath: parentCategory.path }),
+  ])
+  const testEvents = [
+    createEvent({
+      id: 1,
+      thumbnail: 'https://cms.integreat-app.de/thumbnails/event_1.png',
+      meetingUrl: 'https://example.com/meeting',
+      availableLanguages: { en: `/${region}/en/events/event-1` },
+      featuredImage: createFeaturedImage(),
+      placePath: `/${region}/${language}/places/place-1`,
+      date: createDate({ recurrenceRule: rrulestr('DTSTART:20300101T090000\nRRULE:FREQ=WEEKLY;BYDAY=TU') }),
+    }),
+    createEvent({ id: 2, location: createLocationWithoutCoordinates(), date: createDate({ allDay: true }) }),
+  ]
   const testResources = {
     de: {
       'https://test.de/path/to/resource/test.png': '/local/path/to/resource/b4b5dca65e423.png',
@@ -226,6 +268,7 @@ describe('DatabaseConnector', () => {
       const context = new DatabaseContext('tcc', 'de')
       await databaseConnector.storeEvents(testEvents, context)
       const events = await databaseConnector.loadEvents(context)
+      expect(events).toHaveLength(testEvents.length)
       expect(events.every((event, i) => event.isEqual(testEvents[i]!))).toBeTruthy()
     })
 
@@ -233,35 +276,19 @@ describe('DatabaseConnector', () => {
       const context = new DatabaseContext('tcc', 'de')
       await databaseConnector.storeEvents(testEvents, context)
       const events = await databaseConnector.loadEvents(context)
+      expect(events).toHaveLength(testEvents.length)
       expect(events.every((event, i) => event.isEqual(testEvents[i]!))).toBeTruthy()
     })
 
     it('should correctly keep offset over recurrences', async () => {
       const context = new DatabaseContext('tcc', 'de')
       const recurrenceRule = rrulestr('DTSTART:20240116T090000\nRRULE:FREQ=WEEKLY;BYDAY=TU')
-      const date = new DateModel({
+      const date = createDate({
         startDate: DateTime.fromISO('2024-01-16T10:00:00+01:00'),
         endDate: DateTime.fromISO('2024-01-16T12:00:00+01:00'),
-        allDay: false,
         recurrenceRule,
-        onlyWeekdays: false,
       })
-      const event = new EventModel({
-        id: 1,
-        path: '/augsburg/de/events/asylpolitischer_fruehschoppen',
-        title: 'Asylpolitischer Frühschoppen',
-        excerpt: 'Asylpolitischer Frühschoppen',
-        content: '<div>Some event test content :)</div>',
-        availableLanguages: {},
-        thumbnail: '',
-        date,
-        location: null,
-        lastUpdate: DateTime.fromISO('2022-06-29T09:19:57.443+02:00'),
-        publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-        featuredImage: null,
-        placePath: '/testumgebung/de/places/testort/',
-        meetingUrl: null,
-      })
+      const event = createEvent({ date })
 
       const expectedDate = '2024-05-07 : 10:00:00.000Z - 2024-05-07 : 12:00:00.000Z'
       const formatDate = (date: DateModel) =>

@@ -1,9 +1,8 @@
 import { fireEvent } from '@testing-library/react'
-import { DateTime } from 'luxon'
 import React from 'react'
 
 import { NEWS_ROUTE, pathnameFromRouteInformation } from 'shared'
-import { NewsModel, RegionModelBuilder } from 'shared/api'
+import { createNews, createRegion } from 'shared/testing'
 
 import { mockDimensions } from '../../hooks/__mocks__/useDimensions'
 import useDimensions from '../../hooks/useDimensions'
@@ -18,18 +17,7 @@ jest.mock('../../components/RegionContentHeader', () => () => null)
 jest.mock('../../hooks/useDimensions')
 jest.mock('../../hooks/useQueryFromEndpoint')
 
-const news = [
-  new NewsModel({
-    id: 'local-42',
-    title: 'sample news title',
-    content: 'sample news content',
-    lastUpdate: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-    publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-    availableLanguages: { de: 'local-43' },
-    externalUrl: 'https://example.com',
-    source: 'local',
-  }),
-]
+const news = [createNews({ title: 'sample news title' })]
 
 describe('NewsPage', () => {
   beforeEach(() => {
@@ -38,7 +26,7 @@ describe('NewsPage', () => {
     mocked(useDimensions).mockReturnValue({ ...mockDimensions, mobile: true, desktop: false })
   })
 
-  const region = new RegionModelBuilder(1).build()[0]!
+  const region = createRegion({ localNewsEnabled: true, externalNewsEnabled: true })
   const languageCode = 'de'
   const pathname = pathnameFromRouteInformation({ route: NEWS_ROUTE, regionCode: region.code, languageCode })
   const routePattern = `/:regionCode/:languageCode/${RoutePatterns[NEWS_ROUTE]}`

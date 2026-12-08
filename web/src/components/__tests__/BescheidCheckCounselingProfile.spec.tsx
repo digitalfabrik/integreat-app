@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import { COUNSELING_PROFILE_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import { mockUseQueryFromEndpointWithData } from '../../testing/mockUseQueryFromEndpoint'
@@ -11,7 +11,7 @@ import BescheidCheckCounselingProfile from '../BescheidCheckCounselingProfile'
 jest.mock('../../hooks/useQueryFromEndpoint')
 
 describe('BescheidCheckCounselingProfile', () => {
-  const regions = new RegionModelBuilder(1).build()
+  const regions = [createRegion({ code: 'augsburg', name: 'Stadt Augsburg' })]
 
   beforeEach(() => {
     localStorage.clear()

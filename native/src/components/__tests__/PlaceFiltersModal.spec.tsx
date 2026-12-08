@@ -1,7 +1,8 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { PlaceCategoryModel, PlaceModelBuilder } from 'shared/api'
+import { PlaceCategoryModel } from 'shared/api'
+import { createPlaceCategory } from 'shared/testing'
 
 import render from '../../testing/render'
 import PlaceFiltersModal from '../PlaceFiltersModal'
@@ -10,9 +11,9 @@ jest.mock('styled-components')
 jest.mock('react-native-svg')
 
 describe('PlaceFiltersModal', () => {
-  const placeCategories = new PlaceModelBuilder(2).build().map(it => it.category)
-  const firstCategory = placeCategories[0]!
-  const secondCategory = placeCategories[1]!
+  const firstCategory = createPlaceCategory({ id: 10, name: 'Gastronomie' })
+  const secondCategory = createPlaceCategory({ id: 6, name: 'Dienstleistung' })
+  const placeCategories = [firstCategory, secondCategory]
 
   const closeModal = jest.fn()
   const getPlacesCount = jest.fn()

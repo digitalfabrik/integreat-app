@@ -1,7 +1,7 @@
 import { Matcher, SelectorMatcherOptions } from '@testing-library/react'
 import React from 'react'
 
-import { RegionModel, LanguageModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import { renderAllRoutes, renderWithRouterAndTheme } from '../../testing/render'
 import NavigationTabs from '../NavigationTabs'
@@ -12,31 +12,7 @@ describe('NavigationTabs', () => {
     placesEnabled: boolean,
     externalNewsEnabled: boolean,
     localNewsEnabled: boolean,
-  ) =>
-    new RegionModel({
-      name: 'Stadt Augsburg',
-      code: 'augsburg',
-      live: true,
-      languages: new LanguageModelBuilder(2).build(),
-      eventsEnabled,
-      placesEnabled,
-      localNewsEnabled,
-      externalNewsEnabled,
-      sortingName: 'Augsburg',
-      prefix: 'Stadt',
-      latitude: 48.369696,
-      longitude: 10.892578,
-      aliases: {
-        Konigsbrunn: {
-          latitude: 48.267499,
-          longitude: 10.889586,
-        },
-      },
-      boundingBox: [10.7880103, 48.447238, 11.0174493, 48.297834],
-      chatEnabled: false,
-      bescheidCheckEnabled: false,
-      chatPrivacyPolicyUrl: null,
-    })
+  ) => createRegion({ eventsEnabled, placesEnabled, localNewsEnabled, externalNewsEnabled })
 
   const languageCode = 'de'
 

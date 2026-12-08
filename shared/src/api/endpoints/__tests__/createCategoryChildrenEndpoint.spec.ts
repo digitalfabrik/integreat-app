@@ -1,7 +1,7 @@
+import { createCategory } from '../../../testing/index.ts'
 import { API_VERSION } from '../../constants/index.ts'
 import mapCategoryJson from '../../mapping/mapCategoryJson.ts'
 import createCategoryChildrenEndpoint from '../createCategoryChildrenEndpoint.ts'
-import CategoriesMapModelBuilder from '../testing/CategoriesMapModelBuilder.ts'
 
 jest.mock('../../mapping/mapCategoryJson')
 
@@ -34,13 +34,13 @@ describe('createCategoryChildrenEndpoint', () => {
   })
 
   it('should map json to category', () => {
-    const children = new CategoriesMapModelBuilder(params.region, params.language).build().toArray()
+    const children = [1, 2].map(id => createCategory({ id }))
 
     mocked(mapCategoryJson)
       .mockImplementationOnce(() => children[0]!)
       .mockImplementationOnce(() => children[1]!)
 
-    expect(endpoint.mapResponse(json, params)).toEqual(children.slice(0, 2))
+    expect(endpoint.mapResponse(json, params)).toEqual(children)
     expect(mapCategoryJson).toHaveBeenCalledTimes(2)
     expect(mapCategoryJson).toHaveBeenCalledWith('myFirstCategory', `/${params.region}/${params.language}`)
     expect(mapCategoryJson).toHaveBeenCalledWith('mySecondCategory', `/${params.region}/${params.language}`)

@@ -1,8 +1,8 @@
-import { DateTime } from 'luxon'
 import React from 'react'
 
 import { MALTE_HELP_FORM_OFFER_ALIAS, SPRUNGBRETT_OFFER_ALIAS } from 'shared'
 import { CategoryModel, OfferModel } from 'shared/api'
+import { createCategory, createOffer } from 'shared/testing'
 
 import render from '../../testing/render'
 import EmbeddedOffers from '../EmbeddedOffers'
@@ -18,35 +18,14 @@ jest.mock('../MalteHelpFormOffer', () => ({ malteHelpFormOffer }: { malteHelpFor
 })
 
 describe('EmbeddedOffers', () => {
-  const createCategory = (offer: OfferModel) =>
-    new CategoryModel({
-      id: 1,
-      root: false,
-      path: '/augsburg/de/title',
-      title: 'Title',
-      content: '',
-      parentPath: '/augsburg/de',
-      order: 75,
-      availableLanguages: {},
-      thumbnail: '',
-      lastUpdate: DateTime.fromISO('2024-08-15T10:47:34+02:00'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-      organization: null,
-      embeddedOffers: [offer],
-      slugHistory: [],
-    })
+  const createCategoryWithOffer = (offer: OfferModel) => createCategory({ embeddedOffers: [offer] })
 
   const renderEmbeddedOffers = (category: CategoryModel) =>
     render(<EmbeddedOffers category={category} regionCode='augsburg' languageCode='de' goBack={() => undefined} />)
 
   it('should render a Sprungbrett offer correctly', async () => {
-    const offer = new OfferModel({
-      alias: SPRUNGBRETT_OFFER_ALIAS,
-      path: '/augsburg/de/title',
-      thumbnail: '',
-      title: 'Offer 1',
-    })
-    const category = createCategory(offer)
+    const offer = createOffer({ alias: SPRUNGBRETT_OFFER_ALIAS, title: 'Offer 1' })
+    const category = createCategoryWithOffer(offer)
     const { queryByText } = await renderEmbeddedOffers(category)
 
     expect(queryByText('This is the Sprungbrett offer called Offer 1')).toBeTruthy()
@@ -54,13 +33,8 @@ describe('EmbeddedOffers', () => {
   })
 
   it('should render a Malte help form correctly', async () => {
-    const offer = new OfferModel({
-      alias: MALTE_HELP_FORM_OFFER_ALIAS,
-      path: '/augsburg/de/title',
-      thumbnail: '',
-      title: 'Offer 2',
-    })
-    const category = createCategory(offer)
+    const offer = createOffer({ alias: MALTE_HELP_FORM_OFFER_ALIAS, title: 'Offer 2' })
+    const category = createCategoryWithOffer(offer)
     const { queryByText } = await renderEmbeddedOffers(category)
 
     expect(queryByText('This is the Malte help form called Offer 2')).toBeTruthy()

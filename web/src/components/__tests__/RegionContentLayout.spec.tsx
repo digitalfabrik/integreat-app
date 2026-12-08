@@ -1,9 +1,9 @@
 import { fireEvent, RenderResult } from '@testing-library/react'
-import { DateTime } from 'luxon'
 import React, { ReactElement } from 'react'
 
 import { getChatName } from 'shared'
-import { CategoryModel, LanguageModelBuilder, RegionModel, RegionModelBuilder } from 'shared/api'
+import { CategoryModel, RegionModel } from 'shared/api'
+import { createRegion, createRootCategory } from 'shared/testing'
 
 import { mockDimensions } from '../../hooks/__mocks__/useDimensions'
 import useDimensions from '../../hooks/useDimensions'
@@ -22,47 +22,15 @@ describe('RegionContentLayout', () => {
   beforeEach(jest.clearAllMocks)
   const { mocked } = jest
   const language = 'de'
-  const regionModel = new RegionModelBuilder(1).build()[0]!
-  const chatEnabledRegionModel = new RegionModel({
-    name: regionModel.name,
-    code: regionModel.code,
-    live: true,
-    languages: new LanguageModelBuilder(2).build(),
-    placesEnabled: true,
-    eventsEnabled: true,
-    localNewsEnabled: true,
-    externalNewsEnabled: true,
-    chatEnabled: true,
-    bescheidCheckEnabled: false,
-    sortingName: regionModel.sortingName,
-    prefix: null,
-    latitude: regionModel.latitude,
-    longitude: regionModel.longitude,
-    aliases: null,
-    boundingBox: regionModel.boundingBox,
-    chatPrivacyPolicyUrl: null,
-  })
+  const featureFlags = { placesEnabled: true, eventsEnabled: true, localNewsEnabled: true, externalNewsEnabled: true }
+  const regionModel = createRegion(featureFlags)
+  const chatEnabledRegionModel = createRegion({ ...featureFlags, chatEnabled: true })
 
   const languageChangePaths = [
     { code: 'de', name: 'Deutsch', path: '/augsburg/de' },
     { code: 'en', name: 'English', path: '/augsburg/en' },
   ]
-  const rootCategory = new CategoryModel({
-    id: -1,
-    root: true,
-    path: '/augsburg/de',
-    title: 'augsburg',
-    parentPath: '',
-    content: '',
-    thumbnail: '',
-    order: -1,
-    availableLanguages: {},
-    lastUpdate: DateTime.fromMillis(0),
-    publishedAt: DateTime.fromMillis(0),
-    organization: null,
-    embeddedOffers: [],
-    slugHistory: [],
-  })
+  const rootCategory = createRootCategory()
 
   const MockNode = () => <div />
   const renderRegionContentLayout = (

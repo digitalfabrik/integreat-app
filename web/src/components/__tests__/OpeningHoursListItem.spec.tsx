@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { OpeningHoursModel } from 'shared/api'
+import { createOpeningHours } from 'shared/testing'
 
 import { renderWithTheme } from '../../testing/render'
 import OpeningHoursListItem from '../OpeningHoursListItem'
@@ -22,7 +22,7 @@ describe('OpeningHoursListItem', () => {
         weekday={currentWeekday}
         isCurrentDay={isCurrentDay}
         appointmentUrl={null}
-        openingHours={new OpeningHoursModel({ openAllDay, closedAllDay, timeSlots, appointmentOnly })}
+        openingHours={createOpeningHours({ openAllDay, closedAllDay, timeSlots, appointmentOnly })}
       />,
     )
   it('should display the timeslots of a weekday', () => {

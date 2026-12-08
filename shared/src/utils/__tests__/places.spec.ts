@@ -1,15 +1,47 @@
 import { Settings } from 'luxon'
 
-import PlaceModelBuilder from '../../api/endpoints/testing/PlaceModelBuilder.ts'
 import { LocationType } from '../../constants/map.ts'
+import { createLocation, createOpeningHours, createPlace, createPlaceCategory } from '../../testing/index.ts'
 import { prepareMapFeatures } from '../map.ts'
 import { preparePlaces, sortPlaces } from '../places.ts'
 
-const places = new PlaceModelBuilder(4).build()
-const place1 = places[0]!
-const place2 = places[1]!
-const place3 = places[2]!
-const place4 = places[3]!
+const gastronomy = createPlaceCategory({ id: 10, name: 'Gastronomie' })
+const service = createPlaceCategory({ id: 6, name: 'Dienstleistung', iconName: 'service', color: '#3700D2' })
+const openAllDay = [createOpeningHours({ openAllDay: true })]
+
+const place1 = createPlace({
+  id: 1,
+  path: '/augsburg/de/places/test',
+  title: 'Test Title',
+  category: gastronomy,
+  location: createLocation({ longitude: 30, latitude: 30 }),
+  openingHours: openAllDay,
+})
+const place2 = createPlace({
+  id: 2,
+  path: '/augsburg/en/places/test_path_2',
+  title: 'test title 2',
+  category: service,
+  location: createLocation({ longitude: 15, latitude: 15 }),
+  openingHours: [createOpeningHours({ timeSlots: [{ start: '08:00', end: '18:00', timezone: 'Europe/Berlin' }] })],
+})
+const place3 = createPlace({
+  id: 3,
+  path: '/augsburg/en/places/another_test_path',
+  title: 'Another test title',
+  category: gastronomy,
+  location: createLocation({ longitude: 30 + 0.00001, latitude: 30 - 0.00001 }),
+  openingHours: null,
+})
+const place4 = createPlace({
+  id: 4,
+  path: '/augsburg/de/places/test_similar_coordinate',
+  title: 'Test Title 4',
+  category: gastronomy,
+  location: createLocation({ longitude: 30, latitude: 30 }),
+  openingHours: openAllDay,
+})
+const places = [place1, place2, place3, place4]
 
 jest.useFakeTimers({ now: new Date('2023-10-02T15:23:57.443+02:00') })
 

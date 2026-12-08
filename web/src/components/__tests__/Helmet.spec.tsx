@@ -1,7 +1,8 @@
 import { render, waitFor } from '@testing-library/react'
 import React from 'react'
 
-import { RegionModel, RegionModelBuilder } from 'shared/api'
+import { RegionModel } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import buildConfig from '../../constants/buildConfig'
 import Helmet from '../Helmet'
@@ -10,9 +11,8 @@ import { LanguageChangePath } from '../LanguageSelection'
 describe('Helmet', () => {
   const config = buildConfig()
 
-  const regions = new RegionModelBuilder(2).build()
-  const liveRegion = regions[0]!
-  const hiddenRegion = regions[1]!
+  const liveRegion = createRegion()
+  const hiddenRegion = createRegion({ code: 'oldtown', name: 'Oldtown', live: false })
 
   const languageChangePaths: [LanguageChangePath, LanguageChangePath, LanguageChangePath] = [
     { code: 'de', name: 'Deutsch', path: '/augsburg/de' },

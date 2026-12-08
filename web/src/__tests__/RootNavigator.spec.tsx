@@ -4,7 +4,7 @@ import React from 'react'
 import { useLocation } from 'react-router'
 
 import { normalizePath } from 'shared'
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import RootNavigator from '../RootNavigator'
 import buildConfig from '../constants/buildConfig'
@@ -32,7 +32,7 @@ const MockComponent = () => {
 
 describe('RootNavigator', () => {
   const setContentLanguage = jest.fn()
-  const regions = new RegionModelBuilder(2).build()
+  const regions = [createRegion({ code: 'augsburg' }), createRegion({ code: 'oldtown', name: 'Oldtown', live: false })]
 
   const renderRootNavigator = (pathname: string) =>
     renderWithRouterAndTheme(

@@ -2,7 +2,8 @@ import { fireEvent, userEvent, waitFor } from '@testing-library/react-native'
 import React from 'react'
 import mockSafeAreaContext from 'react-native-safe-area-context/jest/mock'
 
-import { InvalidEmailError, OfferModel, submitMalteHelpForm } from 'shared/api'
+import { InvalidEmailError, submitMalteHelpForm } from 'shared/api'
+import { createOffer } from 'shared/testing'
 
 import TestingAppContext from '../../testing/TestingAppContext'
 import renderWithTheme from '../../testing/render'
@@ -46,12 +47,7 @@ describe('MalteHelpFormOffer', () => {
     advanceTimers: () => jest.advanceTimersByTime(1000),
   })
 
-  const offer = new OfferModel({
-    alias: 'help',
-    title: 'Hilfebutton',
-    path: 'https://zammad-malte.tuerantuer.org',
-    thumbnail: '',
-  })
+  const offer = createOffer({ alias: 'help', title: 'Hilfebutton' })
 
   const props = {
     categoryPageTitle: 'Kontaktformular',

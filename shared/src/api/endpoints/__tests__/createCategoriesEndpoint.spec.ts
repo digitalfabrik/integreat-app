@@ -1,11 +1,11 @@
 import { DateTime } from 'luxon'
 
+import { createCategory } from '../../../testing/index.ts'
 import { API_VERSION } from '../../constants/index.ts'
 import mapCategoryJson from '../../mapping/mapCategoryJson.ts'
 import CategoriesMapModel from '../../models/CategoriesMapModel.ts'
 import CategoryModel from '../../models/CategoryModel.ts'
 import createCategoriesEndpoint from '../createCategoriesEndpoint.ts'
-import CategoriesMapModelBuilder from '../testing/CategoriesMapModelBuilder.ts'
 
 jest.mock('../../mapping/mapCategoryJson')
 
@@ -47,7 +47,7 @@ describe('createCategoriesEndpoint', () => {
   })
 
   it('should map json to category', () => {
-    const categories = new CategoriesMapModelBuilder(params.region, params.language).build().toArray().slice(0, 3)
+    const categories = [1, 2, 3].map(id => createCategory({ id, parentPath: basePath }))
 
     mocked(mapCategoryJson)
       .mockImplementationOnce(() => categories[0]!)

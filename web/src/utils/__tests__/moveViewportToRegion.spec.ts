@@ -1,9 +1,9 @@
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import moveViewportToRegion from '../moveViewportToRegion'
 
 describe('moveMapViewportToRegion', () => {
-  const region = new RegionModelBuilder(1).build()[0]!
+  const region = createRegion()
 
   it('should move map viewport to region', () => {
     expect(moveViewportToRegion(region, undefined)).toMatchSnapshot()

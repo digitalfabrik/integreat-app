@@ -2,7 +2,7 @@ import { fireEvent, RenderResult } from '@testing-library/react-native'
 import React from 'react'
 
 import { SUGGEST_TO_REGION_ROUTE, RegionsRouteType } from 'shared'
-import RegionModelBuilder from 'shared/api/endpoints/testing/RegionModelBuilder'
+import { createRegion } from 'shared/testing'
 
 import buildConfig from '../../constants/buildConfig'
 import useLoadRegions from '../../hooks/useLoadRegions'
@@ -19,7 +19,14 @@ jest.mock('../../hooks/useLoadRegions')
 
 describe('Regions', () => {
   const { mocked } = jest
-  const regions = new RegionModelBuilder(6).build()
+  const regions = [
+    createRegion({ code: 'augsburg', name: 'Stadt Augsburg' }),
+    createRegion({ code: 'oldtown', name: 'Oldtown', live: false }),
+    createRegion({ code: 'region', name: 'Region' }),
+    createRegion({ code: 'otherRegion', name: 'Other region' }),
+    createRegion({ code: 'nonlive', name: 'Notlive', live: false }),
+    createRegion({ code: 'yetanotherregion', name: 'Yet another region' }),
+  ]
 
   beforeEach(() => {
     jest.clearAllMocks()

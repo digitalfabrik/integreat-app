@@ -1,38 +1,18 @@
-import { DateTime } from 'luxon'
 import React from 'react'
 
-import { CategoryModel } from 'shared/api'
+import { createCategory } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import CategoryListItem from '../CategoryListItem'
 
-const categoryParams = {
-  id: 1,
-  root: false,
-  path: '/augsburg/de/lorem-ipsum',
+const category = createCategory({
   title: 'Duis aute',
   content: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut',
-  parentPath: '/augsburg/de',
-  order: 11,
-  availableLanguages: {
-    en: '/augsburg/en',
-    ar: '/augsburg/ar',
-    fa: '/augsburg/fa',
-  },
-  thumbnail: '',
-  lastUpdate: DateTime.fromISO('2017-11-18T19:30:00.000Z'),
-  publishedAt: DateTime.fromISO('2024-08-15T10:47:34+02:00'),
-  organization: null,
-  embeddedOffers: [],
-  slugHistory: [],
-}
-
-const category = new CategoryModel(categoryParams)
-const childCategory = new CategoryModel({
-  ...categoryParams,
-  path: '/augsburg/de/lorem-ipsum/test',
+})
+const childCategory = createCategory({
+  id: 2,
   title: 'Child',
-  parentPath: '/augsburg/de/lorem-ipsum',
+  parentPath: category.path,
   thumbnail: 'https://cms.integreat-ap…03/Vertrag-150x150.png',
 })
 

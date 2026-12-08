@@ -1,6 +1,5 @@
-import LanguageModelBuilder from '../../api/endpoints/testing/LanguageModelBuilder.ts'
-import RegionModel from '../../api/models/RegionModel.ts'
 import { filterLanguages, filterSortRegions } from '../../index.ts'
+import { createRegion } from '../../testing/index.ts'
 
 describe('search', () => {
   describe('filterSortRegions', () => {
@@ -11,24 +10,13 @@ describe('search', () => {
       },
     }
     const region = ({ prefix = 'Stadt', sortingName = 'Augsburg', live = true, aliases = defaultAliases }) =>
-      new RegionModel({
+      createRegion({
         name: [prefix, sortingName].join(' '),
         code: sortingName.toLowerCase(),
         live,
-        languages: new LanguageModelBuilder(2).build(),
-        eventsEnabled: true,
-        placesEnabled: true,
-        localNewsEnabled: false,
-        externalNewsEnabled: false,
         sortingName,
         prefix,
         aliases,
-        latitude: 48.369696,
-        longitude: 10.892578,
-        boundingBox: [10.7880103, 48.447238, 11.0174493, 48.297834],
-        chatEnabled: false,
-        bescheidCheckEnabled: false,
-        chatPrivacyPolicyUrl: null,
       })
 
     it('should sort by sorting name', () => {

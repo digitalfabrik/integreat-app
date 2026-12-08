@@ -1,15 +1,15 @@
 import React from 'react'
 
-import ContactModelBuilder from 'shared/api/endpoints/testing/ContactModelBuilder'
+import { createContact } from 'shared/testing'
 
 import { renderWithTheme } from '../../testing/render'
 import Contact from '../Contact'
 
 describe('Contact', () => {
-  const contactBuilder = new ContactModelBuilder()
+  const fullContact = createContact()
 
   it('should render correctly with all contact information', () => {
-    const contact = contactBuilder.everything()
+    const contact = fullContact
     const { getByText } = renderWithTheme(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByText('common:contacts.website')).toBeTruthy()
@@ -19,7 +19,7 @@ describe('Contact', () => {
   })
 
   it('should render correctly without website', () => {
-    const contact = contactBuilder.noWebsite()
+    const contact = createContact({ website: null })
     const { getByText, queryByText } = renderWithTheme(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(queryByText('common:contacts.website')).toBeNull()
@@ -29,32 +29,32 @@ describe('Contact', () => {
   })
 
   it('should render correctly without phone number', () => {
-    const contact = contactBuilder.noPhoneNumber()
+    const contact = createContact({ phoneNumber: null })
     const { getByText, queryByText } = renderWithTheme(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByText('common:contacts.website')).toBeTruthy()
-    expect(queryByText('030 1234567')).toBeNull()
+    expect(queryByText(fullContact.phoneNumber!)).toBeNull()
     expect(getByText(contact.mobileNumber!)).toBeTruthy()
     expect(getByText(contact.email!)).toBeTruthy()
   })
 
   it('should render correctly without email', () => {
-    const contact = contactBuilder.noEmail()
+    const contact = createContact({ email: null })
     const { getByText, queryByText } = renderWithTheme(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByText('common:contacts.website')).toBeTruthy()
     expect(getByText(contact.phoneNumber!)).toBeTruthy()
     expect(getByText(contact.mobileNumber!)).toBeTruthy()
-    expect(queryByText('maria@musterfrau.de')).toBeNull()
+    expect(queryByText(fullContact.email!)).toBeNull()
   })
 
   it('should render correctly without mobile phone number', () => {
-    const contact = contactBuilder.noMobileNumber()
+    const contact = createContact({ mobileNumber: null })
     const { getByText, queryByText } = renderWithTheme(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByText('common:contacts.website')).toBeTruthy()
     expect(getByText(contact.phoneNumber!)).toBeTruthy()
-    expect(queryByText('0170 1234567')).toBeNull()
+    expect(queryByText(fullContact.mobileNumber!)).toBeNull()
     expect(getByText(contact.email!)).toBeTruthy()
   })
 })

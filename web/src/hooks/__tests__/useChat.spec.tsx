@@ -3,7 +3,8 @@ import React, { ReactNode } from 'react'
 import { MemoryRouter } from 'react-router'
 
 import { uuid } from 'shared'
-import { ChatMessageModel, rateLimitRetryOptions, RegionModel, RegionModelBuilder } from 'shared/api'
+import { ChatMessageModel, rateLimitRetryOptions } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import { mockUseQueryFromEndpointWithData } from '../../testing/mockUseQueryFromEndpoint'
 import { chatIdKey, chatSeenMessagesKey } from '../../utils/chat'
@@ -17,10 +18,8 @@ jest.mock('shared', () => ({
 }))
 jest.mock('../useQueryFromEndpoint')
 
-const chatDisabledRegion = new RegionModelBuilder(1).build()[0]!
-const region: RegionModel = Object.assign(Object.create(RegionModel.prototype), chatDisabledRegion, {
-  _chatEnabled: true,
-})
+const chatDisabledRegion = createRegion()
+const region = createRegion({ chatEnabled: true })
 const languageCode = 'de'
 
 const createWrapper =

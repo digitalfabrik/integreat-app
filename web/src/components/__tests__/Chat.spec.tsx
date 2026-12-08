@@ -1,13 +1,8 @@
 import { fireEvent, waitFor } from '@testing-library/react'
 import React from 'react'
 
-import {
-  ChatMessageModel,
-  createSendChatMessageEndpoint,
-  ChatMessagesReturn,
-  RegionModelBuilder,
-  SerializedChatMessage,
-} from 'shared/api'
+import { ChatMessageModel, createSendChatMessageEndpoint, ChatMessagesReturn, SerializedChatMessage } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import { CHAT_PRIVACY_POLICIES_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import { UseQueryFromEndpointReturn } from '../../hooks/useQueryFromEndpoint'
@@ -26,7 +21,7 @@ jest.mock('shared/api', () => ({
 }))
 window.HTMLElement.prototype.scrollIntoView = jest.fn()
 
-const region = new RegionModelBuilder(1).build()[0]!
+const region = createRegion()
 
 const mockResponse = (
   override: Partial<UseQueryFromEndpointReturn<ChatMessagesReturn>> = {},

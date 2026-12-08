@@ -1,7 +1,7 @@
+import { createCategory } from '../../../testing/index.ts'
 import { API_VERSION } from '../../constants/index.ts'
 import mapCategoryJson from '../../mapping/mapCategoryJson.ts'
 import createCategoryContentEndpoint from '../createCategoryContentEndpoint.ts'
-import CategoriesMapModelBuilder from '../testing/CategoriesMapModelBuilder.ts'
 
 jest.mock('../../mapping/mapCategoryJson')
 
@@ -33,7 +33,7 @@ describe('createCategoryContentEndpoint', () => {
   })
 
   it('should map json to category', () => {
-    const category = new CategoriesMapModelBuilder(params.region, params.language).build().toArray()[1]!
+    const category = createCategory()
 
     mocked(mapCategoryJson).mockImplementationOnce(() => category)
 

@@ -1,7 +1,7 @@
 import { DateTime } from 'luxon'
 import { rrulestr } from 'rrule'
 
-import { EventModelBuilder } from '../../endpoints/testing/index.ts'
+import { createEvent } from '../../../testing/index.ts'
 import DateModel from '../DateModel.ts'
 import EventModel from '../EventModel.ts'
 import LocationModel from '../LocationModel.ts'
@@ -62,7 +62,7 @@ describe('EventModel', () => {
   })
 
   it('should have different UIDs in iCal', () => {
-    const event2 = new EventModelBuilder('seed2', 1, 'augsburg', 'de').build()[0]!
+    const event2 = createEvent()
     const uid1 = getICalField(event, 'UID')
     const uid2 = getICalField(event2, 'UID')
     expect(uid1).not.toBe(uid2)

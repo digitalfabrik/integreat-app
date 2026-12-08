@@ -1,7 +1,7 @@
 import { RenderResult } from '@testing-library/react'
 import React from 'react'
 
-import { OfferModel, SprungbrettJobModel } from 'shared/api'
+import { createOffer, createSprungbrettJob } from 'shared/testing'
 
 import useQueryFromEndpoint from '../../hooks/useQueryFromEndpoint'
 import { mockUseQueryFromEndpointWithError } from '../../testing/mockUseQueryFromEndpoint'
@@ -16,37 +16,11 @@ describe('SprungbrettOffer', () => {
   })
   const { mocked } = jest
 
-  const sprungbrettOffer = new OfferModel({
-    alias: 'sprungbrett',
-    thumbnail: 'some_other_thumbnail',
-    title: 'Sprungbrett',
-    path: 'https://web.integreat-app.de/proxy/sprungbrett/app-search-internships?location=augsburg',
-  })
+  const sprungbrettOffer = createOffer({ alias: 'sprungbrett', title: 'Sprungbrett' })
   const sprungbrettJobs = [
-    new SprungbrettJobModel({
-      id: 0,
-      title: 'WebDeveloper',
-      location: 'Augsburg',
-      isEmployment: true,
-      isApprenticeship: true,
-      url: 'http://awesome-jobs.domain',
-    }),
-    new SprungbrettJobModel({
-      id: 1,
-      title: 'BackendDeveloper',
-      location: 'Augsburg',
-      isEmployment: true,
-      isApprenticeship: false,
-      url: 'http://awesome-jobs.domain',
-    }),
-    new SprungbrettJobModel({
-      id: 2,
-      title: 'Freelancer',
-      location: 'Augsburg',
-      isEmployment: false,
-      isApprenticeship: true,
-      url: 'http://awesome-jobs.domain',
-    }),
+    createSprungbrettJob({ id: 0, title: 'WebDeveloper', isEmployment: true, isApprenticeship: true }),
+    createSprungbrettJob({ id: 1, title: 'BackendDeveloper', isEmployment: true, isApprenticeship: false }),
+    createSprungbrettJob({ id: 2, title: 'Freelancer', isEmployment: false, isApprenticeship: true }),
   ]
   const returnValue = {
     data: sprungbrettJobs,

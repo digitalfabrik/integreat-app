@@ -1,7 +1,7 @@
 import { fireEvent, Matcher } from '@testing-library/react'
 import React from 'react'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import buildConfig from '../../constants/buildConfig'
 import { renderWithRouterAndTheme } from '../../testing/render'
@@ -25,7 +25,13 @@ describe('RegionSelector', () => {
     config = previousConfig
   })
 
-  const regions = new RegionModelBuilder(5).build()
+  const regions = [
+    createRegion({ code: 'augsburg', name: 'Stadt Augsburg', sortingName: 'Augsburg', prefix: 'Stadt' }),
+    createRegion({ code: 'oldtown', name: 'Oldtown', live: false }),
+    createRegion({ code: 'region', name: 'Region' }),
+    createRegion({ code: 'otherRegion', name: 'Other region' }),
+    createRegion({ code: 'nonlive', name: 'Notlive', live: false }),
+  ]
   const region = regions[0]!
 
   const changeFilterText = (getByPlaceholderText: (id: Matcher) => HTMLElement, filterText: string) => {

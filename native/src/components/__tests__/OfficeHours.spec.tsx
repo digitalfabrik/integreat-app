@@ -3,6 +3,7 @@ import React from 'react'
 
 import { isCurrentlyOpen } from 'shared'
 import { OpeningHoursModel } from 'shared/api'
+import { createOpeningHours } from 'shared/testing'
 
 import renderWithTheme from '../../testing/render'
 import OfficeHours from '../OfficeHours'
@@ -13,16 +14,7 @@ jest.mock('shared', () => ({
 }))
 
 describe('OfficeHours', () => {
-  const officeHours = Array.from(
-    { length: 7 },
-    () =>
-      new OpeningHoursModel({
-        openAllDay: false,
-        closedAllDay: false,
-        timeSlots: [{ end: '18:00', start: '08:00', timezone: 'Europe/Berlin' }],
-        appointmentOnly: false,
-      }),
-  )
+  const officeHours = Array.from({ length: 7 }, () => createOpeningHours())
 
   const renderOfficeHours = (hours: OpeningHoursModel[] | null = officeHours) =>
     renderWithTheme(<OfficeHours officeHours={hours} />)
@@ -56,16 +48,7 @@ describe('OfficeHours', () => {
   })
 
   it('should display all day if the office is open all day', async () => {
-    const allDayOfficeHours = Array.from(
-      { length: 7 },
-      () =>
-        new OpeningHoursModel({
-          openAllDay: true,
-          closedAllDay: false,
-          timeSlots: [],
-          appointmentOnly: false,
-        }),
-    )
+    const allDayOfficeHours = Array.from({ length: 7 }, () => createOpeningHours({ openAllDay: true, timeSlots: [] }))
 
     const { getByText, queryByText } = await renderOfficeHours(allDayOfficeHours)
 
@@ -74,16 +57,7 @@ describe('OfficeHours', () => {
   })
 
   it('should display temporarily closed if the office is closed all day', async () => {
-    const closedOfficeHours = Array.from(
-      { length: 7 },
-      () =>
-        new OpeningHoursModel({
-          openAllDay: false,
-          closedAllDay: true,
-          timeSlots: [],
-          appointmentOnly: false,
-        }),
-    )
+    const closedOfficeHours = Array.from({ length: 7 }, () => createOpeningHours({ closedAllDay: true, timeSlots: [] }))
 
     const { getByText, queryByText } = await renderOfficeHours(closedOfficeHours)
 

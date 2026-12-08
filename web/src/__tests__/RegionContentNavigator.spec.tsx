@@ -2,7 +2,8 @@ import React from 'react'
 import { useLocation } from 'react-router'
 
 import { IMPRINT_ROUTE, normalizePath, PLACES_ROUTE, SEARCH_ROUTE } from 'shared'
-import { RegionModel, RegionModelBuilder } from 'shared/api'
+import { RegionModel } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import RegionContentNavigator from '../RegionContentNavigator'
 import { regionContentPattern } from '../routes'
@@ -22,7 +23,8 @@ jest.mock('../routes/PlacesPage', () => () => <div>{PLACES_ROUTE}</div>)
 
 describe('RegionContentNavigator', () => {
   const languageCode = 'de'
-  const [region, regionWithDisabledFeatures] = new RegionModelBuilder(2).build() as [RegionModel, RegionModel]
+  const region = createRegion({ placesEnabled: true })
+  const regionWithDisabledFeatures = createRegion({ placesEnabled: false, chatEnabled: false })
   const path = (region: RegionModel, routeName: string) => `/${region.code}/${languageCode}/${routeName}`
 
   const MockComponent = () => {

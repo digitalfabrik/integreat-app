@@ -1,15 +1,9 @@
 import { render } from '@testing-library/react-native'
-import { DateTime } from 'luxon'
 import React from 'react'
 
 import { CATEGORIES_ROUTE, CategoriesRouteType } from 'shared'
-import {
-  CategoriesMapModel,
-  CategoriesMapModelBuilder,
-  CategoryModel,
-  LanguageModelBuilder,
-  RegionModelBuilder,
-} from 'shared/api'
+import { CategoriesMapModel, CategoryModel } from 'shared/api'
+import { createCategory, createRegion, createRootCategory } from 'shared/testing'
 
 import useHeader from '../../hooks/useHeader'
 import useLoadRegionContent from '../../hooks/useLoadRegionContent'
@@ -43,9 +37,11 @@ const { mocked } = jest
 
 const regionCode = 'augsburg'
 const languageCode = 'de'
-const region = new RegionModelBuilder(1).build()[0]!
-const languages = new LanguageModelBuilder(2).build()
-const categories = new CategoriesMapModelBuilder(regionCode, languageCode, 1, 1).build()
+const region = createRegion({ code: regionCode })
+const { languages } = region
+const rootCategory = createRootCategory({ path: `/${regionCode}/${languageCode}` })
+const childCategory = createCategory({ parentPath: rootCategory.path })
+const categories = new CategoriesMapModel([rootCategory, childCategory])
 
 const buildData = (categoriesMap: CategoriesMapModel = categories) => ({
   regions: [region],
@@ -65,20 +61,11 @@ const createRoute = (params: { path?: string } = {}) => ({
 })
 
 const buildCategoryWithSlugHistory = (slugHistory: string[]): CategoryModel =>
-  new CategoryModel({
-    id: 1,
-    root: false,
+  createCategory({
     path: `/${regionCode}/${languageCode}/current-slug`,
     title: 'Renamed Category',
-    content: '',
-    thumbnail: '',
     parentPath: `/${regionCode}/${languageCode}`,
-    order: 0,
     availableLanguages: { en: `/${regionCode}/en/current-slug-en` },
-    lastUpdate: categories.toArray()[0]!.lastUpdate,
-    publishedAt: DateTime.fromISO('2016-01-07T10:36:24+02:00'),
-    organization: null,
-    embeddedOffers: [],
     slugHistory,
   })
 
@@ -109,15 +96,14 @@ describe('CategoriesContainer', () => {
   })
 
   it('should render category matched by path', async () => {
-    const child = categories.toArray().find(it => !it.isRoot())!
-    const { getByText } = await renderContainer({ path: child.path })
-    expect(getByText(`category:${child.path}`)).toBeTruthy()
+    const { getByText } = await renderContainer({ path: childCategory.path })
+    expect(getByText(`category:${childCategory.path}`)).toBeTruthy()
   })
 
   it('should render category matched by slugHistory when path does not match directly', async () => {
     const previousSlug = 'legacy-slug'
     const renamedCategory = buildCategoryWithSlugHistory([previousSlug])
-    const categoriesWithSlugHistory = new CategoriesMapModel([categories.toArray()[0]!, renamedCategory])
+    const categoriesWithSlugHistory = new CategoriesMapModel([rootCategory, renamedCategory])
     mocked(useLoadRegionContent).mockReturnValue({
       data: buildData(categoriesWithSlugHistory),
       loading: false,
@@ -142,7 +128,7 @@ describe('CategoriesContainer', () => {
   it('should pass the resolved category path as regionContentPath to the share url', async () => {
     const previousSlug = 'legacy-slug'
     const renamedCategory = buildCategoryWithSlugHistory([previousSlug])
-    const categoriesWithSlugHistory = new CategoriesMapModel([categories.toArray()[0]!, renamedCategory])
+    const categoriesWithSlugHistory = new CategoriesMapModel([rootCategory, renamedCategory])
     mocked(useLoadRegionContent).mockReturnValue({
       data: buildData(categoriesWithSlugHistory),
       loading: false,
@@ -179,7 +165,7 @@ describe('CategoriesContainer', () => {
 
   it('should pass the category available languages to the header when viewing a specific category', async () => {
     const renamedCategory = buildCategoryWithSlugHistory([])
-    const categoriesWithLanguages = new CategoriesMapModel([categories.toArray()[0]!, renamedCategory])
+    const categoriesWithLanguages = new CategoriesMapModel([rootCategory, renamedCategory])
     mocked(useLoadRegionContent).mockReturnValue({
       data: buildData(categoriesWithLanguages),
       loading: false,
@@ -198,7 +184,7 @@ describe('CategoriesContainer', () => {
 
   it('should update the route path via navigation.setParams when the language changes', async () => {
     const renamedCategory = buildCategoryWithSlugHistory([])
-    const categoriesWithLanguages = new CategoriesMapModel([categories.toArray()[0]!, renamedCategory])
+    const categoriesWithLanguages = new CategoriesMapModel([rootCategory, renamedCategory])
     // The content of the new language is not loaded yet
     mocked(useLoadRegionContent).mockImplementation(params =>
       params.languageCode === 'de'

@@ -1,9 +1,5 @@
-import { DateTime } from 'luxon'
-
-import { CategoriesMapModelBuilder } from '../../api/index.ts'
-import CategoryModel from '../../api/models/CategoryModel.ts'
-import OfferModel from '../../api/models/OfferModel.ts'
 import TileModel from '../../models/TileModel.ts'
+import { createCategory, createOffer } from '../../testing/index.ts'
 import { getCategoryTiles } from '../categories.ts'
 import { addSubdomain, getGenericLanguageCode, getSlugFromPath, safeParseInt, segmentText } from '../index.ts'
 
@@ -43,33 +39,12 @@ describe('addSubdomain', () => {
 })
 
 describe('getCategoryTiles', () => {
-  const categories = new CategoriesMapModelBuilder('soest', 'de').build().toArray().slice(0, 2)
-  const category0 = categories[0]!
-  const category1 = categories[1]!
+  const category0 = createCategory({ id: 0, thumbnail: 'thumbnail-0' })
+  const category1 = createCategory({ id: 1, thumbnail: 'thumbnail-1' })
+  const categories = [category0, category1]
 
-  const categoryParams = {
-    id: 1,
-    root: false,
-    path: '/random/path',
-    title: 'Appointment booking',
-    content: 'Some content',
-    order: 0,
-    availableLanguages: {},
-    thumbnail: 'my thumbnail',
-    parentPath: '',
-    lastUpdate: DateTime.fromISO('2023-10-09T07:00:00.000+02:00'),
-    publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
-    organization: null,
-    embeddedOffers: [
-      new OfferModel({
-        alias: 'terminbuchung',
-        thumbnail: 'some_other_thumbnail',
-        title: 'Terminbuchung',
-        path: 'https://termine.malteapp.de/',
-      }),
-    ],
-    slugHistory: [],
-  }
+  const offerCategory = (offer: { alias: string; path: string }) =>
+    createCategory({ id: 2, thumbnail: 'my thumbnail', embeddedOffers: [createOffer(offer)] })
 
   it('should get category tiles', () => {
     expect(getCategoryTiles({ categories, regionCode: 'soest' })).toEqual([
@@ -89,7 +64,7 @@ describe('getCategoryTiles', () => {
   })
 
   it('should correctly map appointment booking offer', () => {
-    const appointmentBookingOffer = new CategoryModel(categoryParams)
+    const appointmentBookingOffer = offerCategory({ alias: 'terminbuchung', path: 'https://termine.malteapp.de/' })
     const categories = [appointmentBookingOffer, category0]
 
     expect(getCategoryTiles({ categories, regionCode: 'soest' })).toEqual([
@@ -109,28 +84,11 @@ describe('getCategoryTiles', () => {
   })
 
   it('should correctly map internal and external offers', () => {
-    const internalOfferCategory = new CategoryModel({
-      ...categoryParams,
-      embeddedOffers: [
-        new OfferModel({
-          alias: 'sprungbrett',
-          thumbnail: 'some_other_thumbnail',
-          title: 'Sprungbrett',
-          path: 'https://web.integreat-app.de/proxy/sprungbrett/app-search-internships?location=augsburg',
-        }),
-      ],
+    const internalOfferCategory = offerCategory({
+      alias: 'sprungbrett',
+      path: 'https://web.integreat-app.de/proxy/sprungbrett/app-search-internships?location=augsburg',
     })
-    const externalOfferCategory = new CategoryModel({
-      ...categoryParams,
-      embeddedOffers: [
-        new OfferModel({
-          alias: 'external',
-          thumbnail: 'some_other_thumbnail',
-          title: 'External',
-          path: 'https://example.com/external-offer',
-        }),
-      ],
-    })
+    const externalOfferCategory = offerCategory({ alias: 'external', path: 'https://example.com/external-offer' })
     const categories = [internalOfferCategory, externalOfferCategory]
 
     expect(getCategoryTiles({ categories, regionCode: 'soest' })).toEqual([

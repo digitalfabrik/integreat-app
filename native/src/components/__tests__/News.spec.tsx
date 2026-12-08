@@ -3,7 +3,8 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { MAX_DAYS_NEW, NEWS_ALL_SOURCES_FILTER, replaceLinks } from 'shared'
-import { LanguageModelBuilder, NewsModel, RegionModel, RegionModelBuilder } from 'shared/api'
+import { NewsModel } from 'shared/api'
+import { createNews, createRegion } from 'shared/testing'
 
 import useNavigate from '../../hooks/useNavigate'
 import TestingAppContext from '../../testing/TestingAppContext'
@@ -24,26 +25,18 @@ const mockOpenExternalUrl = jest.fn()
 jest.mock('../../utils/openExternalUrl', () => ({ __esModule: true, default: () => mockOpenExternalUrl }))
 
 const defaultNews: [NewsModel, NewsModel] = [
-  new NewsModel({
+  createNews({
     id: 'local-1',
     title: 'Tick bite - What to do?',
-    lastUpdate: DateTime.fromISO('2020-01-20T00:00:00.000Z'),
-    publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
     content:
       'In summer there are often ticks in forest and meadows with high grass. These are very small animals. They feed on the blood of people or animals they sting, like mosquitoes. But they stay in the skin longer and can transmit dangerous diseases. If you have been in high grass, you should search your body very thoroughly for ticks. They like to sit in the knees, armpits or in the groin area. If you discover a tick in your skin, you should carefully pull it out with tweezers without crushing it. If the sting inflames, you must see a doctor. https://example.com',
-    availableLanguages: { de: 'local-1234' },
     externalUrl: 'https://example.com',
     source: 'tunews',
   }),
-  new NewsModel({
+  createNews({
     id: 'local-2',
     title: 'Test Local',
-    lastUpdate: DateTime.fromISO('2020-01-21T00:00:00.000Z'),
-    publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
     content: 'Test local news content. https://example.com',
-    availableLanguages: { de: 'local-123' },
-    externalUrl: 'https://example.com',
-    source: 'local',
   }),
 ]
 
@@ -57,7 +50,6 @@ describe('News', () => {
   mocked(useNavigate).mockImplementation(() => ({ navigateTo, navigation }))
   const setNewsSource = jest.fn()
   const updateSettings = jest.fn()
-  const language = 'de'
 
   const renderNews = ({
     id = null,
@@ -71,42 +63,20 @@ describe('News', () => {
     externalNewsEnabled?: boolean
     localNewsEnabled?: boolean
     visitedNewsIds?: Record<string, Record<string, string>>
-  }) => {
-    const regionModel = new RegionModel({
-      name: 'Oldtown',
-      code: 'oldtown',
-      live: false,
-      languages: new LanguageModelBuilder(2).build(),
-      eventsEnabled: true,
-      placesEnabled: false,
-      localNewsEnabled,
-      externalNewsEnabled,
-      sortingName: 'Oldtown',
-      prefix: 'GoT',
-      latitude: 48.369696,
-      longitude: 10.892578,
-      aliases: null,
-      boundingBox: [10.7880103, 48.447238, 11.0174493, 48.297834],
-      chatEnabled: false,
-      bescheidCheckEnabled: false,
-      chatPrivacyPolicyUrl: null,
-    })
-    const props = { regionModel, language }
-    return render(
+  }) =>
+    render(
       <TestingAppContext settings={{ visitedNewsIds }} updateSettings={updateSettings}>
         <News
-          {...props}
           news={news}
           id={id}
           languageCode='de'
-          region={new RegionModelBuilder(1).build()[0]!}
+          region={createRegion({ localNewsEnabled, externalNewsEnabled })}
           refresh={jest.fn}
           sourceFilter={NEWS_ALL_SOURCES_FILTER}
           setSourceFilter={setNewsSource}
         />
       </TestingAppContext>,
     )
-  }
 
   it('should show not found error if news with id not found', async () => {
     const { getByText } = await renderNews({ id: 'local-32498732984824' })
@@ -191,16 +161,7 @@ describe('News', () => {
   })
 
   describe('new chip', () => {
-    const newNews = new NewsModel({
-      id: 'local-3',
-      title: 'New local news',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }),
-      content: 'New local news content',
-      availableLanguages: null,
-      externalUrl: 'https://example.com',
-      source: 'local',
-    })
+    const newNews = createNews({ id: 'local-3', publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }) })
 
     it('should show chip for new news on first visit and mark it as visited', async () => {
       const { getByText } = await renderNews({ news: [newNews], id: newNews.id })

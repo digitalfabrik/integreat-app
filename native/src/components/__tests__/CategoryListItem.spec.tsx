@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { CategoriesMapModelBuilder, RegionModelBuilder, LanguageModelBuilder } from 'shared/api'
+import { createCategory } from 'shared/testing'
 
 import render from '../../testing/render'
 import CategoryListItem from '../CategoryListItem'
@@ -8,12 +8,9 @@ import CategoryListItem from '../CategoryListItem'
 jest.mock('styled-components')
 
 describe('CategoryListItem', () => {
-  const regionModel = new RegionModelBuilder(1).build()[0]!
-  const language = new LanguageModelBuilder(1).build()[0]!
-  const { categories: categoriesMapModel } = new CategoriesMapModelBuilder(regionModel.code, language.code).buildAll()
-  const categories = categoriesMapModel.toArray()
-  const category = categories[0]!
-  const subCategories = categories.filter(otherCategory => otherCategory.parentPath === category.path)
+  const languageCode = 'de'
+  const category = createCategory({ id: 1 })
+  const subCategories = [2, 3].map(id => createCategory({ id, parentPath: category.path }))
 
   const onItemPress = jest.fn()
 
@@ -27,7 +24,7 @@ describe('CategoryListItem', () => {
         category={category}
         subCategories={subCategories}
         onItemPress={onItemPress}
-        language={language.code}
+        language={languageCode}
       />,
     )
 

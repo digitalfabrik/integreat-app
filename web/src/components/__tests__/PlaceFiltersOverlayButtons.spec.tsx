@@ -1,13 +1,14 @@
 import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
-import { PlaceCategoryModel, PlaceModelBuilder } from 'shared/api'
+import { PlaceCategoryModel } from 'shared/api'
+import { createPlaceCategory } from 'shared/testing'
 
 import { renderWithTheme } from '../../testing/render'
 import PlaceFiltersOverlayButtons from '../PlaceFiltersOverlayButtons'
 
 describe('PlaceFiltersOverlayButtons', () => {
-  const placeCategory = new PlaceModelBuilder(1).build()[0]!.category
+  const placeCategory = createPlaceCategory()
   const setShowFilterSelection = jest.fn()
   const setCurrentlyOpenFilter = jest.fn()
   const setPlaceCategoryFilter = jest.fn()

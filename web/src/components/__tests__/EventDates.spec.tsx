@@ -3,7 +3,7 @@ import { DateTime } from 'luxon'
 import React from 'react'
 import { rrulestr } from 'rrule'
 
-import { DateModel, EventModelBuilder } from 'shared/api'
+import { createDate, createEvent } from 'shared/testing'
 
 import { mockDimensions } from '../../hooks/__mocks__/useDimensions'
 import useDimensions from '../../hooks/useDimensions'
@@ -16,20 +16,17 @@ jest.useFakeTimers({ now: new Date('2023-10-09T15:23:57.443+02:00') })
 describe('EventDates', () => {
   const { mocked } = jest
   const language = 'de'
-  const baseEvent = new EventModelBuilder('seed', 1, 'augsburg', language).build()[0]!
 
   beforeEach(() =>
     mocked(useDimensions).mockImplementation(() => ({ ...mockDimensions, mobile: false, desktop: true })),
   )
 
   const eventWithDate = (rrule?: string) =>
-    Object.assign(baseEvent, {
-      _date: new DateModel({
+    createEvent({
+      date: createDate({
         startDate: DateTime.fromISO('2023-10-09T07:00:00.000+02:00'),
         endDate: DateTime.fromISO('2023-10-10T09:00:00.000+02:00'),
-        allDay: false,
         recurrenceRule: rrule ? rrulestr(rrule) : null,
-        onlyWeekdays: false,
       }),
     })
 

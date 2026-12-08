@@ -1,9 +1,9 @@
 import { fireEvent } from '@testing-library/react'
-import { DateTime } from 'luxon'
 import React, { ReactElement } from 'react'
 
 import { getChatName } from 'shared'
-import { ChatMessageModel, RegionModel, RegionModelBuilder } from 'shared/api'
+import { RegionModel } from 'shared/api'
+import { createChatMessage, createRegion } from 'shared/testing'
 
 import useChat from '../../hooks/useChat'
 import { CHAT_PRIVACY_POLICIES_STORAGE_KEY } from '../../hooks/useLocalStorage'
@@ -43,11 +43,7 @@ const ChatContainerWithChat = ({
 
 describe('ChatContainer', () => {
   const routePattern = '/:regionCode/:languageCode'
-  const region: RegionModel = Object.assign(
-    Object.create(RegionModel.prototype),
-    new RegionModelBuilder(1).build()[0]!,
-    { _chatEnabled: true },
-  )
+  const region = createRegion({ chatEnabled: true })
   const pathname = `/${region.code}/de`
   const languageChangePaths = [
     { code: 'de', name: 'Deutsch', path: '/augsburg/de' },
@@ -110,12 +106,9 @@ describe('ChatContainer', () => {
     const href = 'https://example.com/'
     mockUseQueryFromEndpointWithData({
       messages: [
-        new ChatMessageModel({
-          id: 1,
+        createChatMessage({
           content: `<a href="${href}">external link</a>`,
-          created: DateTime.fromISO('2026-03-10T10:28:00.000Z'),
           userIsAuthor: false,
-          automaticAnswer: false,
         }),
       ],
       botTyping: false,
@@ -141,12 +134,9 @@ describe('ChatContainer', () => {
     const href = 'https://integreat.app/augsburg/en'
     mockUseQueryFromEndpointWithData({
       messages: [
-        new ChatMessageModel({
-          id: 1,
+        createChatMessage({
           content: `<a href="${href}">internal link</a>`,
-          created: DateTime.fromISO('2026-03-10T10:28:00.000Z'),
           userIsAuthor: false,
-          automaticAnswer: false,
         }),
       ],
       botTyping: false,

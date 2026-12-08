@@ -1,12 +1,7 @@
 import { renderHook } from '@testing-library/react'
 
-import {
-  CategoriesMapModelBuilder,
-  RegionModelBuilder,
-  EventModelBuilder,
-  LanguageModelBuilder,
-  PlaceModelBuilder,
-} from 'shared/api'
+import { CategoriesMapModel } from 'shared/api'
+import { createCategory, createEvent, createPlace, createRootCategory } from 'shared/testing'
 
 import {
   mockUseQueryFromEndpointLoading,
@@ -22,11 +17,13 @@ describe('useLoadSearchDocuments', () => {
     jest.clearAllMocks()
   })
 
-  const regionCode = new RegionModelBuilder(1).build()[0]!.code
-  const languageCode = new LanguageModelBuilder(1).build()[0]!.code
-  const categories = new CategoriesMapModelBuilder(regionCode, languageCode).build()
-  const events = new EventModelBuilder('seed', 2, regionCode, languageCode).build()
-  const locations = new PlaceModelBuilder(3).build()
+  const regionCode = 'augsburg'
+  const languageCode = 'en'
+  const rootCategory = createRootCategory({ path: `/${regionCode}/${languageCode}` })
+  const subCategories = [1, 2].map(id => createCategory({ id, parentPath: rootCategory.path }))
+  const categories = new CategoriesMapModel([rootCategory, ...subCategories])
+  const events = [1, 2].map(id => createEvent({ id }))
+  const locations = [1, 2, 3].map(id => createPlace({ id }))
 
   it('should return the correct results', () => {
     mockUseQueryFromEndpointOnceWithData(categories)
@@ -34,11 +31,7 @@ describe('useLoadSearchDocuments', () => {
     mockUseQueryFromEndpointOnceWithData(locations)
     const { result } = renderHook(() => useLoadSearchDocuments({ regionCode, languageCode, cmsApiBaseUrl: '' }))
     const { data } = result.current
-    expect(data).toHaveLength(17)
-    expect(data[0]?.title).toBe('Category with id 0')
-    expect(data[11]?.title).toBe('Category with id 11')
-    expect(data[12]?.title).toBe('first Event')
-    expect(data[14]?.title).toBe('Test Title')
+    expect(data).toEqual([...subCategories, ...events, ...locations])
   })
 
   it('should handle loading', () => {

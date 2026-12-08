@@ -1,8 +1,7 @@
-import { DateTime } from 'luxon'
 import React from 'react'
 
 import { IMPRINT_ROUTE, pathnameFromRouteInformation } from 'shared'
-import { RegionModelBuilder, DocumentModel } from 'shared/api'
+import { createDocument, createRegion } from 'shared/testing'
 
 import { mockUseQueryFromEndpointOnceWithData } from '../../testing/mockUseQueryFromEndpoint'
 import { renderRoute } from '../../testing/render'
@@ -16,17 +15,12 @@ describe('ImprintPage', () => {
     jest.clearAllMocks()
   })
 
-  const regions = new RegionModelBuilder(2).build()
-  const imprint = new DocumentModel({
-    id: 1,
-    path: '/imprint',
+  const imprint = createDocument({
     title: 'Feedback, Kontakt und mögliches Engagement',
     content: 'this is a test content',
-    lastUpdate: DateTime.fromISO('2017-11-18T19:30:00.000Z'),
-    publishedAt: DateTime.fromISO('2017-11-18T19:30:00.000Z'),
   })
 
-  const region = regions[0]!
+  const region = createRegion()
   const languageCode = 'en'
 
   const pathname = pathnameFromRouteInformation({

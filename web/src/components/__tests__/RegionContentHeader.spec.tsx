@@ -1,6 +1,6 @@
 import React from 'react'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import { mockDimensions } from '../../hooks/__mocks__/useDimensions'
 import useDimensions from '../../hooks/useDimensions'
@@ -11,7 +11,7 @@ jest.mock('../../hooks/useDimensions')
 
 describe('RegionContentHeader', () => {
   const { mocked } = jest
-  const regionModel = new RegionModelBuilder(1).build()[0]!
+  const regionModel = createRegion({ eventsEnabled: true })
 
   const languageChangePaths = [
     { code: 'de', name: 'Deutsch', path: '/augsburg/de' },

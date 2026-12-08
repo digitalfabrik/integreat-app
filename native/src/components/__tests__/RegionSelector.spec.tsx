@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import render from '../../testing/render'
 import RegionSelector from '../RegionSelector'
@@ -13,7 +13,12 @@ jest.mock('../../components/NearbyRegions', () => {
 jest.mock('../../components/Header')
 
 describe('RegionSelector', () => {
-  const regions = new RegionModelBuilder(5).build()
+  const regions = [
+    createRegion({ code: 'augsburg', name: 'Stadt Augsburg', prefix: 'Stadt', sortingName: 'Augsburg' }),
+    createRegion({ code: 'oldtown', name: 'Oldtown', live: false }),
+    createRegion({ code: 'region', name: 'Region' }),
+    createRegion({ code: 'nonlive', name: 'Notlive', live: false }),
+  ]
   const region = regions[0]!
   const navigateToDashboard = jest.fn()
 

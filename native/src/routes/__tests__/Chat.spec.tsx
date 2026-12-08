@@ -3,7 +3,8 @@ import { DateTime } from 'luxon'
 import React, { ReactElement } from 'react'
 
 import { CHAT_ROUTE, ChatRouteType } from 'shared'
-import { CategoriesMapModelBuilder, ChatMessageModel, LanguageModelBuilder, RegionModelBuilder } from 'shared/api'
+import { CategoriesMapModel } from 'shared/api'
+import { createChatMessage, createRegion, createRootCategory } from 'shared/testing'
 
 import useHeader from '../../hooks/useHeader'
 import useLoadRegionContent from '../../hooks/useLoadRegionContent'
@@ -40,17 +41,16 @@ jest.mock('../../components/WebView', () => {
   return ({ source }: { source: { uri: string } }) => <Text testID='webview'>{source.uri}</Text>
 })
 
-const regions = new RegionModelBuilder(3).build()
-const region = regions[0]!
-const languages = new LanguageModelBuilder(3).build()
+const region = createRegion()
+const { languages } = region
 const language = languages[0]!
 
 const data = {
-  regions,
+  regions: [region],
   languages,
   region,
   language,
-  categories: new CategoriesMapModelBuilder(region.code, language.code).build(),
+  categories: new CategoriesMapModel([createRootCategory({ path: `/${region.code}/${language.code}` })]),
   events: [],
   places: [],
   extra: [],
@@ -58,7 +58,7 @@ const data = {
 }
 
 const buildMessage = (id: number, userIsAuthor: boolean) =>
-  new ChatMessageModel({ id, content: '', created: DateTime.now(), userIsAuthor, automaticAnswer: false })
+  createChatMessage({ id, content: '', created: DateTime.now(), userIsAuthor })
 
 const route = { key: 'route-id-0', name: CHAT_ROUTE }
 const navigation = createNavigationScreenPropMock<ChatRouteType>()
