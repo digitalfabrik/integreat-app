@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { Share } from 'react-native'
 import { IconButton, Menu, useTheme } from 'react-native-paper'
 
-import { FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
+import { CHAT_ROUTE, FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
 
 import { BaseNavigationProps } from '../constants/NavigationTypes'
 import buildConfig from '../constants/buildConfig'
@@ -78,7 +78,7 @@ const HeaderMenu = ({
     })
 
   const items = [
-    ...(routeName !== FEEDBACK_ROUTE
+    ...(routeName !== FEEDBACK_ROUTE && routeName !== CHAT_ROUTE
       ? [
           <HeaderMenuItem
             key='feedback'
