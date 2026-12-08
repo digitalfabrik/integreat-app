@@ -182,7 +182,7 @@ const Header = ({
   )
 
   return (
-    <HeaderContainer>
+    <HeaderContainer onAccessibilityEscape={menuVisible ? () => setMenuVisible(false) : undefined}>
       <Horizontal>
         <HeaderBox route={route} navigation={navigation} goBack={goBack} regionName={regionName} />
         <ActionButtons items={items} />

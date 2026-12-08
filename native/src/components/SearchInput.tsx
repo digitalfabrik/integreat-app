@@ -52,6 +52,7 @@ const SearchInput = ({
           mode='outlined'
           outlineStyle={{ borderRadius: 24 }}
           style={{ height: 48, backgroundColor: theme.colors.surfaceVariant }}
+          contentStyle={{ marginRight: 0, paddingRight: 56 }}
           textColor={theme.colors.onSurface}
           right={
             value ? (
