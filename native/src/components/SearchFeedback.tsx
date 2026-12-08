@@ -79,7 +79,7 @@ const SearchFeedback = ({
   const submitted = sendingStatus === 'successful' || sendingStatus === 'failed'
   const navigateToFeedback = () => {
     navigation.navigate(FEEDBACK_ROUTE, {
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       language,
       regionCode,
       query,

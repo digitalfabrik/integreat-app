@@ -30,7 +30,7 @@ describe('FeedbackContainer', () => {
 
   it('should disable send button if privacy policy is not accepted', async () => {
     const { findByText, getByText } = await render(
-      <FeedbackContainer routeType={SEARCH_ROUTE} language={language} regionCode={region} />,
+      <FeedbackContainer routeName={SEARCH_ROUTE} language={language} regionCode={region} />,
     )
     const positiveRatingButton = getByText('feedback:rating.useful')
     await fireEvent.press(positiveRatingButton)
@@ -40,7 +40,7 @@ describe('FeedbackContainer', () => {
 
   it('should send feedback request with rating and no other inputs on submit', async () => {
     const { getByText, findByText } = await render(
-      <FeedbackContainer routeType={CATEGORIES_ROUTE} language={language} regionCode={region} />,
+      <FeedbackContainer routeName={CATEGORIES_ROUTE} language={language} regionCode={region} />,
     )
     await fireEvent.press(getByText('common:privacy.confirmation'))
 
@@ -52,7 +52,7 @@ describe('FeedbackContainer', () => {
     expect(await findByText('feedback:thanks.description')).toBeDefined()
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: CATEGORIES_ROUTE,
+      routeName: CATEGORIES_ROUTE,
       rating: RATING_POSITIVE,
       region,
       language,
@@ -67,7 +67,7 @@ describe('FeedbackContainer', () => {
     const comment = 'my comment'
     const contactMail = 'test@example.com'
     const { getByText, findByText, getAllByDisplayValue } = await render(
-      <FeedbackContainer routeType={CATEGORIES_ROUTE} language={language} regionCode={region} />,
+      <FeedbackContainer routeName={CATEGORIES_ROUTE} language={language} regionCode={region} />,
     )
     await fireEvent.press(getByText('common:privacy.confirmation'))
     const [commentField, emailField] = getAllByDisplayValue('')
@@ -78,7 +78,7 @@ describe('FeedbackContainer', () => {
     expect(await findByText('feedback:thanks.description')).toBeDefined()
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: CATEGORIES_ROUTE,
+      routeName: CATEGORIES_ROUTE,
       rating: null,
       region,
       language,
@@ -91,7 +91,7 @@ describe('FeedbackContainer', () => {
 
   it('should disable send feedback button if rating button is clicked twice', async () => {
     const { getByText, findByText } = await render(
-      <FeedbackContainer routeType={CATEGORIES_ROUTE} language={language} regionCode={region} />,
+      <FeedbackContainer routeName={CATEGORIES_ROUTE} language={language} regionCode={region} />,
     )
     await fireEvent.press(getByText('common:privacy.confirmation'))
     const positiveRatingButton = getByText('feedback:rating.useful')
@@ -105,7 +105,7 @@ describe('FeedbackContainer', () => {
     const query = 'gesundheitsversicherung'
     const { getByText, findByText } = await render(
       <FeedbackContainer
-        routeType={SEARCH_ROUTE}
+        routeName={SEARCH_ROUTE}
         language={language}
         rating='negative'
         regionCode={region}
@@ -118,7 +118,7 @@ describe('FeedbackContainer', () => {
     await fireEvent.press(getByText('feedback:search.informUs'))
     expect(await findByText('feedback:thanks.title')).toBeDefined()
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       rating: RATING_NEGATIVE,
       region,
       language,
@@ -134,7 +134,7 @@ describe('FeedbackContainer', () => {
     const query = 'gesundheitsversicherung'
     const { getByText, findByText } = await render(
       <FeedbackContainer
-        routeType={SEARCH_ROUTE}
+        routeName={SEARCH_ROUTE}
         language={language}
         rating='negative'
         regionCode={region}
@@ -146,7 +146,7 @@ describe('FeedbackContainer', () => {
     await fireEvent.press(getByText('feedback:search.informUs'))
     expect(await findByText('feedback:thanks.title')).toBeDefined()
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       rating: RATING_NEGATIVE,
       region,
       language,
@@ -163,7 +163,7 @@ describe('FeedbackContainer', () => {
 
     const { getByText } = await render(
       <FeedbackContainer
-        routeType={SEARCH_ROUTE}
+        routeName={SEARCH_ROUTE}
         language={language}
         regionCode={region}
         query={query}
@@ -179,7 +179,7 @@ describe('FeedbackContainer', () => {
     const query = 'gesundheitsversicherung'
     const { queryByText } = await render(
       <FeedbackContainer
-        routeType={SEARCH_ROUTE}
+        routeName={SEARCH_ROUTE}
         language={language}
         regionCode={region}
         query={query}
