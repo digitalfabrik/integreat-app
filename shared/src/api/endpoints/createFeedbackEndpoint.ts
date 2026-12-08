@@ -37,7 +37,7 @@ export type ParamsType = {
   rating: Rating | null
 }
 
-const getFeedbackType = (routeName: string, slug?: string): ApiFeedbackType => {
+const getFeedbackType = ({ routeName, slug, query, searchTerm }: ParamsType): ApiFeedbackType | null => {
   switch (routeName) {
     case EVENTS_ROUTE:
       return slug ? ApiFeedbackTypes.Event : ApiFeedbackTypes.Events
@@ -52,22 +52,24 @@ const getFeedbackType = (routeName: string, slug?: string): ApiFeedbackType => {
       return slug ? ApiFeedbackTypes.Page : ApiFeedbackTypes.Categories
 
     case SEARCH_ROUTE:
-      return ApiFeedbackTypes.Search
+      // The cms rejects search feedback without a query
+      return searchTerm || query ? ApiFeedbackTypes.Search : null
 
     default:
-      return ApiFeedbackTypes.Categories
+      return null
   }
 }
 
 export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
   new EndpointBuilder<ParamsType, Record<string, never>>(FEEDBACK_ENDPOINT_NAME)
     .withParamsToUrlMapper(params => {
-      const { region, language, routeName, slug } = params
+      const { region, language } = params
+      const feedbackType = getFeedbackType(params) ?? ApiFeedbackTypes.Categories
 
-      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${getFeedbackType(routeName, slug)}/`
+      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${feedbackType}/`
     })
     .withParamsToBodyMapper((params: ParamsType): FormData => {
-      const { rating, comment, contactMail, query, searchTerm, slug, region } = params
+      const { rating, comment, contactMail, query, searchTerm, slug, region, routeName } = params
       const formData = new FormData()
 
       if (rating === RATING_POSITIVE) {
@@ -90,8 +92,10 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
       // If there is no region selected, we send the feedback to a dummy feedback region and forward it to the Netzwerkverwaltung by setting the right category
       formData.append('category', region ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
-      const commentWithMail = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}`
-      formData.append('comment', commentWithMail)
+      // The CMS does not store the route for unmapped feedback types, so we add it to the comment for context
+      const routeInformation = getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
+      const fullComment = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}${routeInformation}`
+      formData.append('comment', fullComment)
 
       return formData
     })

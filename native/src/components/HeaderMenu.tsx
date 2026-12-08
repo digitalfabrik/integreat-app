@@ -19,6 +19,7 @@ type HeaderMenuProps = {
   navigation: BaseNavigationProps
   route: BaseRouteProps
   feedbackSlug?: string
+  feedbackQuery?: string
   visible: boolean
   setVisible: (visible: boolean) => void
   menuItems: ReactElement[]
@@ -30,6 +31,7 @@ const HeaderMenu = ({
   navigation,
   route,
   feedbackSlug,
+  feedbackQuery,
   menuItems = [],
   shareUrl,
   pageTitle,
@@ -72,6 +74,7 @@ const HeaderMenu = ({
       language: languageCode,
       regionCode,
       slug: feedbackSlug,
+      query: feedbackQuery,
     })
 
   const items = [

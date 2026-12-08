@@ -1,12 +1,13 @@
-import React, { ReactElement } from 'react'
+import React, { ReactElement, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Appbar } from 'react-native-paper'
 import styled, { useTheme } from 'styled-components/native'
 
 import { SearchRouteType } from 'shared'
 
-import { NavigationProps } from '../constants/NavigationTypes'
+import { NavigationProps, RouteProps } from '../constants/NavigationTypes'
 import { HeaderContainer } from './Header'
+import HeaderMenu from './HeaderMenu'
 import SearchInput from './SearchInput'
 
 const Horizontal = styled.View`
@@ -18,11 +19,13 @@ const Horizontal = styled.View`
 
 type SearchHeaderProps = {
   navigation: NavigationProps<SearchRouteType>
+  route: RouteProps<SearchRouteType>
   query: string
   onSearchChanged: (query: string) => void
 }
 
-const SearchHeader = ({ query, navigation, onSearchChanged }: SearchHeaderProps): ReactElement => {
+const SearchHeader = ({ query, navigation, route, onSearchChanged }: SearchHeaderProps): ReactElement => {
+  const [menuVisible, setMenuVisible] = useState(false)
   const { t } = useTranslation()
   const theme = useTheme()
   return (
@@ -41,6 +44,14 @@ const SearchHeader = ({ query, navigation, onSearchChanged }: SearchHeaderProps)
           value={query}
           placeholderText={t($ => $.search.searchContent)}
           style={{ flex: 1 }}
+        />
+        <HeaderMenu
+          navigation={navigation}
+          route={route}
+          feedbackQuery={query || undefined}
+          visible={menuVisible}
+          setVisible={setMenuVisible}
+          menuItems={[]}
         />
       </Horizontal>
     </HeaderContainer>
