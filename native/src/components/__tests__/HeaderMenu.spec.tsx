@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 import { Button } from 'react-native'
 
-import { CATEGORIES_ROUTE, FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
+import { CATEGORIES_ROUTE, CHAT_ROUTE, FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
 
 import TestingAppContext from '../../testing/TestingAppContext'
 import createNavigationMock from '../../testing/createNavigationPropMock'
@@ -125,5 +125,16 @@ describe('HeaderMenu', () => {
 
     expect(getByText('feedback:title')).toBeTruthy()
     expect(queryByText('settings:title')).toBeNull()
+  })
+
+  it('should not show feedback in the chat', async () => {
+    const { queryByText, getByText } = await render(
+      <TestingAppContext>
+        <HeaderMenu navigation={navigation} routeName={CHAT_ROUTE} visible setVisible={jest.fn()} />
+      </TestingAppContext>,
+    )
+
+    expect(queryByText('feedback:title')).toBeNull()
+    expect(getByText('settings:title')).toBeTruthy()
   })
 })
