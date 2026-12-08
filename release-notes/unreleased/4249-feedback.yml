@@ -1,0 +1,7 @@
+issue_key: 4249
+show_in_stores: true
+platforms:
+  - android
+  - ios
+en: Feedback can now be given from every page, even before a region is selected.
+de: Feedback kann jetzt auf jeder Seite gegeben werden, auch wenn noch keine Region ausgewählt ist.
