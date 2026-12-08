@@ -1,11 +1,17 @@
 import { RATING_NEGATIVE, RATING_POSITIVE } from '../../../constants/index.ts'
 import {
   CATEGORIES_ROUTE,
+  CHAT_ROUTE,
   IMPRINT_ROUTE,
+  IMAGE_VIEW_ROUTE,
   EVENTS_ROUTE,
-  PLACES_ROUTE,
-  SEARCH_ROUTE,
+  LANGUAGES_ROUTE,
   NEWS_ROUTE,
+  OPEN_SOURCE_ROUTE,
+  PDF_VIEW_ROUTE,
+  PLACES_ROUTE,
+  REGIONS_ROUTE,
+  SEARCH_ROUTE,
   SETTINGS_ROUTE,
 } from '../../../routes/index.ts'
 import { API_VERSION } from '../../constants/index.ts'
@@ -137,14 +143,14 @@ describe('feedback', () => {
   )
 
   it.each`
-    route             | props
-    ${NEWS_ROUTE}     | ${{}}
-    ${SETTINGS_ROUTE} | ${{}}
-    ${SEARCH_ROUTE}   | ${{ query: '', searchTerm: '' }}
-  `('should add the route to the comment for $route feedback', ({ route, props }) => {
+    route             | props            | category
+    ${NEWS_ROUTE}     | ${{}}            | ${'Inhalte'}
+    ${SETTINGS_ROUTE} | ${{}}            | ${'Technisches Feedback'}
+    ${SEARCH_ROUTE}   | ${{ query: '' }} | ${'Inhalte'}
+  `('should add the route to the comment for $route feedback', ({ route, props, category }) => {
     const formData = new FormData()
     formData.append('rating', 'up')
-    formData.append('category', 'Inhalte')
+    formData.append('category', category)
     formData.append('comment', `comment    Kontaktadresse: Keine Angabe    Route: ${route}`)
 
     expect(
@@ -158,5 +164,47 @@ describe('feedback', () => {
         ...props,
       }),
     ).toEqual(formData)
+  })
+
+  it.each`
+    route                | region        | category
+    ${CATEGORIES_ROUTE}  | ${'augsburg'} | ${'Inhalte'}
+    ${EVENTS_ROUTE}      | ${'augsburg'} | ${'Inhalte'}
+    ${PLACES_ROUTE}      | ${'augsburg'} | ${'Inhalte'}
+    ${NEWS_ROUTE}        | ${'augsburg'} | ${'Inhalte'}
+    ${IMPRINT_ROUTE}     | ${'augsburg'} | ${'Inhalte'}
+    ${SEARCH_ROUTE}      | ${'augsburg'} | ${'Inhalte'}
+    ${LANGUAGES_ROUTE}   | ${'augsburg'} | ${'Inhalte'}
+    ${PDF_VIEW_ROUTE}    | ${'augsburg'} | ${'Inhalte'}
+    ${IMAGE_VIEW_ROUTE}  | ${'augsburg'} | ${'Inhalte'}
+    ${SETTINGS_ROUTE}    | ${'augsburg'} | ${'Technisches Feedback'}
+    ${REGIONS_ROUTE}     | ${'augsburg'} | ${'Technisches Feedback'}
+    ${OPEN_SOURCE_ROUTE} | ${'augsburg'} | ${'Technisches Feedback'}
+    ${CATEGORIES_ROUTE}  | ${null}       | ${'Technisches Feedback'}
+    ${SETTINGS_ROUTE}    | ${null}       | ${'Technisches Feedback'}
+  `('should send $route feedback with region $region as $category', ({ route, region, category }) => {
+    const body = feedback.mapParamsToBody!({
+      region,
+      language: 'de',
+      rating: RATING_POSITIVE,
+      routeName: route,
+      comment: 'comment',
+      contactMail: '',
+    })
+
+    expect(body).toEqual(expect.objectContaining({ formData: expect.objectContaining({ category }) }))
+  })
+
+  it('should send feedback without region to the fallback region', () => {
+    expect(
+      feedback.mapParamsToUrl({
+        region: null,
+        language: 'de',
+        rating: RATING_POSITIVE,
+        routeName: SETTINGS_ROUTE,
+        comment: 'comment',
+        contactMail: '',
+      }),
+    ).toBe(`https://integreat-api-url.de/api/${API_VERSION}/feedback/de/feedback/categories/`)
   })
 })
