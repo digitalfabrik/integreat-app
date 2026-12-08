@@ -101,7 +101,7 @@ const SearchFeedback = ({ hasResults, isChatEnabled }: SearchFeedbackProps): Rea
     const request = async () => {
       const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
       await feedbackEndpoint.request({
-        routeType: SEARCH_ROUTE,
+        routeName: SEARCH_ROUTE,
         region: regionCode,
         language: languageCode,
         comment: '',

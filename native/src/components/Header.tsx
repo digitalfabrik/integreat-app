@@ -18,7 +18,7 @@ import {
   REGIONS_ROUTE,
   SEARCH_ROUTE,
 } from 'shared'
-import { FeedbackType, LanguageModel } from 'shared/api'
+import { LanguageModel } from 'shared/api'
 
 import { BaseRouteProps, BaseNavigationProps, RoutesParamsType } from '../constants/NavigationTypes'
 import dimensions from '../constants/dimensions'
@@ -111,7 +111,7 @@ const Header = ({
       navigation.navigate(LANGUAGES_ROUTE, {
         languages,
         availableLanguages,
-        routeType: route.name as FeedbackType,
+        routeName: route.name,
         slug: getSlugForRoute(),
       })
     }
@@ -119,7 +119,7 @@ const Header = ({
 
   const navigateToFeedback = () => {
     navigation.navigate(FEEDBACK_ROUTE, {
-      routeType: route.name as FeedbackType,
+      routeName: route.name,
       language: languageCode,
       regionCode,
       slug: getSlugForRoute(),

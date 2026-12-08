@@ -2,7 +2,6 @@ import React, { ReactElement, useContext } from 'react'
 import { Trans } from 'react-i18next'
 
 import { FEEDBACK_ROUTE, LanguagesRouteType } from 'shared'
-import { FeedbackType } from 'shared/api'
 
 import { NavigationProps } from '../constants/NavigationTypes'
 import { AppContext } from '../contexts/AppContext'
@@ -11,14 +10,14 @@ import Text from './base/Text'
 
 type LanguageNotAvailableMessageProps = {
   navigation: NavigationProps<LanguagesRouteType>
-  routeType: FeedbackType | null
+  routeName: string
   slug?: string
   close: () => void
 }
 
 const LanguageNotAvailableMessage = ({
   navigation,
-  routeType,
+  routeName,
   slug,
   close,
 }: LanguageNotAvailableMessageProps): ReactElement => {
@@ -27,7 +26,7 @@ const LanguageNotAvailableMessage = ({
   const navigateToFeedback = () => {
     close()
     navigation.navigate(FEEDBACK_ROUTE, {
-      routeType,
+      routeName,
       language: languageCode,
       regionCode,
       slug,

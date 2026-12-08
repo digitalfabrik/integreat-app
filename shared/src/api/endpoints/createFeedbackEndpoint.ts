@@ -1,16 +1,5 @@
 import { Rating, RATING_NEGATIVE, RATING_POSITIVE } from '../../constants/index.ts'
-import {
-  CATEGORIES_ROUTE,
-  CategoriesRouteType,
-  IMPRINT_ROUTE,
-  ImprintRouteType,
-  EVENTS_ROUTE,
-  EventsRouteType,
-  PLACES_ROUTE,
-  PlacesRouteType,
-  SEARCH_ROUTE,
-  SearchRouteType,
-} from '../../routes/index.ts'
+import { CATEGORIES_ROUTE, IMPRINT_ROUTE, EVENTS_ROUTE, PLACES_ROUTE, SEARCH_ROUTE } from '../../routes/index.ts'
 import Endpoint from '../Endpoint.ts'
 import EndpointBuilder from '../EndpointBuilder.ts'
 import { API_VERSION } from '../constants/index.ts'
@@ -36,10 +25,8 @@ const DEFAULT_FEEDBACK_CATEGORY = 'Inhalte'
 const FORWARD_FEEDBACK_CATEGORY = 'Technisches Feedback'
 const FALLBACK_FEEDBACK_REGION = 'feedback'
 
-export type FeedbackType = CategoriesRouteType | EventsRouteType | PlacesRouteType | ImprintRouteType | SearchRouteType
-
 export type ParamsType = {
-  routeType: FeedbackType | null
+  routeName: string
   region: string | null
   language: string
   comment: string
@@ -50,8 +37,8 @@ export type ParamsType = {
   rating: Rating | null
 }
 
-const getFeedbackType = (routeType: FeedbackType | null, slug?: string): ApiFeedbackType => {
-  switch (routeType) {
+const getFeedbackType = (routeName: string, slug?: string): ApiFeedbackType => {
+  switch (routeName) {
     case EVENTS_ROUTE:
       return slug ? ApiFeedbackTypes.Event : ApiFeedbackTypes.Events
 
@@ -75,9 +62,9 @@ const getFeedbackType = (routeType: FeedbackType | null, slug?: string): ApiFeed
 export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
   new EndpointBuilder<ParamsType, Record<string, never>>(FEEDBACK_ENDPOINT_NAME)
     .withParamsToUrlMapper(params => {
-      const { region, language, routeType, slug } = params
+      const { region, language, routeName, slug } = params
 
-      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${getFeedbackType(routeType, slug)}/`
+      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${getFeedbackType(routeName, slug)}/`
     })
     .withParamsToBodyMapper((params: ParamsType): FormData => {
       const { rating, comment, contactMail, query, searchTerm, slug, region } = params
