@@ -5,7 +5,7 @@ import { IconButton, Menu, useTheme } from 'react-native-paper'
 
 import { FEEDBACK_ROUTE, SETTINGS_ROUTE } from 'shared'
 
-import { BaseNavigationProps, BaseRouteProps } from '../constants/NavigationTypes'
+import { BaseNavigationProps } from '../constants/NavigationTypes'
 import buildConfig from '../constants/buildConfig'
 import { AppContext } from '../contexts/AppContext'
 import useSnackbar from '../hooks/useSnackbar'
@@ -17,19 +17,19 @@ import QrCodeModal from './QrCodeModal'
 
 type HeaderMenuProps = {
   navigation: BaseNavigationProps
-  route: BaseRouteProps
+  routeName: string
   feedbackSlug?: string
   feedbackQuery?: string
   visible: boolean
   setVisible: (visible: boolean) => void
-  menuItems: ReactElement[]
+  menuItems?: ReactElement[]
   shareUrl?: string
   pageTitle?: string | null
 }
 
 const HeaderMenu = ({
   navigation,
-  route,
+  routeName,
   feedbackSlug,
   feedbackQuery,
   menuItems = [],
@@ -70,7 +70,7 @@ const HeaderMenu = ({
 
   const navigateToFeedback = () =>
     navigation.navigate(FEEDBACK_ROUTE, {
-      routeName: route.name,
+      routeName,
       language: languageCode,
       regionCode,
       slug: feedbackSlug,
@@ -78,7 +78,7 @@ const HeaderMenu = ({
     })
 
   const items = [
-    ...(route.name !== FEEDBACK_ROUTE
+    ...(routeName !== FEEDBACK_ROUTE
       ? [
           <HeaderMenuItem
             key='feedback'
@@ -119,7 +119,7 @@ const HeaderMenu = ({
           />,
         ]
       : []),
-    ...(route.name !== SETTINGS_ROUTE
+    ...(routeName !== SETTINGS_ROUTE
       ? [
           <HeaderMenuItem
             key='settings'

@@ -1,4 +1,3 @@
-import CommentIcon from '@mui/icons-material/CommentOutlined'
 import ContrastIcon from '@mui/icons-material/Contrast'
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlined'
 import { useTheme } from '@mui/material/styles'
@@ -6,14 +5,14 @@ import React, { ReactElement, useContext } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useNavigate } from 'react-router'
 
-import { NEWS_ROUTE, CATEGORIES_ROUTE, FEEDBACK_QUERY_KEY, regionContentPath } from 'shared'
+import { CATEGORIES_ROUTE, regionContentPath } from 'shared'
 import { CategoryModel } from 'shared/api'
 
 import { ReadAloudIcon } from '../assets'
 import { TtsContext } from '../contexts/TtsContext'
 import useLocalStorage, { TOUR_VISIBLE_STORAGE_KEY } from '../hooks/useLocalStorage'
-import useQueryParam from '../hooks/useQueryParam'
 import useRegionContentParams from '../hooks/useRegionContentParams'
+import FeedbackMenuItem from './FeedbackMenuItem'
 import HeaderMenu from './HeaderMenu'
 import MenuItem from './MenuItem'
 import PdfMenuItem from './PdfMenuItem'
@@ -27,7 +26,6 @@ type RegionContentMenuProps = {
 }
 
 const RegionContentMenu = ({ category, pageTitle, fitScreen, showFeedback }: RegionContentMenuProps): ReactElement => {
-  const [_, setFeedbackQueryParam] = useQueryParam(FEEDBACK_QUERY_KEY)
   const [, setTourVisible] = useLocalStorage({
     key: TOUR_VISIBLE_STORAGE_KEY,
     initialValue: true,
@@ -50,15 +48,7 @@ const RegionContentMenu = ({ category, pageTitle, fitScreen, showFeedback }: Reg
         closeMenu={closeMenu}
       />
     ) : null,
-    showFeedback ? (
-      <MenuItem
-        key='feedback'
-        text={t($ => $.feedback.title)}
-        icon={<CommentIcon fontSize='small' />}
-        onClick={() => setFeedbackQueryParam(true)}
-        closeMenu={closeMenu}
-      />
-    ) : null,
+    showFeedback ? <FeedbackMenuItem key='feedback' closeMenu={closeMenu} /> : null,
     <MenuItem
       key='theme'
       text={t($ => $.settings.contrast.title)}

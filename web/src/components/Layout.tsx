@@ -4,6 +4,7 @@ import React, { Fragment, ReactElement, ReactNode } from 'react'
 
 import { LAYOUT_ELEMENT_ID, MAIN_ELEMENT_ID } from '../constants/layout'
 import useDimensions, { Dimensions } from '../hooks/useDimensions'
+import FeedbackContainer from './FeedbackContainer'
 import MobileBanner from './MobileBanner'
 import SkipToContent from './SkipToContent'
 import PrintHidden from './base/PrintHidden'
@@ -92,6 +93,7 @@ type LayoutProps = {
   children?: ReactNode
   fitScreen?: boolean
   skipToContentVisible?: boolean
+  feedbackSlug?: string | null
   printContentOnly?: boolean
 }
 
@@ -102,6 +104,7 @@ const Layout = ({
   children,
   fitScreen = false,
   skipToContentVisible = true,
+  feedbackSlug = null,
   printContentOnly = false,
 }: LayoutProps): ReactElement => {
   const PrintWrapper = printContentOnly ? PrintHidden : Fragment
@@ -129,6 +132,7 @@ const Layout = ({
         </Main>
       </Body>
       <PrintWrapper>{footer}</PrintWrapper>
+      <FeedbackContainer slug={feedbackSlug} />
     </RichLayout>
   )
 }

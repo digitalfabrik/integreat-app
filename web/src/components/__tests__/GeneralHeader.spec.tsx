@@ -1,11 +1,12 @@
 import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
-import { CATEGORIES_ROUTE, MAIN_IMPRINT_ROUTE, RATING_POSITIVE } from 'shared'
+import { MAIN_IMPRINT_ROUTE, RATING_POSITIVE } from 'shared'
 
 import { RoutePatterns } from '../../routes'
 import { renderRoute } from '../../testing/render'
 import GeneralHeader from '../GeneralHeader'
+import Layout from '../Layout'
 
 const mockRequest = jest.fn()
 jest.mock('shared/api', () => ({
@@ -19,7 +20,7 @@ describe('GeneralHeader', () => {
   beforeEach(jest.clearAllMocks)
 
   it('should send feedback without a region', () => {
-    const { getByLabelText, getByText } = renderRoute(<GeneralHeader languageCode='de' />, {
+    const { getByLabelText, getByText } = renderRoute(<Layout header={<GeneralHeader languageCode='de' />} />, {
       pathname: `/${MAIN_IMPRINT_ROUTE}/de`,
       routePattern: RoutePatterns[MAIN_IMPRINT_ROUTE],
     })
@@ -32,7 +33,7 @@ describe('GeneralHeader', () => {
 
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith(
-      expect.objectContaining({ routeName: CATEGORIES_ROUTE, region: null, language: 'de', rating: RATING_POSITIVE }),
+      expect.objectContaining({ routeName: MAIN_IMPRINT_ROUTE, region: null, language: 'de', rating: RATING_POSITIVE }),
     )
   })
 })
