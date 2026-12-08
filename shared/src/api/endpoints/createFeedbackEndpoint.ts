@@ -1,5 +1,15 @@
 import { Rating, RATING_NEGATIVE, RATING_POSITIVE } from '../../constants/index.ts'
-import { CATEGORIES_ROUTE, IMPRINT_ROUTE, EVENTS_ROUTE, PLACES_ROUTE, SEARCH_ROUTE } from '../../routes/index.ts'
+import {
+  CATEGORIES_ROUTE,
+  IMPRINT_ROUTE,
+  IMAGE_VIEW_ROUTE,
+  EVENTS_ROUTE,
+  NEWS_ROUTE,
+  PDF_VIEW_ROUTE,
+  PLACES_ROUTE,
+  SEARCH_ROUTE,
+  LANGUAGES_ROUTE,
+} from '../../routes/index.ts'
 import Endpoint from '../Endpoint.ts'
 import EndpointBuilder from '../EndpointBuilder.ts'
 import { API_VERSION } from '../constants/index.ts'
@@ -21,9 +31,22 @@ export const ApiFeedbackTypes = {
 
 type ApiFeedbackType = (typeof ApiFeedbackTypes)[keyof typeof ApiFeedbackTypes]
 
+const FALLBACK_FEEDBACK_REGION = 'feedback'
+
 const DEFAULT_FEEDBACK_CATEGORY = 'Inhalte'
 const FORWARD_FEEDBACK_CATEGORY = 'Technisches Feedback'
-const FALLBACK_FEEDBACK_REGION = 'feedback'
+
+const REGION_CONTENT_ROUTES: string[] = [
+  CATEGORIES_ROUTE,
+  EVENTS_ROUTE,
+  PLACES_ROUTE,
+  NEWS_ROUTE,
+  IMPRINT_ROUTE,
+  SEARCH_ROUTE,
+  LANGUAGES_ROUTE,
+  PDF_VIEW_ROUTE,
+  IMAGE_VIEW_ROUTE,
+]
 
 export type ParamsType = {
   routeName: string
@@ -87,8 +110,9 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
         formData.append('slug', slug)
       }
 
-      // Without a region, the category forwards the feedback to the Netzwerkverwaltung
-      formData.append('category', region ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
+      // Feedback not about region content is forwarded to the Netzwerkverwaltung by the category
+      const isRegionContentFeedback = region !== null && REGION_CONTENT_ROUTES.includes(routeName)
+      formData.append('category', isRegionContentFeedback ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
       const routeInformation = getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
       const fullComment = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}${routeInformation}`
