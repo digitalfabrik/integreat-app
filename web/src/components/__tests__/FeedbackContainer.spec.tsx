@@ -74,14 +74,13 @@ describe('FeedbackContainer', () => {
     fireEvent.click(getByText('common:actions.send'))
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       region: 'augsburg',
       language: 'de',
       comment: '',
       contactMail: '',
       rating: RATING_POSITIVE,
       query,
-      searchTerm: query,
       slug: undefined,
     })
   })
@@ -135,14 +134,13 @@ describe('FeedbackContainer', () => {
     fireEvent.click(getByText('common:actions.send'))
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       region: 'augsburg',
       language: 'de',
       comment: '',
       contactMail: '',
       rating: RATING_NEGATIVE,
-      query,
-      searchTerm: fullSearchTerm,
+      query: fullSearchTerm,
       slug: undefined,
     })
   })

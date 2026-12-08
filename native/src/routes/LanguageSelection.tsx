@@ -56,7 +56,7 @@ type LanguageSelectionProps = {
 }
 
 const LanguageSelection = ({ navigation, route }: LanguageSelectionProps): ReactElement => {
-  const { languages, availableLanguages, routeType, slug } = route.params
+  const { languages, availableLanguages, routeName, slug } = route.params
   const { languageCode, changeLanguageCode } = useContext(AppContext)
   const { loading } = useLoadAsync(useCallback(() => loadPolyfillIfNeeded(languageCode), [languageCode]))
   const [query, setQuery] = useState('')
@@ -119,7 +119,7 @@ const LanguageSelection = ({ navigation, route }: LanguageSelectionProps): React
         title={<Text variant='subtitle1'>{alertDialogTitle}</Text>}>
         <LanguageNotAvailableMessage
           navigation={navigation}
-          routeType={routeType}
+          routeName={routeName}
           slug={slug}
           close={closeAlertDialog}
         />

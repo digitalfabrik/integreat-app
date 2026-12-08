@@ -4,8 +4,7 @@ import { View } from 'react-native'
 import { Button, Card } from 'react-native-paper'
 import styled, { useTheme } from 'styled-components/native'
 
-import { CHAT_ROUTE, FEEDBACK_ROUTE, getChatName, RATING_NEGATIVE, SendingStatusType } from 'shared'
-import { FeedbackType } from 'shared/api'
+import { CHAT_ROUTE, FEEDBACK_ROUTE, getChatName, RATING_NEGATIVE, SEARCH_ROUTE, SendingStatusType } from 'shared'
 import { config } from 'translations'
 
 import { FeedbackHintIcon } from '../assets'
@@ -50,9 +49,8 @@ const BulletItem = ({ children }: { children: ReactNode }): ReactElement => (
 )
 
 type SearchFeedbackProps = {
-  routeType: FeedbackType
   language: string
-  regionCode: string
+  regionCode: string | null
   query?: string
   slug?: string
   sendingStatus: SendingStatusType
@@ -63,7 +61,6 @@ type SearchFeedbackProps = {
 }
 
 const SearchFeedback = ({
-  routeType,
   language,
   regionCode,
   query,
@@ -82,7 +79,7 @@ const SearchFeedback = ({
   const submitted = sendingStatus === 'successful' || sendingStatus === 'failed'
   const navigateToFeedback = () => {
     navigation.navigate(FEEDBACK_ROUTE, {
-      routeType,
+      routeName: SEARCH_ROUTE,
       language,
       regionCode,
       query,

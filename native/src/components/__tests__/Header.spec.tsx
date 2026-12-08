@@ -132,7 +132,7 @@ describe('Header', () => {
     expect(navigation.navigate).toHaveBeenCalledWith(LANGUAGES_ROUTE, {
       availableLanguages: defaultAvailableLanguages,
       languages: languageModels,
-      routeType: CATEGORIES_ROUTE,
+      routeName: CATEGORIES_ROUTE,
       slug: undefined,
     })
   })
@@ -258,11 +258,11 @@ describe('Header', () => {
     expect(showSnackbar).toHaveBeenCalledWith({ text: 'error:unknownError' })
   })
 
-  it('should replace the default menu items if menu items are passed', async () => {
+  it('should keep feedback and share if menu items are replaced', async () => {
     const { getByTestId, queryByText, getByText } = await renderHeader({ menuItems: [] })
     await fireEvent.press(getByTestId('header-overflow-menu-button'))
 
-    expect(queryByText('feedback:title')).toBeNull()
+    expect(getByText('feedback:title')).toBeTruthy()
     expect(queryByText('tts:title')).toBeNull()
     expect(getByText('share:title')).toBeTruthy()
   })

@@ -1,10 +1,7 @@
 import { MapParamsToBodyType as ImportedMapParamsToBodyType } from './MapParamsToBody.ts'
 import { MapParamsToUrlType as ImportedMapParamsToUrlType } from './MapParamsToUrlType.ts'
 import { MapResponseType as ImportedMapResponseType } from './MapResponseType.ts'
-import {
-  FeedbackType as ImportedFeedbackType,
-  ParamsType as ImportedFeedbackParamsType,
-} from './endpoints/createFeedbackEndpoint.ts'
+import { ParamsType as ImportedFeedbackParamsType } from './endpoints/createFeedbackEndpoint.ts'
 import { Return as ImportedReturnType } from './endpoints/hooks/useLoadAsync.ts'
 
 export { default as Endpoint } from './Endpoint.ts'
@@ -22,7 +19,6 @@ export type MapParamsToBodyType<P> = ImportedMapParamsToBodyType<P>
 export type MapParamsToUrlType<P> = ImportedMapParamsToUrlType<P>
 export type MapResponseType<P, T> = ImportedMapResponseType<P, T>
 export type FeedbackParamsType = ImportedFeedbackParamsType
-export type FeedbackType = ImportedFeedbackType
 export type ReturnType<T extends object> = ImportedReturnType<T>
 export { default as FetchError } from './errors/FetchError.ts'
 export { default as ResponseError } from './errors/ResponseError.ts'

@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import styled from 'styled-components/native'
 
 import { FeedbackRouteType, Rating, SendingStatusType } from 'shared'
-import { createFeedbackEndpoint, FeedbackType } from 'shared/api'
+import { createFeedbackEndpoint } from 'shared/api'
 
 import Feedback from '../components/Feedback'
 import SearchFeedback from '../components/SearchFeedback'
@@ -20,9 +20,9 @@ const Container = styled.View`
 `
 
 export type FeedbackContainerProps = {
-  routeType: FeedbackType
+  routeName: string
   language: string
-  regionCode: string
+  regionCode: string | null
   query?: string
   slug?: string
   rating?: Rating
@@ -33,7 +33,7 @@ export type FeedbackContainerProps = {
 export const FeedbackContainer = ({
   query,
   language,
-  routeType,
+  routeName,
   regionCode,
   slug,
   rating: initialRating,
@@ -57,14 +57,13 @@ export const FeedbackContainer = ({
     const request = async () => {
       const feedbackEndpoint = createFeedbackEndpoint(await determineApiUrl())
       await feedbackEndpoint.request({
-        routeType,
+        routeName,
         region: regionCode,
         language,
         comment,
         contactMail,
-        query,
+        query: searchTerm,
         slug,
-        searchTerm,
         rating: isSearchFeedback ? 'negative' : rating,
       })
       setSendingStatus('successful')
@@ -80,7 +79,6 @@ export const FeedbackContainer = ({
     return (
       <Container>
         <SearchFeedback
-          routeType={routeType}
           language={language}
           regionCode={regionCode}
           sendingStatus={sendingStatus}

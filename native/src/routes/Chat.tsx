@@ -77,6 +77,7 @@ const Chat = ({ route, navigation }: ChatProps): ReactElement => {
   const menu = (
     <HeaderMenu
       navigation={navigation}
+      routeName={route.name}
       visible={menuVisible}
       setVisible={setMenuVisible}
       menuItems={menuItems}

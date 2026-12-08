@@ -8,17 +8,15 @@ import {
   CategoriesRouteType,
   EVENTS_ROUTE,
   EventsRouteType,
-  FEEDBACK_ROUTE,
   getSlugFromPath,
   IMPRINT_ROUTE,
   LANGUAGES_ROUTE,
-  NEWS_ROUTE,
   PLACES_ROUTE,
   PlacesRouteType,
   REGIONS_ROUTE,
   SEARCH_ROUTE,
 } from 'shared'
-import { FeedbackType, LanguageModel } from 'shared/api'
+import { LanguageModel } from 'shared/api'
 
 import { BaseRouteProps, BaseNavigationProps, RoutesParamsType } from '../constants/NavigationTypes'
 import dimensions from '../constants/dimensions'
@@ -55,7 +53,7 @@ type HeaderProps = {
   regionName?: string
   forceText?: boolean
   goBack?: () => void
-  menu?: ReactElement | null
+  menu?: ReactElement
   menuItems?: ReactElement[]
   additionalMenuItems?: HeaderMenuItemConfig[]
 }
@@ -75,7 +73,7 @@ const Header = ({
   additionalMenuItems = [],
 }: HeaderProps): ReactElement | null => {
   const [menuVisible, setMenuVisible] = useState(false)
-  const { languageCode, regionCode } = useContext(AppContext)
+  const { languageCode } = useContext(AppContext)
   const { t } = useTranslation()
   const showSnackbar = useSnackbar()
   const { showTtsPlayer } = useTtsPlayer()
@@ -111,18 +109,7 @@ const Header = ({
       navigation.navigate(LANGUAGES_ROUTE, {
         languages,
         availableLanguages,
-        routeType: route.name as FeedbackType,
-        slug: getSlugForRoute(),
-      })
-    }
-  }
-
-  const navigateToFeedback = () => {
-    if (regionCode) {
-      navigation.navigate(FEEDBACK_ROUTE, {
-        routeType: route.name as FeedbackType,
-        language: languageCode,
-        regionCode,
+        routeName: route.name,
         slug: getSlugForRoute(),
       })
     }
@@ -147,17 +134,6 @@ const Header = ({
   ]
 
   const menuItems = customMenuItems ?? [
-    ...(route.name !== NEWS_ROUTE && route.name !== SEARCH_ROUTE && route.name !== FEEDBACK_ROUTE && regionCode
-      ? [
-          <HeaderMenuItem
-            key='feedback'
-            title={t($ => $.feedback.title)}
-            onPress={navigateToFeedback}
-            closeMenu={() => setMenuVisible(false)}
-            icon='comment-text-outline'
-          />,
-        ]
-      : []),
     ...additionalMenuItems.map(({ key, ...item }) => (
       <HeaderMenuItem key={key} {...item} closeMenu={() => setMenuVisible(false)} />
     )),
@@ -173,6 +149,8 @@ const Header = ({
   const defaultMenu = (
     <HeaderMenu
       navigation={navigation}
+      routeName={route.name}
+      feedbackSlug={getSlugForRoute()}
       visible={menuVisible}
       setVisible={setMenuVisible}
       menuItems={menuItems}
@@ -186,8 +164,7 @@ const Header = ({
       <Horizontal>
         <HeaderBox route={route} navigation={navigation} goBack={goBack} regionName={regionName} />
         <ActionButtons items={items} />
-        {/* Passing null should hide the menu, so don't simplify this to menu ?? defaultMenu */}
-        {menu !== undefined ? menu : defaultMenu}
+        {menu ?? defaultMenu}
       </Horizontal>
     </HeaderContainer>
   )

@@ -22,6 +22,7 @@ type RegionContentHeaderProps = {
   category?: CategoryModel
   pageTitle: string | null
   fitScreen?: boolean
+  showFeedback: boolean
 }
 
 const RegionContentHeader = ({
@@ -31,6 +32,7 @@ const RegionContentHeader = ({
   category,
   pageTitle,
   fitScreen,
+  showFeedback,
 }: RegionContentHeaderProps): ReactElement => {
   const { t } = useTranslation()
 
@@ -50,7 +52,13 @@ const RegionContentHeader = ({
         />
       )}
     </Stack>,
-    <RegionContentMenu key='sidebar' category={category} pageTitle={pageTitle} fitScreen={fitScreen} />,
+    <RegionContentMenu
+      key='sidebar'
+      category={category}
+      pageTitle={pageTitle}
+      fitScreen={fitScreen}
+      showFeedback={showFeedback}
+    />,
   ]
 
   return (

@@ -1,6 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
+import { FEEDBACK_ROUTE, SEARCH_ROUTE } from 'shared'
 import { CategoriesMapModelBuilder, EventModelBuilder, ExtendedDocumentModel, PlaceModelBuilder } from 'shared/api'
 
 import createNavigationMock from '../../testing/createNavigationPropMock'
@@ -90,5 +91,18 @@ describe('Search', () => {
 
     expect(getByText('feedback:search.noResultsInUserLanguage')).toBeTruthy()
     expect(getByText('feedback:search.informUs')).toBeTruthy()
+  })
+
+  it('should navigate to feedback with the current query', async () => {
+    const { getByPlaceholderText, getByTestId, getByText } = await renderSearch(props)
+
+    await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByText('feedback:title'))
+
+    expect(props.navigation.navigate).toHaveBeenCalledWith(
+      FEEDBACK_ROUTE,
+      expect.objectContaining({ routeName: SEARCH_ROUTE, query: 'zeugnis' }),
+    )
   })
 })

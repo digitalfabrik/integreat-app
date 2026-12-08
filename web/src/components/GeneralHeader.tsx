@@ -8,6 +8,7 @@ import { REGIONS_ROUTE, pathnameFromRouteInformation } from 'shared'
 import { LanguageModel } from 'shared/api'
 
 import { supportedLanguages } from '../utils'
+import FeedbackMenuItem from './FeedbackMenuItem'
 import Header from './Header'
 import HeaderLanguageSelectorItem from './HeaderLanguageSelectorItem'
 import HeaderMenu from './HeaderMenu'
@@ -40,7 +41,8 @@ const GeneralHeader = ({ languageCode, regionLanguages }: GeneralHeaderProps): R
       />
     ) : null,
     <HeaderMenu key='menu' pageTitle={null}>
-      {() => [
+      {closeMenu => [
+        <FeedbackMenuItem key='feedback' closeMenu={closeMenu} />,
         <MenuItem
           key='theme'
           text={t($ => $.settings.contrast.title)}

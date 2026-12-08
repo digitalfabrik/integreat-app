@@ -62,7 +62,7 @@ const Search = ({
   const searchFeedback = (
     <FeedbackContainer
       key={debouncedQuery}
-      routeType={SEARCH_ROUTE}
+      routeName={SEARCH_ROUTE}
       language={languageCode}
       regionCode={regionCode}
       rating={hasResults ? undefined : RATING_NEGATIVE}

@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { LANGUAGES_ROUTE, LanguagesRouteType } from 'shared'
+import { CATEGORIES_ROUTE, LANGUAGES_ROUTE, LanguagesRouteType } from 'shared'
 import { LanguageModelBuilder } from 'shared/api'
 
 import TestingAppContext from '../../testing/TestingAppContext'
@@ -28,6 +28,7 @@ describe('LanguageSelection', () => {
     params: {
       languages,
       availableLanguages,
+      routeName: CATEGORIES_ROUTE,
     },
     name: LANGUAGES_ROUTE,
   }

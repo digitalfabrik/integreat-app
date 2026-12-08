@@ -54,11 +54,9 @@ import SuggestToRegion from './routes/SuggestToRegion'
 import dataContainer from './utils/DefaultDataContainer'
 import { initSentry, log, captureError } from './utils/sentry'
 
-const resourceHeader = (headerProps: NativeStackHeaderProps) => (
+const minimalMenuHeader = (headerProps: NativeStackHeaderProps) => (
   <Header {...(headerProps as HeaderProps)} menuItems={[]} />
 )
-
-const noMenuHeader = (headerProps: NativeStackHeaderProps) => <Header {...(headerProps as HeaderProps)} menu={null} />
 
 const Stack = createNativeStackNavigator<RoutesParamsType>()
 
@@ -150,12 +148,12 @@ const Navigator = (): ReactElement | null => {
 
       <Stack.Group screenOptions={{ header: defaultHeader }}>
         <Stack.Screen name={IMPRINT_ROUTE} component={ImprintContainer} />
-        <Stack.Screen name={FEEDBACK_ROUTE} component={FeedbackContainer} />
         <Stack.Screen name={CHAT_ROUTE} component={Chat} />
-        <Stack.Screen name={REGIONS_ROUTE} component={Regions} />
       </Stack.Group>
 
-      <Stack.Group screenOptions={{ header: noMenuHeader }}>
+      <Stack.Group screenOptions={{ header: minimalMenuHeader }}>
+        <Stack.Screen name={FEEDBACK_ROUTE} component={FeedbackContainer} />
+        <Stack.Screen name={REGIONS_ROUTE} component={Regions} />
         <Stack.Screen name={SETTINGS_ROUTE} component={Settings} />
         <Stack.Screen name={OPEN_SOURCE_ROUTE} component={OpenSource} />
         <Stack.Screen name={EXTERNAL_SOURCES_ROUTE} component={ExternalSources} />
@@ -164,9 +162,6 @@ const Navigator = (): ReactElement | null => {
         {buildConfig().featureFlags.suggestToRegion && (
           <Stack.Screen name={SUGGEST_TO_REGION_ROUTE} component={SuggestToRegion} />
         )}
-      </Stack.Group>
-
-      <Stack.Group screenOptions={{ header: resourceHeader }}>
         <Stack.Screen name={PDF_VIEW_ROUTE} component={PdfView} />
         <Stack.Screen name={IMAGE_VIEW_ROUTE} component={ImageView} />
       </Stack.Group>
