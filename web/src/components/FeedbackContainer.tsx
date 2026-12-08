@@ -9,7 +9,7 @@ import { createFeedbackEndpoint } from 'shared/api'
 
 import { cmsApiBaseUrl } from '../constants/urls'
 import useQueryParam from '../hooks/useQueryParam'
-import useRegionContentParams from '../hooks/useRegionContentParams'
+import { useRouteParams } from '../hooks/useRegionContentParams'
 import { captureError } from '../utils/sentry'
 import Feedback from './Feedback'
 import Dialog from './base/Dialog'
@@ -23,7 +23,7 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
   const [feedbackQueryParam, setFeedbackQueryParam] = useQueryParam(FEEDBACK_QUERY_KEY)
   const [queryParams] = useSearchParams()
   const { t } = useTranslation()
-  const { route, regionCode, languageCode } = useRegionContentParams()
+  const { route, regionCode, languageCode } = useRouteParams()
   const { searchText } = parseQueryParams(queryParams)
   const query = route === SEARCH_ROUTE ? searchText : undefined
   const rating = typeof feedbackQueryParam === 'string' ? feedbackQueryParam : null
@@ -54,7 +54,7 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
       const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
       await feedbackEndpoint.request({
         routeName: route,
-        region: regionCode,
+        region: regionCode ?? null,
         language: languageCode,
         comment,
         contactMail,

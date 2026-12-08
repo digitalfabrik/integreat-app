@@ -94,6 +94,7 @@ const RegionContentLayout = ({
           languageCode={languageCode}
           pageTitle={pageTitle}
           fitScreen={fitScreen}
+          showFeedback={!desktop || !toolbar}
         />
       }
       footer={
