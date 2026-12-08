@@ -6,6 +6,7 @@ import {
   PLACES_ROUTE,
   SEARCH_ROUTE,
   NEWS_ROUTE,
+  SETTINGS_ROUTE,
 } from '../../../routes/index.ts'
 import { API_VERSION } from '../../constants/index.ts'
 import createFeedbackEndpoint, { ApiFeedbackTypes } from '../createFeedbackEndpoint.ts'
@@ -108,16 +109,18 @@ describe('feedback', () => {
   })
 
   it.each`
-    route               | props                     | feedbackType
-    ${CATEGORIES_ROUTE} | ${{}}                     | ${ApiFeedbackTypes.Categories}
-    ${CATEGORIES_ROUTE} | ${{ slug: 'willkommen' }} | ${ApiFeedbackTypes.Page}
-    ${EVENTS_ROUTE}     | ${{}}                     | ${ApiFeedbackTypes.Events}
-    ${EVENTS_ROUTE}     | ${{ slug: '1234' }}       | ${ApiFeedbackTypes.Event}
-    ${IMPRINT_ROUTE}    | ${{}}                     | ${ApiFeedbackTypes.Imprint}
-    ${PLACES_ROUTE}     | ${{ slug: '1234' }}       | ${ApiFeedbackTypes.Place}
-    ${PLACES_ROUTE}     | ${{}}                     | ${ApiFeedbackTypes.Map}
-    ${SEARCH_ROUTE}     | ${{ query: 'query ' }}    | ${ApiFeedbackTypes.Search}
-    ${NEWS_ROUTE}       | ${{}}                     | ${ApiFeedbackTypes.Categories}
+    route               | props                            | feedbackType
+    ${CATEGORIES_ROUTE} | ${{}}                            | ${ApiFeedbackTypes.Categories}
+    ${CATEGORIES_ROUTE} | ${{ slug: 'willkommen' }}        | ${ApiFeedbackTypes.Page}
+    ${EVENTS_ROUTE}     | ${{}}                            | ${ApiFeedbackTypes.Events}
+    ${EVENTS_ROUTE}     | ${{ slug: '1234' }}              | ${ApiFeedbackTypes.Event}
+    ${IMPRINT_ROUTE}    | ${{}}                            | ${ApiFeedbackTypes.Imprint}
+    ${PLACES_ROUTE}     | ${{ slug: '1234' }}              | ${ApiFeedbackTypes.Place}
+    ${PLACES_ROUTE}     | ${{}}                            | ${ApiFeedbackTypes.Map}
+    ${SEARCH_ROUTE}     | ${{ query: 'query ' }}           | ${ApiFeedbackTypes.Search}
+    ${SEARCH_ROUTE}     | ${{ query: '', searchTerm: '' }} | ${ApiFeedbackTypes.Categories}
+    ${NEWS_ROUTE}       | ${{}}                            | ${ApiFeedbackTypes.Categories}
+    ${SETTINGS_ROUTE}   | ${{}}                            | ${ApiFeedbackTypes.Categories}
   `(
     'should successfully request feedback for $feedbackType if rating was set',
     async ({ route, props, feedbackType }) => {
@@ -135,4 +138,28 @@ describe('feedback', () => {
       expect(url).toBe(`https://integreat-api-url.de/api/${API_VERSION}/augsburg/de/feedback/${feedbackType}/`)
     },
   )
+
+  it.each`
+    route             | props
+    ${NEWS_ROUTE}     | ${{}}
+    ${SETTINGS_ROUTE} | ${{}}
+    ${SEARCH_ROUTE}   | ${{ query: '', searchTerm: '' }}
+  `('should add the route to the comment for $route feedback', ({ route, props }) => {
+    const formData = new FormData()
+    formData.append('rating', 'up')
+    formData.append('category', 'Inhalte')
+    formData.append('comment', `comment    Kontaktadresse: Keine Angabe    Route: ${route}`)
+
+    expect(
+      feedback.mapParamsToBody!({
+        region: 'augsburg',
+        language: 'de',
+        rating: RATING_POSITIVE,
+        routeName: route,
+        comment: 'comment',
+        contactMail: '',
+        ...props,
+      }),
+    ).toEqual(formData)
+  })
 })
