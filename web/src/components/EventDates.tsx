@@ -105,7 +105,7 @@ const EventDates = ({
         </TextRow>
       </Stack>
       {extraDateText && (
-        <TextRow style={{ paddingLeft: spacing(compact ? SMALL_ICON_INDENTATION : 4) }}>{extraDateText}</TextRow>
+        <TextRow sx={{ paddingLeft: spacing(compact ? SMALL_ICON_INDENTATION : 4) }}>{extraDateText}</TextRow>
       )}
       {hasRecurrences && (
         <AccordionWrapper dir={contentDirection} compact={compact}>

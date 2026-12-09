@@ -20,7 +20,7 @@ const Spacing = styled('div')<{ content: string; lastUpdate?: DateTime }>(({ con
   display: 'flex',
   flexDirection: 'column',
   paddingTop: 12,
-  ...(content.length > 0 && lastUpdate ? { paddingBottom: 0 } : { paddingBottom: 12 }),
+  paddingBottom: content.length > 0 && lastUpdate ? 0 : 12,
   gap: 8,
 }))
 

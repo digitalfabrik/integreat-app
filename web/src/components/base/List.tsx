@@ -21,7 +21,7 @@ export const StickyListSubheader = ({ children, component }: StickyListSubheader
   // Subscribes to the scroll position itself, so that rerendering on scroll is limited to the subheader
   const { stickyTop } = useScrollDimensions()
   return (
-    <StyledListSubheader component={component} style={{ top: stickyTop }}>
+    <StyledListSubheader component={component} sx={{ top: stickyTop }}>
       {children}
     </StyledListSubheader>
   )

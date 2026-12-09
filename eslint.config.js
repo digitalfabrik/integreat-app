@@ -82,7 +82,7 @@ export default defineConfig([
       'no-magic-numbers': [
         'error',
         {
-          ignore: [-1, 0, 1, 1.5, 2, 3, 4, 8],
+          ignore: [-1, 0, 1, 1.5, 2, 3, 4, 8, 12, 16, 24, 32, 48, 64],
           ignoreArrayIndexes: true,
         },
       ],

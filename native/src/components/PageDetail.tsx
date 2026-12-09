@@ -11,11 +11,10 @@ import useOpenExternalUrl from '../utils/openExternalUrl'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const DetailContainer = styled.View<{ widthPadding?: boolean }>(({ theme, widthPadding }) => ({
+const DetailContainer = styled.View<{ widthPadding?: boolean }>(({ widthPadding }) => ({
   flexDirection: 'row',
-  color: theme.colors.onSurface,
   alignItems: 'center',
-  ...(widthPadding ? { paddingInlineStart: 32 } : { paddingInlineStart: 0 }),
+  paddingInlineStart: widthPadding ? 32 : 0,
 }))
 
 const StyledIcon = styled(Icon)(({ theme }) => ({

@@ -25,7 +25,7 @@ const InlineWrap = styled.View<{ language: string }>(({ language }) => ({
   gap: 4,
 }))
 
-const Toggle = styled(TouchableRipple)<{ language: string }>({
+const Toggle = styled(TouchableRipple)({
   paddingBlock: 8,
 })
 
@@ -90,7 +90,6 @@ const EventDates = ({
       {hasRecurrences && (
         <>
           <Toggle
-            language={language}
             borderless
             accessibilityRole='button'
             accessibilityState={{ expanded }}

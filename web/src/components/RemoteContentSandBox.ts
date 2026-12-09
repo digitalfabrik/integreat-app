@@ -30,9 +30,8 @@ const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boole
     },
 
     '& figure': {
-      marginInlineStart: 0,
       textAlign: 'center',
-      margin: '15px auto',
+      margin: '16px auto',
 
       '@media only screen and (width <= 640px)': {
         width: '100% !important',

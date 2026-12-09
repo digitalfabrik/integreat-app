@@ -6,7 +6,7 @@ import Icon from './base/Icon'
 import Text from './base/Text'
 
 const Container = styled.View<{ paddingTop: boolean }>(({ paddingTop }) => ({
-  ...(paddingTop ? { paddingTop: 20 } : { paddingTop: 0 }),
+  paddingTop: paddingTop ? 24 : 0,
 }))
 
 const StyledIcon = styled(Icon)({

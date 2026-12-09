@@ -12,7 +12,6 @@ const lineScaleParty = keyframes({
 const Spinner = styled('div')(({ theme }) => ({
   marginTop: 50,
   textAlign: 'center',
-  animationName: lineScaleParty,
 
   '& > div': {
     backgroundColor: theme.palette.text.secondary,

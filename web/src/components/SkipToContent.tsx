@@ -29,7 +29,7 @@ const SkipToContent = (): ReactElement => {
 
   return (
     <>
-      <Backdrop open={backdropOpen} style={{ zIndex: 9999 }} />
+      <Backdrop open={backdropOpen} sx={{ zIndex: 9999 }} />
       <StyledButton
         disableFocusRipple
         href={`#${MAIN_ELEMENT_ID}`}
