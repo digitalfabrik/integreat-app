@@ -45,12 +45,16 @@ describe('initSentry', () => {
     expect(Sentry.setUser).toHaveBeenCalledWith({ id: expect.any(String) })
   })
 
-  it('should use a new user id for each event', () => {
+  it('should use a new user and device id for each event', async () => {
     mockBuildConfig(true)
     initSentry()
     const { beforeSend } = mocked(Sentry.init).mock.calls[0]![0]!
     const event = { type: undefined }
-    expect(beforeSend?.(event, {})).not.toEqual(beforeSend?.(event, {}))
+    const firstEvent = await beforeSend?.(event, {})
+    const secondEvent = await beforeSend?.(event, {})
+    expect(firstEvent?.user?.id).not.toBe(secondEvent?.user?.id)
+    expect(firstEvent?.contexts?.device?.id).not.toBe(secondEvent?.contexts?.device?.id)
+    expect(firstEvent?.contexts?.app?.device_app_hash).not.toBe(secondEvent?.contexts?.app?.device_app_hash)
   })
 })
 
