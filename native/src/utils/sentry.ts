@@ -21,7 +21,15 @@ export const initSentry = (): void => {
     dsn: 'https://3dfd3051678042b2b04cb5a6c2d869a4@sentry.tuerantuer.org/2',
     // Session tracking allows tracking users across app usages
     enableAutoSessionTracking: false,
-    beforeSend: event => ({ ...event, user: { id: uuid() } }),
+    beforeSend: event => ({
+      ...event,
+      user: { id: uuid() },
+      contexts: {
+        ...event.contexts,
+        device: { ...event.contexts?.device, id: uuid() },
+        app: { ...event.contexts?.app, device_app_hash: uuid() },
+      },
+    }),
   })
   // beforeSend doesn't run for native crashes, so without this they would all share the device's installation id
   Sentry.setUser({ id: uuid() })
