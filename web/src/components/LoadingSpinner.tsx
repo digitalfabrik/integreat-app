@@ -3,57 +3,48 @@ import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 
 /** From https://github.com/ConnorAtherton/loaders.css/blob/master/loaders.css */
-const lineScaleParty = keyframes`
-  0% {
-    transform: scale(1);
-  }
+const lineScaleParty = keyframes({
+  '0%': { transform: 'scale(1)' },
+  '50%': { transform: 'scale(0.5)' },
+  '100%': { transform: 'scale(1)' },
+})
 
-  50% {
-    transform: scale(0.5);
-  }
+const Spinner = styled('div')(({ theme }) => ({
+  marginTop: 50,
+  textAlign: 'center',
 
-  100% {
-    transform: scale(1);
-  }
-`
+  '& > div': {
+    backgroundColor: theme.palette.text.secondary,
+    width: 4,
+    height: 35,
+    borderRadius: 2,
+    margin: 2,
+    animationFillMode: 'both',
+    display: 'inline-block',
+    animationName: lineScaleParty,
+    animationIterationCount: 'infinite',
+  },
 
-const Spinner = styled('div')`
-  margin-top: 50px;
-  text-align: center;
-  animation-name: ${lineScaleParty};
+  '& > div:nth-of-type(1)': {
+    animationDelay: '0.48s',
+    animationDuration: '0.54s',
+  },
 
-  > div {
-    background-color: ${props => props.theme.palette.text.secondary};
-    width: 4px;
-    height: 35px;
-    border-radius: 2px;
-    margin: 2px;
-    animation-fill-mode: both;
-    display: inline-block;
-    animation-name: ${lineScaleParty};
-    animation-iteration-count: infinite;
-  }
+  '& > div:nth-of-type(2)': {
+    animationDelay: '-0.15s',
+    animationDuration: '1.15s',
+  },
 
-  > div:nth-of-type(1) {
-    animation-delay: 0.48s;
-    animation-duration: 0.54s;
-  }
+  '& > div:nth-of-type(3)': {
+    animationDelay: '-0.04s',
+    animationDuration: '0.77s',
+  },
 
-  > div:nth-of-type(2) {
-    animation-delay: -0.15s;
-    animation-duration: 1.15s;
-  }
-
-  > div:nth-of-type(3) {
-    animation-delay: -0.04s;
-    animation-duration: 0.77s;
-  }
-
-  > div:nth-of-type(4) {
-    animation-delay: -0.12s;
-    animation-duration: 0.61s;
-  }
-`
+  '& > div:nth-of-type(4)': {
+    animationDelay: '-0.12s',
+    animationDuration: '0.61s',
+  },
+}))
 
 type LoadingSpinnerProps = {
   className?: string

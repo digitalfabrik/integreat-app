@@ -28,24 +28,24 @@ import useDimensions from '../hooks/useDimensions'
 
 maplibregl.setWorkerUrl(maplibreWorkerUrl)
 
-const MapContainer = styled('div')`
-  height: 100%;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  position: relative;
-`
+const MapContainer = styled('div')({
+  height: '100%',
+  width: '100%',
+  display: 'flex',
+  justifyContent: 'center',
+  position: 'relative',
+})
 
-const OverlayContainer = styled('div')`
-  display: flex;
-  flex-wrap: wrap;
-  padding: 12px 8px;
-  flex: 1;
-  position: absolute;
-  top: 0;
-  gap: 8px;
-  align-items: center;
-`
+const OverlayContainer = styled('div')({
+  display: 'flex',
+  flexWrap: 'wrap',
+  padding: '12px 8px',
+  flex: 1,
+  position: 'absolute',
+  top: 0,
+  gap: 8,
+  alignItems: 'center',
+})
 
 type MapViewProps = {
   features: MapFeature[]

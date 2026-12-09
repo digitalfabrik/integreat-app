@@ -8,9 +8,9 @@ import urlFromRouteInformation from '../utils/url'
 import MalteHelpFormOffer from './MalteHelpFormOffer'
 import SprungbrettOffer from './SprungbrettOffer'
 
-const Container = styled.View<{ withMargin: boolean }>`
-  ${props => props.withMargin && 'margin-top: 32px;'}
-`
+const Container = styled.View<{ withMargin: boolean }>(({ withMargin }) => ({
+  ...(withMargin ? { marginTop: 32 } : {}),
+}))
 
 type EmbeddedOffersProps = {
   category: CategoryModel

@@ -4,16 +4,16 @@ import styled, { useTheme } from 'styled-components/native'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const NoteBox = styled.View`
-  margin-top: 12px;
-  padding: 12px;
-  flex-direction: row;
-`
+const NoteBox = styled.View({
+  marginTop: 12,
+  padding: 12,
+  flexDirection: 'row',
+})
 
-const StyledIcon = styled(Icon)`
-  align-self: center;
-  margin-right: 12px;
-`
+const StyledIcon = styled(Icon)({
+  alignSelf: 'center',
+  marginRight: 12,
+})
 
 type NoteProps = {
   text: string

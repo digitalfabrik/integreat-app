@@ -14,19 +14,19 @@ import PlaceChips from './PlaceChips'
 import RemoteContent from './RemoteContent'
 import Text from './base/Text'
 
-const PlaceDetailsContainer = styled.View`
-  flex: 1;
-  background-color: ${props => props.theme.colors.background};
-  gap: 16px;
-`
+const PlaceDetailsContainer = styled.View(({ theme }) => ({
+  flex: 1,
+  backgroundColor: theme.colors.background,
+  gap: 16,
+}))
 
-const StyledContactsContainer = styled.View`
-  margin-top: 12px;
-`
+const StyledContactsContainer = styled.View({
+  marginTop: 12,
+})
 
-const StyledDivider = styled(Divider)`
-  margin: 20px 0;
-`
+const StyledDivider = styled(Divider)({
+  marginVertical: 20,
+})
 
 type PlaceDetailsProps = {
   place: PlaceModel

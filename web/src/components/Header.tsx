@@ -19,44 +19,43 @@ export const HeaderContainer = styled(Paper)(({ theme }) => ({
   clipPath: 'inset(0 0 -16px 0)',
 }))
 
-const HeaderComponent = styled('header')`
-  user-select: none;
+const HeaderComponent = styled('header')(({ theme }) => ({
+  userSelect: 'none',
 
-  ${props => props.theme.breakpoints.up('lg')} {
-    padding-inline: calc((100vw - ${props => props.theme.breakpoints.values.lg}px) / 2)
-      calc((200% - 100vw - ${props => props.theme.breakpoints.values.lg}px) / 2);
-  }
+  [theme.breakpoints.up('lg')]: {
+    paddingInline: `calc((100vw - ${theme.breakpoints.values.lg}px) / 2) calc((200% - 100vw - ${theme.breakpoints.values.lg}px) / 2)`,
+  },
 
-  ${props => props.theme.breakpoints.up('md')} {
-    margin-inline-start: 80px;
-  }
-`
+  [theme.breakpoints.up('md')]: {
+    marginInlineStart: 80,
+  },
+}))
 
-const Row = styled('div')`
-  display: flex;
-  align-items: center;
-  min-height: ${HEADER_HEIGHT}px;
-  justify-content: space-between;
-  overflow-x: auto;
-  padding: 0 16px;
-  gap: 8px;
+const Row = styled('div')(({ theme }) => ({
+  display: 'flex',
+  alignItems: 'center',
+  minHeight: HEADER_HEIGHT,
+  justifyContent: 'space-between',
+  overflowX: 'auto',
+  paddingInline: 16,
+  gap: 8,
 
-  ${props => props.theme.breakpoints.down('md')} {
-    padding: 0 8px;
-  }
-`
+  [theme.breakpoints.down('md')]: {
+    paddingInline: 8,
+  },
+}))
 
-const ActionBar = styled('nav')`
-  order: 3;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
+const ActionBar = styled('nav')(({ theme }) => ({
+  order: 3,
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'flex-end',
+  gap: 8,
 
-  ${props => props.theme.breakpoints.down('md')} {
-    order: 2;
-  }
-`
+  [theme.breakpoints.down('md')]: {
+    order: 2,
+  },
+}))
 
 type HeaderProps = {
   actionItems: ReactNode[]

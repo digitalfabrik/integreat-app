@@ -11,16 +11,16 @@ import { buildConfigAssets } from '../constants/buildConfig'
 import HeaderTitle from './HeaderTitle'
 import Icon from './base/Icon'
 
-const HorizontalLeft = styled.View`
-  flex: 1;
-  flex-direction: row;
-  align-items: center;
-`
+const HorizontalLeft = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  alignItems: 'center',
+})
 
-const StyledIcon = styled(Icon)`
-  width: 70px;
-  height: 50px;
-`
+const StyledIcon = styled(Icon)({
+  width: 70,
+  height: 50,
+})
 
 type HeaderBackButtonProps = {
   goBack: () => void

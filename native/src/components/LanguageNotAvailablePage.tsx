@@ -13,9 +13,9 @@ import Failure from './Failure'
 import LayoutedScrollView from './LayoutedScrollView'
 import Selector from './Selector'
 
-const Wrapper = styled.ScrollView`
-  background-color: ${props => props.theme.colors.background};
-`
+const Wrapper = styled.ScrollView(({ theme }) => ({
+  backgroundColor: theme.colors.background,
+}))
 
 type LanguageNotAvailablePageProps = {
   availableLanguages?: LanguageModel[]

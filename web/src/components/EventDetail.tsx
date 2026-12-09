@@ -16,13 +16,13 @@ import NewChip from './NewChip'
 import Page, { THUMBNAIL_WIDTH } from './Page'
 import PageDetail from './PageDetail'
 
-const Spacing = styled('div')<{ content: string; lastUpdate?: DateTime }>`
-  display: flex;
-  flex-direction: column;
-  padding-top: 12px;
-  padding-bottom: ${props => (props.content.length > 0 && props.lastUpdate ? '0px' : '12px')};
-  gap: 8px;
-`
+const Spacing = styled('div')<{ content: string; lastUpdate?: DateTime }>(({ content, lastUpdate }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  paddingTop: 12,
+  paddingBottom: content.length > 0 && lastUpdate ? 0 : 12,
+  gap: 8,
+}))
 
 const StyledNewChip = styled(NewChip)(({ theme }) => ({
   alignSelf: 'flex-end',

@@ -10,18 +10,18 @@ import { PlaceModel } from 'shared/api'
 
 import Link from './base/Link'
 
-const StyledListItemButton = styled(ListItemButton)`
-  align-items: flex-start;
-  gap: ${props => props.theme.spacing(2)};
-  padding: 12px 16px;
-  min-height: 80px;
-` as typeof ListItemButton
+const StyledListItemButton = styled(ListItemButton)(({ theme }) => ({
+  alignItems: 'flex-start',
+  gap: theme.spacing(2),
+  padding: '12px 16px',
+  minHeight: 80,
+})) as typeof ListItemButton
 
-const StyledListItemText = styled(ListItemText)`
-  min-width: 1px;
-  overflow-wrap: break-word;
-  hyphens: auto;
-`
+const StyledListItemText = styled(ListItemText)({
+  minWidth: 1,
+  overflowWrap: 'break-word',
+  hyphens: 'auto',
+})
 
 const StyledText = styled('p')({
   margin: 0,

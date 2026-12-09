@@ -9,9 +9,9 @@ import Link from './Link'
 import SimpleImage from './SimpleImage'
 import Text from './base/Text'
 
-const Thumbnail = styled(SimpleImage)`
-  height: 80px;
-`
+const Thumbnail = styled(SimpleImage)({
+  height: 80,
+})
 
 const Box = styled(View)(({ theme }) => ({
   marginBottom: 16,
@@ -21,9 +21,9 @@ const Box = styled(View)(({ theme }) => ({
   borderWidth: 1,
 }))
 
-const StyledLink = styled(Link)`
-  padding: 0;
-`
+const StyledLink = styled(Link)({
+  padding: 0,
+})
 
 type OrganizationContentInfoProps = {
   organization: OrganizationModel

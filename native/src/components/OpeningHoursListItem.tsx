@@ -13,17 +13,12 @@ import Text from './base/Text'
 
 const MARGIN_TOP = 8
 
-const EntryContainer = styled.View<{ language: string }>`
-  display: flex;
-  flex-direction: ${props => contentDirection(props.language)};
-  justify-content: space-between;
-  padding: 4px 16px;
-`
-
-const Timeslot = styled.View`
-  display: flex;
-  flex-direction: column;
-`
+const EntryContainer = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  justifyContent: 'space-between',
+  paddingVertical: 4,
+  paddingHorizontal: 16,
+}))
 
 const styles = StyleSheet.create({
   entryRow: {
@@ -57,7 +52,7 @@ const OpeningEntry = ({ openingHours, weekday, isCurrentDay, appointmentUrl }: O
         {!(openingHours.openAllDay as boolean) &&
           !(openingHours.closedAllDay as boolean) &&
           openingHours.timeSlots.length > 0 && (
-            <Timeslot>
+            <View>
               {openingHours.timeSlots.map((timeSlot, index) => (
                 <Text
                   key={`${weekday}-${timeSlot.start}`}
@@ -66,7 +61,7 @@ const OpeningEntry = ({ openingHours, weekday, isCurrentDay, appointmentUrl }: O
                   {timeSlot.start}-{timeSlot.end}
                 </Text>
               ))}
-            </Timeslot>
+            </View>
           )}
         {openingHours.appointmentOnly && (
           <View>

@@ -6,14 +6,14 @@ import styled, { useTheme } from 'styled-components/native'
 import Switch from './base/Switch'
 import Text from './base/Text'
 
-const Container = styled(View)`
-  flex-direction: row;
-  padding: 16px;
-`
+const Container = styled(View)({
+  flexDirection: 'row',
+  padding: 16,
+})
 
-const TextContainer = styled(View)`
-  flex: 1;
-`
+const TextContainer = styled(View)({
+  flex: 1,
+})
 
 type ExternalSourceListItemProps = {
   title: string

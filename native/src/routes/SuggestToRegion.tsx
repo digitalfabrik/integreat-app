@@ -11,21 +11,21 @@ import Text from '../components/base/Text'
 import buildConfig, { buildConfigAssets } from '../constants/buildConfig'
 import useSetRouteTitle from '../hooks/useSetRouteTitle'
 
-const Container = styled(LayoutedScrollView)`
-  padding: 30px;
-`
+const Container = styled(LayoutedScrollView)({
+  padding: 30,
+})
 
-const ListItem = styled.View`
-  flex-direction: row;
-  margin: 10px 0;
-  align-items: center;
-`
+const ListItem = styled.View({
+  flexDirection: 'row',
+  marginVertical: 10,
+  alignItems: 'center',
+})
 
-const StyledIcon = styled(Icon)`
-  align-self: center;
-  width: 50%;
-  height: 20%;
-`
+const StyledIcon = styled(Icon)({
+  alignSelf: 'center',
+  width: '50%',
+  height: '20%',
+})
 
 const SuggestToRegion = (): ReactElement | null => {
   const [isCopied, setIsCopied] = useState<boolean>(false)

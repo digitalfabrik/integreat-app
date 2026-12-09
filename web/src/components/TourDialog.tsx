@@ -26,18 +26,18 @@ const StyledMuiDialog = styled(MuiDialog)({
   },
 })
 
-const StyledSvg = styled(Svg)`
-  position: absolute;
-  top: -24px;
-  left: calc(50% - ${LOGO_SIZE / 2}px);
-  border-radius: 50%;
-  overflow: hidden;
+const StyledSvg = styled(Svg)({
+  position: 'absolute',
+  top: -24,
+  left: `calc(50% - ${LOGO_SIZE / 2}px)`,
+  borderRadius: '50%',
+  overflow: 'hidden',
 
-  /* Prevent the inline svg from adding space below the baseline */
-  & svg {
-    display: block;
-  }
-`
+  // Prevent the inline svg from adding space below the baseline
+  '& svg': {
+    display: 'block',
+  },
+})
 
 const TourDialog = (): ReactElement | null => {
   const { t } = useTranslation()

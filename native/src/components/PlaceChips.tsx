@@ -11,22 +11,23 @@ import SimpleImage from './SimpleImage'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const ChipsContainer = styled.View`
-  flex-flow: row wrap;
-  gap: 8px;
-`
+const ChipsContainer = styled.View({
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  gap: 8,
+})
 
-const ChipCategoryIcon = styled(SimpleImage)`
-  color: ${props => props.theme.colors.onSurface};
-  width: 24px;
-  height: 24px;
-  margin-inline-start: 8px;
-`
+const ChipCategoryIcon = styled(SimpleImage)(({ theme }) => ({
+  color: theme.colors.onSurface,
+  width: 24,
+  height: 24,
+  marginInlineStart: 8,
+}))
 
-const StyledIcon = styled(Icon)`
-  margin-inline-start: 8px;
-  color: ${props => props.theme.colors.onSurface};
-`
+const StyledIcon = styled(Icon)(({ theme }) => ({
+  marginInlineStart: 8,
+  color: theme.colors.onSurface,
+}))
 
 const PlaceChips = ({ place }: { place: PlaceModel }): ReactElement => {
   const theme = useTheme()

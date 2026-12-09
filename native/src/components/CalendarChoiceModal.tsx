@@ -15,9 +15,9 @@ const styles = StyleSheet.create({
 })
 
 // styled-components doesn't have the right types for FlatList
-const StyledList = styled(FlatList as typeof FlatList<Calendar>)`
-  flex-grow: 0;
-`
+const StyledList = styled(FlatList as typeof FlatList<Calendar>)({
+  flexGrow: 0,
+})
 
 type CalendarChoiceProps = {
   calendars: Calendar[]

@@ -16,29 +16,29 @@ import buildConfig from '../constants/buildConfig'
 import useNavigate from '../hooks/useNavigate'
 import Alert from './Alert'
 
-const InformButton = styled(Button)`
-  width: 80%;
-  background-color: ${props => props.theme.colors.background};
-`
+const InformButton = styled(Button)(({ theme }) => ({
+  width: '80%',
+  backgroundColor: theme.colors.background,
+}))
 
-const BulletItemWrapper = styled.View`
-  flex: 1;
-  padding-bottom: 8px;
-`
+const BulletItemWrapper = styled.View({
+  flex: 1,
+  paddingBottom: 8,
+})
 
-const StyledCard = styled(Card)`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  gap: 4px;
-`
+const StyledCard = styled(Card)(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  gap: 4,
+}))
 
-const BulletRow = styled.View`
-  flex-direction: row;
-  gap: 8px;
-`
+const BulletRow = styled.View({
+  flexDirection: 'row',
+  gap: 8,
+})
 
-const BulletText = styled(Text)`
-  flex-shrink: 1;
-`
+const BulletText = styled(Text)({
+  flexShrink: 1,
+})
 
 const BulletItem = ({ children }: { children: ReactNode }): ReactElement => (
   <BulletRow>

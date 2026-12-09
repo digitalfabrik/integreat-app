@@ -2,210 +2,199 @@ import { styled } from '@mui/material/styles'
 
 import { ExternalLinkIcon, PersonIcon, PersonLightIcon } from '../assets'
 
-const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boolean }>`
-  font-family: ${props => props.theme.typography.fontFamily};
-  font-size: ${props => props.theme.typography[props.smallText ? 'body2' : 'body1'].fontSize}px;
-  line-height: ${props => props.theme.typography[props.smallText ? 'body2' : 'body1'].lineHeight};
-  display: flow-root; /* clearfix for the img floats */
+const RemoteContentSandBox = styled('div')<{ centered: boolean; smallText: boolean }>(
+  ({ theme, centered, smallText }) => ({
+    fontFamily: theme.typography.fontFamily,
+    fontSize: theme.typography[smallText ? 'body2' : 'body1'].fontSize,
+    lineHeight: theme.typography[smallText ? 'body2' : 'body1'].lineHeight,
+    display: 'flow-root', // clearfix for the img floats
 
-  ${props => (props.centered ? 'text-align: center;' : '')}
-  ${props => (props.centered ? 'list-style-position: inside;' : '')}
-  img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
+    ...(centered ? { textAlign: 'center', listStylePosition: 'inside' } : {}),
+    '& img': {
+      maxWidth: '100%',
+      maxHeight: '100%',
+      objectFit: 'contain',
 
-    &.alignright {
-      float: inline-end;
-    }
+      '&.alignright': {
+        float: 'inline-end',
+      },
 
-    &.alignleft {
-      float: inline-start;
-    }
+      '&.alignleft': {
+        float: 'inline-start',
+      },
 
-    &.aligncenter {
-      display: block;
-      margin: auto;
-    }
-  }
+      '&.aligncenter': {
+        display: 'block',
+        margin: 'auto',
+      },
+    },
 
-  figure {
-    margin-inline-start: 0;
-    text-align: center;
-    margin: 15px auto;
+    '& figure': {
+      textAlign: 'center',
+      margin: '16px auto',
 
-    @media only screen and (width <= 640px) {
-      width: 100% !important;
-    }
-  }
+      '@media only screen and (width <= 640px)': {
+        width: '100% !important',
+      },
+    },
 
-  figcaption {
-    font-style: italic;
-    padding: 0 15px;
-  }
+    '& figcaption': {
+      fontStyle: 'italic',
+      paddingInline: 16,
+    },
 
-  table {
-    display: block;
-    width: 100% !important;
-    height: auto !important; /* need important because of badly formatted remote content */
-    overflow: auto;
-  }
+    '& table': {
+      display: 'block',
+      width: '100% !important',
+      height: 'auto !important', // need important because of badly formatted remote content
+      overflow: 'auto',
+    },
 
-  tbody,
-  thead {
-    display: table; /* little bit hacky, but works in all browsers, even IE11 :O */
-    width: 100%;
-    box-sizing: border-box;
-    border-collapse: collapse;
-  }
+    '& tbody, & thead': {
+      display: 'table', // little bit hacky, but works in all browsers, even IE11 :O
+      width: '100%',
+      boxSizing: 'border-box',
+      borderCollapse: 'collapse',
+    },
 
-  tbody,
-  thead,
-  th,
-  td {
-    border: 1px solid ${props => props.theme.palette.background.accent};
-  }
+    '& tbody, & thead, & th, & td': {
+      border: `1px solid ${theme.palette.background.accent}`,
+    },
 
-  a {
-    overflow-wrap: break-word;
-    color: ${props => props.theme.palette.primary.main};
-  }
+    '& a': {
+      overflowWrap: 'break-word',
+      color: theme.palette.primary.main,
+    },
 
-  details > * {
-    padding: 0 8px;
-  }
+    '& details > *': {
+      padding: '0 8px',
+    },
 
-  details > img {
-    padding: 0;
-  }
+    '& details > img': {
+      padding: 0,
+    },
 
-  details > summary {
-    padding: 0;
-  }
+    '& details > summary': {
+      padding: 0,
+    },
 
-  pre {
-    overflow-x: auto;
-  }
+    '& pre': {
+      overflowX: 'auto',
+    },
 
-  .link-external::after {
-    content: '';
-    display: inline-block;
+    '& .link-external::after': {
+      content: "''",
+      display: 'inline-block',
 
-    /* prettier-ignore */
-    mask-image: url("${ExternalLinkIcon}"); /* use double quotes otherwise it won't be rendered, see https://vite.dev/guide/assets about inlining SVGs through url()  */
-    width: 16px;
-    height: 16px;
-    background-color: currentcolor;
-    mask-size: contain;
-    mask-repeat: no-repeat;
-    vertical-align: middle;
-    margin: 0 4px;
-  }
+      // use double quotes otherwise it won't be rendered, see https://vite.dev/guide/assets about inlining SVGs through url()
+      maskImage: `url("${ExternalLinkIcon}")`,
+      width: 16,
+      height: 16,
+      backgroundColor: 'currentcolor',
+      maskSize: 'contain',
+      maskRepeat: 'no-repeat',
+      verticalAlign: 'middle',
+      marginInline: 4,
+    },
 
-  iframe {
-    border: none;
-    border-bottom: 1px solid ${props => props.theme.palette.divider};
+    '& iframe': {
+      border: 'none',
+      borderBottom: `1px solid ${theme.palette.divider}`,
 
-    ${props => props.theme.breakpoints.down('md')} {
-      max-width: 100%;
-    }
-  }
+      [theme.breakpoints.down('md')]: {
+        maxWidth: '100%',
+      },
+    },
 
-  .iframe-container {
-    display: flex;
-    padding: 4px;
-    flex-direction: column;
-    border: 1px solid ${props => props.theme.palette.divider};
-    border-radius: 4px;
-    box-shadow:
-      0 1px 3px rgb(0 0 0 / 10%),
-      0 1px 2px rgb(0 0 0 / 15%);
-  }
+    '& .iframe-container': {
+      display: 'flex',
+      padding: 4,
+      flexDirection: 'column',
+      border: `1px solid ${theme.palette.divider}`,
+      borderRadius: 4,
+      boxShadow: '0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px rgb(0 0 0 / 15%)',
+    },
 
-  .iframe-info-text {
-    display: flex;
-    padding: 12px;
-    justify-content: space-between;
-  }
+    '& .iframe-info-text': {
+      display: 'flex',
+      padding: 12,
+      justifyContent: 'space-between',
+    },
 
-  .iframe-info-text > input {
-    margin-inline-start: 12px;
-    cursor: pointer;
-  }
+    '& .iframe-info-text > input': {
+      marginInlineStart: 12,
+      cursor: 'pointer',
+    },
 
-  .iframe-info-text > label {
-    cursor: pointer;
-  }
+    '& .iframe-info-text > label': {
+      cursor: 'pointer',
+    },
 
-  .iframe-source {
-    display: contents;
-    font-weight: bold;
-  }
+    '& .iframe-source': {
+      display: 'contents',
+      fontWeight: 'bold',
+    },
 
-  .contact-card {
-    display: inline-block;
-    text-align: start;
-    box-sizing: border-box;
-    padding: 16px;
-    border-radius: 4px;
-    background-repeat: no-repeat;
-    background-color: ${props =>
-      props.theme.isContrastTheme ? `${props.theme.palette.text.primary}10` : 'rgb(127 127 127 / 15%)'};
-    background-image:
-      linear-gradient(to right, ${props => props.theme.palette.background.default}F0 0 100%),
-      url(${props => (props.theme.isContrastTheme ? PersonLightIcon : PersonIcon)});
-    background-blend-mode: difference;
-    background-position:
-      calc(100% + 32px) 100%,
-      calc(100% + 24px) calc(100% + 24px);
-    background-size: 104px;
-    box-shadow: 0 1px 1px rgb(0 0 0 / 40%);
-    width: 100%;
-    margin-bottom: 16px;
+    '& .contact-card': {
+      display: 'inline-block',
+      textAlign: 'start',
+      boxSizing: 'border-box',
+      padding: 16,
+      borderRadius: 4,
+      backgroundRepeat: 'no-repeat',
+      backgroundColor: theme.isContrastTheme ? `${theme.palette.text.primary}10` : 'rgb(127 127 127 / 15%)',
+      backgroundImage: `linear-gradient(to right, ${theme.palette.background.default}F0 0 100%), url(${theme.isContrastTheme ? PersonLightIcon : PersonIcon})`,
+      backgroundBlendMode: 'difference',
+      backgroundPosition: 'calc(100% + 32px) 100%, calc(100% + 24px) calc(100% + 24px)',
+      backgroundSize: 104,
+      boxShadow: '0 1px 1px rgb(0 0 0 / 40%)',
+      width: '100%',
+      marginBottom: 16,
 
-    p {
-      margin-top: 4px;
-      margin-bottom: 0;
-    }
+      '& p': {
+        marginTop: 4,
+        marginBottom: 0,
+      },
 
-    h4 {
-      margin-bottom: 12px;
-      margin-top: 0;
-    }
+      '& h4': {
+        marginBottom: 12,
+        marginTop: 0,
+      },
 
-    img {
-      color: ${props => props.theme.palette.text.primary};
-      margin-inline-end: 8px;
-    }
+      '& img': {
+        color: theme.palette.text.primary,
+        marginInlineEnd: 8,
+      },
 
-    ul.details {
-      padding-inline-start: 24px;
-      margin: 0;
+      '& ul.details': {
+        paddingInlineStart: 24,
+        margin: 0,
 
-      li {
-        position: relative;
+        '& li': {
+          position: 'relative',
 
-        &:has(img:first-of-type) {
-          list-style: none;
-        }
+          '&:has(img:first-of-type)': {
+            listStyle: 'none',
+          },
 
-        img:first-of-type {
-          position: absolute;
-          inset-inline-start: -24px;
-          top: 1px;
-          width: 16px;
-          height: 16px;
-        }
-      }
-    }
-  }
+          '& img:first-of-type': {
+            position: 'absolute',
+            insetInlineStart: -24,
+            top: 1,
+            width: 16,
+            height: 16,
+          },
+        },
+      },
+    },
 
-  #opt-in-settings-link {
-    margin-inline-start: 12px;
-    padding: 0;
-    cursor: pointer;
-    align-self: center;
-  }
-`
+    '& #opt-in-settings-link': {
+      marginInlineStart: 12,
+      padding: 0,
+      cursor: 'pointer',
+      alignSelf: 'center',
+    },
+  }),
+)
 
 export default RemoteContentSandBox

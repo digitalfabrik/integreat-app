@@ -53,8 +53,7 @@ Apply prettier code formatting:
 
 ### Linting
 
-We use [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint) for TypeScript
-and [stylelint](https://stylelint.io/) for CSS.
+We use [typescript-eslint](https://github.com/typescript-eslint/typescript-eslint) for TypeScript.
 
 Show linting errors and warnings:
 

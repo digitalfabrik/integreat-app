@@ -6,12 +6,12 @@ import styled, { useTheme } from 'styled-components/native'
 
 import Text from './base/Text'
 
-const InputWrapper = styled.View`
-  margin: 0 4px;
-  flex-grow: 1;
-  justify-content: center;
-  padding: 10px 0;
-`
+const InputWrapper = styled.View({
+  marginHorizontal: 4,
+  flexGrow: 1,
+  justifyContent: 'center',
+  paddingVertical: 10,
+})
 
 type SearchInputProps = {
   placeholderText?: string | undefined

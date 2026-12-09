@@ -16,28 +16,28 @@ import { elevatedStyle } from '../utils/styles'
 import ChatHighlightPopup from './ChatHighlightPopup'
 import Icon from './base/Icon'
 
-const Container = styled.View`
-  position: absolute;
-  right: 0;
-  margin: 16px;
-  align-items: flex-end;
-`
+const Container = styled.View({
+  position: 'absolute',
+  right: 0,
+  margin: 16,
+  alignItems: 'flex-end',
+})
 
-const TouchableFab = styled(TouchableOpacity)`
-  width: 56px;
-  height: 56px;
-  border-radius: 30%;
-  background-color: ${props => props.theme.colors.primary};
-  justify-content: center;
-  align-items: center;
-  ${elevatedStyle}
-`
+const TouchableFab = styled(TouchableOpacity)(({ theme }) => ({
+  width: 56,
+  height: 56,
+  borderRadius: '30%',
+  backgroundColor: theme.colors.primary,
+  justifyContent: 'center',
+  alignItems: 'center',
+  ...elevatedStyle(theme),
+}))
 
-const StyledBadge = styled(Badge)`
-  position: absolute;
-  right: -8px;
-  bottom: 44px;
-`
+const StyledBadge = styled(Badge)({
+  position: 'absolute',
+  right: -8,
+  bottom: 44,
+})
 
 type ChatUnreadBadgeProps = {
   regionCode: string

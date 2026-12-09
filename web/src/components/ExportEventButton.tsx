@@ -9,10 +9,10 @@ import { EventModel } from 'shared/api'
 import buildConfig from '../constants/buildConfig'
 import RadioGroup from './base/RadioGroup'
 
-const ButtonContainer = styled('div')`
-  display: flex;
-  gap: 16px;
-`
+const ButtonContainer = styled('div')({
+  display: 'flex',
+  gap: 16,
+})
 
 const StyledButton = styled(Button)({
   marginBlock: 16,

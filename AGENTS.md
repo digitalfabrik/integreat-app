@@ -91,6 +91,8 @@ Per-brand translation overrides live under `translations/src/override-translatio
 - **Reuse first**: before writing new code, search for an existing component, hook, util or styled component that does the job (`web/src/components/`, `native/src/components/`, `shared/src/`) and reuse or extend it. Create something new only when nothing existing fits.
 - **UI components**: build UI from MUI components (web) and `react-native-paper` components (native), configured through their props and variants. Reach for `@emotion/styled` / `styled-components` only for what these libraries and our existing components cannot cover.
 - **Styling**: take colors, typography and spacing from the theme (`build-configs/src/ThemeType.ts`, provided by `ThemeContainer`) and keep the default look of library components. Add custom styling only when a design explicitly requires it.
+- **Style syntax**: write `styled`, `css` and `keyframes` styles as objects (`styled(Box)(({ theme }) => ({ marginTop: 8 }))`), never as template strings. Objects are type-checked and match MUI's `styled`/`sx`; ESLint enforces this.
+  - Native: styled-components/native serializes style objects to CSS before applying them, so nested values must be CSS strings (`transform: 'scaleX(1.5)'`, `shadowOffset: '0 2px'`) and `elevation`/`shadowOpacity` strings (`'5'`) to avoid a `px` unit.
 - **File naming**: PascalCase. Web route entry files get a `Page` suffix; native routes that load data get a `Container` suffix (e.g. `EventsContainer` rendering `Events`).
 - **Folder structure**: `routes/`, `components/`, `hooks/`, `utils/`, `constants/`, `contexts/`
 - **Airbnb naming style** for React components.

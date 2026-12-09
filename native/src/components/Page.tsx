@@ -9,16 +9,18 @@ import Caption from './Caption'
 import RemoteContent from './RemoteContent'
 import TimeStamp from './TimeStamp'
 
-const Container = styled.View<{ $padding: boolean; $paddingHorizontal: number }>`
-  ${props => props.$padding && `padding: 0 ${props.$paddingHorizontal}px 8px;`}
-`
-const SpaceForTts = styled.View<{ $ttsPlayerVisible: boolean }>`
-  height: ${props => (props.$ttsPlayerVisible ? dimensions.ttsPlayerHeight + dimensions.bottomNavigationHeight : 0)}px;
-`
+const Container = styled.View<{ $padding: boolean; $paddingHorizontal: number }>(
+  ({ $padding, $paddingHorizontal }) => ({
+    ...($padding ? { paddingTop: 0, paddingHorizontal: $paddingHorizontal, paddingBottom: 8 } : {}),
+  }),
+)
+const SpaceForTts = styled.View<{ $ttsPlayerVisible: boolean }>(({ $ttsPlayerVisible }) => ({
+  height: $ttsPlayerVisible ? dimensions.ttsPlayerHeight + dimensions.bottomNavigationHeight : 0,
+}))
 
-const BeforeTitleContainer = styled.View`
-  padding-top: 16px;
-`
+const BeforeTitleContainer = styled.View({
+  paddingTop: 16,
+})
 
 type PageProps = {
   title: string

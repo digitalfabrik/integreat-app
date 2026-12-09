@@ -7,16 +7,16 @@ import { Rating, RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
 import Icon from './base/Icon'
 import ToggleButton from './base/ToggleButton'
 
-const Container = styled.View`
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
-  margin: 12px 0;
-`
+const Container = styled.View({
+  flexDirection: 'row',
+  justifyContent: 'center',
+  alignItems: 'center',
+  marginVertical: 12,
+})
 
-const Spacing = styled.View`
-  padding: 10px;
-`
+const Spacing = styled.View({
+  padding: 10,
+})
 
 type FeedbackButtonsProps = {
   rating: Rating | null

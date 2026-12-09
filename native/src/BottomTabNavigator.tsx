@@ -54,15 +54,16 @@ const PlacesStack = createNativeStackNavigator<RoutesParamsType>()
 const EventsStack = createNativeStackNavigator<RoutesParamsType>()
 const NewsStack = createNativeStackNavigator<RoutesParamsType>()
 
-const ActiveIndicator = styled.View`
-  position: absolute;
-  top: 0;
-  left: 10%;
-  right: 10%;
-  height: ${ACTIVE_TAB_HEIGHT}px;
-  border-radius: 0 0 20px 20px;
-  background-color: ${props => props.theme.colors.primary};
-`
+const ActiveIndicator = styled.View(({ theme }) => ({
+  position: 'absolute',
+  top: 0,
+  left: '10%',
+  right: '10%',
+  height: ACTIVE_TAB_HEIGHT,
+  borderBottomRightRadius: 20,
+  borderBottomLeftRadius: 20,
+  backgroundColor: theme.colors.primary,
+}))
 
 const CategoriesStackScreen = () => (
   <CategoriesStack.Navigator screenOptions={{ header: defaultHeader, animation: 'none' }}>

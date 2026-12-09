@@ -14,16 +14,16 @@ import PopoverPaper from './base/PopoverPaper'
 const POPUP_OFFSET = -8
 const AVATAR_SIZE = 24
 
-const StyledPopper = styled(Popper)`
-  z-index: ${props => props.theme.zIndex.fab};
-`
+const StyledPopper = styled(Popper)(({ theme }) => ({
+  zIndex: theme.zIndex.fab,
+}))
 
-const StyledPaper = styled(PopoverPaper)`
-  width: max-content;
-  max-width: 224px;
-  margin-bottom: 16px;
-  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 24%));
-`
+const StyledPaper = styled(PopoverPaper)({
+  width: 'max-content',
+  maxWidth: 224,
+  marginBottom: 16,
+  filter: 'drop-shadow(0 2px 4px rgb(0 0 0 / 24%))',
+})
 
 type ChatHighlightPopupProps = {
   anchorEl: HTMLElement | null

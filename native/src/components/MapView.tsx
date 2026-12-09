@@ -40,45 +40,45 @@ import MapAttribution from './MapsAttribution'
 import Icon from './base/Icon'
 import IconButton from './base/IconButton'
 
-const OuterWrapper = styled.View`
-  flex: 1;
-  position: relative;
-`
+const OuterWrapper = styled.View({
+  flex: 1,
+})
 
-const MapContainer = styled.View`
-  flex: 1;
-  flex-direction: row;
-  justify-content: center;
-`
+const MapContainer = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  justifyContent: 'center',
+})
 
-const StyledMap = styled(MapLibreMapView)`
-  width: 100%;
-`
+const StyledMap = styled(MapLibreMapView)({
+  width: '100%',
+})
 
-const ControlsContainer = styled.View<{ bottomSheetHeight: number }>`
-  position: absolute;
-  right: 0;
-  bottom: ${props => props.bottomSheetHeight}px;
-  gap: 8px;
-  padding: 16px;
-  align-items: center;
-`
+const ControlsContainer = styled.View<{ bottomSheetHeight: number }>(({ bottomSheetHeight }) => ({
+  position: 'absolute',
+  right: 0,
+  bottom: bottomSheetHeight,
+  gap: 8,
+  padding: 16,
+  alignItems: 'center',
+}))
 
-const LocationButton = styled(IconButton)`
-  background-color: ${props => props.theme.colors.secondary};
-  width: 48px;
-  height: 48px;
-  border-radius: 24px;
-`
+const LocationButton = styled(IconButton)(({ theme }) => ({
+  backgroundColor: theme.colors.secondary,
+  width: 48,
+  height: 48,
+  borderRadius: 24,
+}))
 
-const OverlayContainer = styled.View`
-  flex-flow: row wrap;
-  position: absolute;
-  top: 24px;
-  left: 8px;
-  right: 8px;
-  row-gap: 8px;
-`
+const OverlayContainer = styled.View({
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  position: 'absolute',
+  top: 24,
+  left: 8,
+  right: 8,
+  rowGap: 8,
+})
 
 type MapViewProps = {
   boundingBox: BBox

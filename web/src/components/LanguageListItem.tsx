@@ -8,14 +8,13 @@ import { useTranslation } from 'react-i18next'
 
 import Link from './base/Link'
 
-const SelectorItemButton = styled(ListItemButton)`
-  height: 48px;
-  min-width: 112px;
-  border-radius: 30px;
-  display: flex;
-  justify-content: center;
-  text-align: center;
-` as typeof ListItemButton
+const SelectorItemButton = styled(ListItemButton)({
+  height: 48,
+  minWidth: 112,
+  borderRadius: 30,
+  justifyContent: 'center',
+  textAlign: 'center',
+}) as typeof ListItemButton
 
 type SelectorProps = {
   code: string

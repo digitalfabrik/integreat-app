@@ -17,9 +17,9 @@ import PrivacyCheckbox from './PrivacyCheckbox'
 import InputSection from './base/InputSection'
 import Text from './base/Text'
 
-const Wrapper = styled.View`
-  gap: 8px;
-`
+const Wrapper = styled.View({
+  gap: 8,
+})
 
 export type FeedbackProps = {
   language: string

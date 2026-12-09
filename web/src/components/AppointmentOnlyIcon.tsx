@@ -8,9 +8,9 @@ import { Trans, useTranslation } from 'react-i18next'
 
 import Link from './base/Link'
 
-const StyledLink = styled(Link)`
-  color: ${props => props.theme.palette.text.primary};
-`
+const StyledLink = styled(Link)(({ theme }) => ({
+  color: theme.palette.text.primary,
+}))
 
 type AppointmentOnlyIconProps = {
   appointmentUrl: string | null

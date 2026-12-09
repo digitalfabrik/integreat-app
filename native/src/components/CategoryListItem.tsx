@@ -13,16 +13,13 @@ import SimpleList from './SimpleList'
 import SubCategoryListItem from './SubCategoryListItem'
 import Text from './base/Text'
 
-export const CategoryThumbnail = styled(SimpleImage)<{ language: string }>`
-  align-self: center;
-  flex-shrink: 0;
-  width: ${dimensions.categoryListItem.iconSize}px;
-  height: ${dimensions.categoryListItem.iconSize}px;
-  margin-right: ${props =>
-    isContentDirectionReversalRequired(props.language) ? 0 : dimensions.categoryListItem.margin}px;
-  margin-left: ${props =>
-    isContentDirectionReversalRequired(props.language) ? dimensions.categoryListItem.margin : 0}px;
-`
+export const CategoryThumbnail = styled(SimpleImage)<{ language: string }>(({ language }) => ({
+  alignSelf: 'center',
+  width: dimensions.categoryListItem.iconSize,
+  height: dimensions.categoryListItem.iconSize,
+  marginRight: isContentDirectionReversalRequired(language) ? 0 : dimensions.categoryListItem.margin,
+  marginLeft: isContentDirectionReversalRequired(language) ? dimensions.categoryListItem.margin : 0,
+}))
 
 const styles = StyleSheet.create({
   container: {

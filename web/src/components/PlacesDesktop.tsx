@@ -14,21 +14,21 @@ import PlaceSharedChildren from './PlaceSharedChildren'
 import SkeletonHeader from './SkeletonHeader'
 import SkeletonList from './SkeletonList'
 
-const PanelContainer = styled('article')`
-  overflow: auto;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  width: 400px;
+const PanelContainer = styled('article')({
+  overflow: 'auto',
+  height: '100%',
+  display: 'flex',
+  flexDirection: 'column',
+  width: 400,
 
-  /* additional min-width is needed because the article would shrink to a smaller width if the content can be smaller */
-  min-width: 400px;
-`
+  // additional min-width is needed because the article would shrink to a smaller width if the content can be smaller
+  minWidth: 400,
+})
 
-const ListViewWrapper = styled('div')`
-  padding: 16px;
-  overflow: auto;
-`
+const ListViewWrapper = styled('div')({
+  padding: 16,
+  overflow: 'auto',
+})
 
 const StyledMapAttribution = styled(MapAttribution)({
   position: 'absolute',

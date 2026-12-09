@@ -33,10 +33,10 @@ const loadPolyfillIfNeeded = async (locale: string): Promise<void> => {
   await importDisplayNamesPackage(config.sourceLanguage)
 }
 
-const Wrapper = styled(KeyboardAwareScrollView)`
-  flex: 1;
-  background-color: ${props => props.theme.colors.background};
-`
+const Wrapper = styled(KeyboardAwareScrollView)(({ theme }) => ({
+  flex: 1,
+  backgroundColor: theme.colors.background,
+}))
 
 const styles = StyleSheet.create({
   contentContainer: {

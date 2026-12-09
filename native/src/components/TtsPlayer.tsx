@@ -15,35 +15,33 @@ import Icon from './base/Icon'
 import IconButton from './base/IconButton'
 import Text from './base/Text'
 
-const StyledTtsPlayer = styled.View`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  border-radius: 8px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  margin-block: 8px;
-  padding: 32px 24px 24px;
-  gap: 12px;
-  ${elevatedStyle}
-`
+const StyledTtsPlayer = styled.View(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  borderRadius: 8,
+  justifyContent: 'center',
+  alignItems: 'center',
+  marginBlock: 8,
+  paddingTop: 32,
+  paddingHorizontal: 24,
+  paddingBottom: 24,
+  gap: 12,
+  ...elevatedStyle(theme),
+}))
 
-const StyledPanel = styled.View`
-  display: flex;
-  flex-direction: row;
-  direction: ltr;
-  align-items: center;
-  gap: 20px;
-`
+const StyledPanel = styled.View({
+  flexDirection: 'row',
+  direction: 'ltr',
+  alignItems: 'center',
+  gap: 20,
+})
 
-const StyledPlayIconButton = styled(IconButton)<{ disabled?: boolean }>`
-  background-color: ${props =>
-    props.disabled ? props.theme.colors.onSurfaceDisabled : props.theme.colors.surfaceVariant};
-  width: 70px;
-  height: 50px;
-  border-radius: 50px;
-  ${elevatedStyle}
-`
+const StyledPlayIconButton = styled(IconButton)<{ disabled?: boolean }>(({ theme, disabled }) => ({
+  backgroundColor: disabled ? theme.colors.onSurfaceDisabled : theme.colors.surfaceVariant,
+  width: 70,
+  height: 50,
+  borderRadius: 50,
+  ...elevatedStyle(theme),
+}))
 
 const styles = StyleSheet.create({
   TouchableRippleStyle: {

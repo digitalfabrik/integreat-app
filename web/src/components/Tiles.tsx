@@ -7,18 +7,18 @@ import { TILES_ELEMENT_ID } from '../constants/layout'
 import Tile from './Tile'
 import H1 from './base/H1'
 
-export const Grid = styled('div')`
-  display: grid;
+export const Grid = styled('div')(({ theme }) => ({
+  display: 'grid',
 
-  /* https://css-tricks.com/intrinsically-responsive-css-grid-with-minmax-and-min/ */
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-  gap: 32px 24px;
-  justify-items: center;
+  // https://css-tricks.com/intrinsically-responsive-css-grid-with-minmax-and-min/
+  gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+  gap: '32px 24px',
+  justifyItems: 'center',
 
-  ${props => props.theme.breakpoints.down('md')} {
-    gap: 8px;
-  }
-`
+  [theme.breakpoints.down('md')]: {
+    gap: 8,
+  },
+}))
 
 type TilesProps = {
   title: string

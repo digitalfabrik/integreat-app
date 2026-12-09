@@ -25,10 +25,10 @@ const styles = StyleSheet.create({
   },
 })
 
-const HeaderContainer = styled(Surface).attrs({ elevation: 1 })`
-  background-color: ${props => props.theme.colors.surfaceVariant};
-  height: ${dimensions.headerHeight}px;
-`
+const HeaderContainer = styled(Surface).attrs({ elevation: 1 })(({ theme }) => ({
+  backgroundColor: theme.colors.surfaceVariant,
+  height: dimensions.headerHeight,
+}))
 
 type ModalProps = {
   modalVisible: boolean

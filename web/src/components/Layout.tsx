@@ -1,4 +1,3 @@
-import { css } from '@emotion/react'
 import Stack from '@mui/material/Stack'
 import { styled } from '@mui/material/styles'
 import React, { Fragment, ReactElement, ReactNode } from 'react'
@@ -9,87 +8,82 @@ import MobileBanner from './MobileBanner'
 import SkipToContent from './SkipToContent'
 import PrintHidden from './base/PrintHidden'
 
-export const RichLayout = styled('div')`
-  position: relative;
-  display: flex;
-  min-height: 100vh; /* Fallback for firefox https://caniuse.com/?search=lvh */
-  min-height: 100lvh;
-  flex-direction: column;
-  justify-content: space-between;
-  color: ${props => props.theme.palette.text.primary};
-  background-color: ${props => props.theme.palette.background.default};
-  font-family: ${props => props.theme.typography.fontFamily};
+export const RichLayout = styled('div')(({ theme }) => ({
+  position: 'relative',
+  display: 'flex',
+  // 100vh is a fallback for firefox https://caniuse.com/?search=lvh
+  minHeight: ['100vh', '100lvh'],
+  flexDirection: 'column',
+  justifyContent: 'space-between',
+  color: theme.palette.text.primary,
+  backgroundColor: theme.palette.background.default,
+  fontFamily: theme.typography.fontFamily,
 
-  a,
-  button {
-    &:focus-visible {
-      outline: 2px solid ${props => props.theme.palette.text.primary};
-    }
-  }
-`
+  '& a, & button': {
+    '&:focus-visible': {
+      outline: `2px solid ${theme.palette.text.primary}`,
+    },
+  },
+}))
 
-const Body = styled('div')<{ fitScreen: boolean; dimensions: Dimensions }>`
-  width: 100%;
-  box-sizing: border-box;
-  margin: 0 auto;
-  flex-grow: 1;
-  background-color: ${props => props.theme.palette.background.default};
-  overflow-wrap: break-word;
-  min-height: 100%;
-  display: flex;
+const Body = styled('div')<{ fitScreen: boolean; dimensions: Dimensions }>(({ theme, fitScreen, dimensions }) => ({
+  width: '100%',
+  boxSizing: 'border-box',
+  marginInline: 'auto',
+  flexGrow: 1,
+  backgroundColor: theme.palette.background.default,
+  overflowWrap: 'break-word',
+  minHeight: '100%',
+  display: 'flex',
 
-  ${props =>
-    props.fitScreen
-      ? /* Fix jumping iOS Safari Toolbar by prevent scrolling on body */
-        css`
-          @supports (-webkit-touch-callout: none) {
-            /* CSS specific to iOS safari devices */
-            position: fixed;
-            top: ${props.dimensions.headerHeight}px;
-            overflow: hidden;
-          }
-        `
-      : /* https://aykevl.nl/2014/09/fix-jumping-scrollbar */
-        css`
-          ${props.theme.breakpoints.up('lg')} {
-            padding-inline: calc((100vw - ${props.theme.breakpoints.values.lg}px) / 2)
-              calc((200% - 100vw - ${props.theme.breakpoints.values.lg}px) / 2);
-          }
-        `};
-`
+  ...(fitScreen
+    ? // Fix jumping iOS Safari Toolbar by prevent scrolling on body
+      {
+        // CSS specific to iOS safari devices
+        '@supports (-webkit-touch-callout: none)': {
+          position: 'fixed',
+          top: dimensions.headerHeight,
+          overflow: 'hidden',
+        },
+      }
+    : // https://aykevl.nl/2014/09/fix-jumping-scrollbar
+      {
+        [theme.breakpoints.up('lg')]: {
+          paddingInline: `calc((100vw - ${theme.breakpoints.values.lg}px) / 2) calc((200% - 100vw - ${theme.breakpoints.values.lg}px) / 2)`,
+        },
+      }),
+}))
 
-const Main = styled('main')<{ fitScreen: boolean }>`
-  display: inline-block;
-  width: ${props => (props.fitScreen ? '100%' : `calc(${props.theme.breakpoints.values.lg}px - 240px)`)};
-  max-width: ${props => (props.fitScreen ? '100%' : `calc(100% - 240px)`)};
-  box-sizing: border-box;
-  margin: 0 auto;
-  padding: ${props => (props.fitScreen ? '0' : `0 16px 32px`)};
-  text-align: start;
-  overflow-wrap: break-word;
+const Main = styled('main')<{ fitScreen: boolean }>(({ theme, fitScreen }) => ({
+  display: 'inline-block',
+  width: fitScreen ? '100%' : `calc(${theme.breakpoints.values.lg}px - 240px)`,
+  maxWidth: fitScreen ? '100%' : 'calc(100% - 240px)',
+  boxSizing: 'border-box',
+  marginInline: 'auto',
+  ...(fitScreen ? {} : { paddingInline: 16, paddingBottom: 32 }),
+  textAlign: 'start',
+  overflowWrap: 'break-word',
 
-  ${props => props.theme.breakpoints.down('md')} {
-    position: static;
-    width: 100%;
-    max-width: initial;
-    margin-top: 0;
-  }
-`
+  [theme.breakpoints.down('md')]: {
+    width: '100%',
+    maxWidth: 'initial',
+  },
+}))
 
-const Aside = styled('aside')`
-  position: fixed;
-  top: 35%;
-  width: 100px;
-  left: 0;
+const Aside = styled('aside')(({ theme }) => ({
+  position: 'fixed',
+  top: '35%',
+  width: 100,
+  left: 0,
 
-  ${props => props.theme.breakpoints.up('lg')} {
-    inset-inline-start: 8px;
-  }
-`
+  [theme.breakpoints.up('lg')]: {
+    insetInlineStart: 8,
+  },
+}))
 
-const Spacer = styled(Stack)`
-  transition: height 250ms ease-in;
-`
+const Spacer = styled(Stack)({
+  transition: 'height 250ms ease-in',
+})
 
 type LayoutProps = {
   footer?: ReactNode

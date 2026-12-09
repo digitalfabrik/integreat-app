@@ -23,16 +23,16 @@ import EventDates from './EventDates'
 import NewChip from './NewChip'
 import Link from './base/Link'
 
-const StyledListItem = styled(ListItem)`
-  [class*='MuiListItemSecondaryAction-root'] {
-    top: 32px;
-  }
-`
+const StyledListItem = styled(ListItem)({
+  "& [class*='MuiListItemSecondaryAction-root']": {
+    top: 32,
+  },
+})
 
-const StyledListItemButton = styled(ListItemButton)`
-  align-items: flex-start;
-  gap: ${props => props.theme.spacing(2)};
-` as typeof ListItemButton
+const StyledListItemButton = styled(ListItemButton)(({ theme }) => ({
+  alignItems: 'flex-start',
+  gap: theme.spacing(2),
+})) as typeof ListItemButton
 
 export const Icon = styled('img')(({ theme }) => ({
   marginTop: 8,
@@ -46,17 +46,17 @@ export const Icon = styled('img')(({ theme }) => ({
   },
 }))
 
-const StyledTypography = styled(Typography)<TypographyProps>`
-  p {
-    margin: 0;
-  }
+const StyledTypography = styled(Typography)<TypographyProps>({
+  '& p': {
+    margin: 0,
+  },
 
-  margin-top: 8px;
-`
+  marginTop: 8,
+})
 
-const Excerpt = styled('p')`
-  padding-top: 4px;
-`
+const Excerpt = styled('p')({
+  paddingTop: 4,
+})
 
 type EventListItemProps = {
   event: EventModel

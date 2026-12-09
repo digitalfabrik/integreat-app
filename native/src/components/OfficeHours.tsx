@@ -10,11 +10,11 @@ import HoursList from './HoursList'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const StyledView = styled.View`
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-`
+const StyledView = styled.View({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: 8,
+})
 
 type OfficeHoursProps = {
   officeHours: OpeningHoursModel[] | null

@@ -24,15 +24,13 @@ import { captureError } from '../utils/sentry'
 import Link from './base/Link'
 import Svg from './base/Svg'
 
-const Options = styled('ul')`
-  display: flex;
-  flex-direction: column;
-  padding: 0 0 8px 24px;
-`
+const Options = styled('ul')({
+  display: 'flex',
+  flexDirection: 'column',
+  padding: '0 0 8px 24px',
+})
 
-const Option = styled('li')`
-  ${({ theme }) => theme.typography.body1};
-`
+const Option = styled('li')(({ theme }) => theme.typography.body1)
 
 const HighlightedCard = styled(Card)(({ theme }) => ({
   display: 'flex',
@@ -48,9 +46,9 @@ const HighlightedCard = styled(Card)(({ theme }) => ({
   },
 }))
 
-const StyledSvg = styled(Svg)`
-  align-self: start;
-`
+const StyledSvg = styled(Svg)({
+  alignSelf: 'start',
+})
 
 const StyledCardContent = styled(CardContent)({
   display: 'flex',
@@ -65,14 +63,14 @@ const StyledLink = styled(Link)(({ theme }) => ({
   color: theme.palette.primary.dark,
 }))
 
-const StyledButton = styled(Button)`
-  width: 100%;
-  background-color: ${props => props.theme.palette.background.default};
-`
+const StyledButton = styled(Button)(({ theme }) => ({
+  width: '100%',
+  backgroundColor: theme.palette.background.default,
+}))
 
-const StyledAlert = styled(Alert)`
-  max-width: 512px;
-`
+const StyledAlert = styled(Alert)({
+  maxWidth: 512,
+})
 
 type SearchFeedbackProps = {
   hasResults: boolean

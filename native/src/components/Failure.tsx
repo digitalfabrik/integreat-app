@@ -12,13 +12,13 @@ import useNavigate from '../hooks/useNavigate'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const Container = styled.View`
-  flex: 1;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 15%;
-  gap: 16px;
-`
+const Container = styled.View({
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  marginBottom: '15%',
+  gap: 16,
+})
 
 const getErrorIcon = (errorCode: ErrorCode) => {
   switch (errorCode) {

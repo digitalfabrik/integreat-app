@@ -7,10 +7,9 @@ import styled, { useTheme } from 'styled-components/native'
 import { contentDirection } from '../constants/contentDirection'
 import Text from './base/Text'
 
-const DirectionContainer = styled.View<{ language: string }>`
-  display: flex;
-  flex-direction: ${props => contentDirection(props.language)};
-`
+const DirectionContainer = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+}))
 
 type TimeStampProps = {
   lastUpdate: DateTime

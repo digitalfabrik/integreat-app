@@ -10,14 +10,14 @@ import H1 from './base/H1'
 
 export const THUMBNAIL_WIDTH = 300
 
-const Thumbnail = styled('img')`
-  display: flex;
-  width: ${THUMBNAIL_WIDTH}px;
-  height: ${THUMBNAIL_WIDTH}px;
-  margin: 10px auto;
-  padding-bottom: 10px;
-  object-fit: contain;
-`
+const Thumbnail = styled('img')({
+  display: 'flex',
+  width: THUMBNAIL_WIDTH,
+  height: THUMBNAIL_WIDTH,
+  margin: '10px auto',
+  paddingBottom: 10,
+  objectFit: 'contain',
+})
 
 type PageProps = {
   title: string

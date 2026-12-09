@@ -18,34 +18,34 @@ const appear = new Keyframe({
   100: { opacity: 1, transform: [{ scale: 1 }] },
 })
 
-const StyledSurface = styled(Animated.createAnimatedComponent(Surface))`
-  max-width: 256px;
-  margin-bottom: 16px;
-  padding: 16px;
-  gap: 8px;
-  border-radius: 16px;
-  background-color: ${props => overlay(2, props.theme.colors.surface)};
-`
+const StyledSurface = styled(Animated.createAnimatedComponent(Surface))(({ theme }) => ({
+  maxWidth: 256,
+  marginBottom: 16,
+  padding: 16,
+  gap: 8,
+  borderRadius: 16,
+  backgroundColor: overlay(2, theme.colors.surface),
+}))
 
-const Tail = styled.View`
-  position: absolute;
-  bottom: -8px;
-  right: 16px;
-  width: 16px;
-  height: 16px;
-  background-color: ${props => overlay(2, props.theme.colors.surface)};
-  transform: rotate(45deg);
-`
+const Tail = styled.View(({ theme }) => ({
+  position: 'absolute',
+  bottom: -8,
+  right: 16,
+  width: 16,
+  height: 16,
+  backgroundColor: overlay(2, theme.colors.surface),
+  transform: 'rotate(45deg)',
+}))
 
-const Header = styled.View`
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-`
+const Header = styled.View({
+  flexDirection: 'row',
+  alignItems: 'center',
+  gap: 8,
+})
 
-const Avatar = styled(PaperAvatar.Icon)`
-  background-color: ${props => props.theme.colors.tertiaryDark};
-`
+const Avatar = styled(PaperAvatar.Icon)(({ theme }) => ({
+  backgroundColor: theme.colors.tertiaryDark,
+}))
 
 const avatarIcon = () => (
   <Icon

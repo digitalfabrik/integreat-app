@@ -10,20 +10,21 @@ import { AppContext } from '../contexts/AppContext'
 import Highlighter from './Highlighter'
 import Text from './base/Text'
 
-const Label = styled(Highlighter)`
-  color: ${props => props.theme.colors.onSurface};
-  font-family: ${props => props.theme.fonts.body2.fontFamily};
-`
-const AliasLabel = styled(Highlighter)`
-  font-size: 11px;
-  color: ${props => props.theme.colors.onSurfaceVariant};
-`
-const AliasesWrapper = styled.View`
-  flex: 1;
-  flex-flow: row wrap;
-  align-items: flex-start;
-  margin: 0 5px;
-`
+const Label = styled(Highlighter)(({ theme }) => ({
+  color: theme.colors.onSurface,
+  fontFamily: theme.fonts.body2.fontFamily,
+}))
+const AliasLabel = styled(Highlighter)(({ theme }) => ({
+  fontSize: 11,
+  color: theme.colors.onSurfaceVariant,
+}))
+const AliasesWrapper = styled.View({
+  flex: 1,
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  alignItems: 'flex-start',
+  marginHorizontal: 5,
+})
 
 type RegionEntryProps = {
   region: RegionModel

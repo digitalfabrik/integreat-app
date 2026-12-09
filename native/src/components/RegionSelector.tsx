@@ -17,16 +17,15 @@ import RegionGroup from './RegionGroup'
 import SearchInput from './SearchInput'
 import Text from './base/Text'
 
-const RegionGroupContainer = styled.View`
-  flex: 0;
-  flex-direction: column;
-`
+const RegionGroupContainer = styled.View({
+  flex: 0,
+})
 
-const SearchBar = styled.View`
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-`
+const SearchBar = styled.View({
+  flexDirection: 'row',
+  alignItems: 'center',
+  justifyContent: 'center',
+})
 
 type RegionSelectorProps = {
   regions: RegionModel[]

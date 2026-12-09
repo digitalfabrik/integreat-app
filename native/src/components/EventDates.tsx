@@ -12,26 +12,26 @@ import { contentDirection, isContentDirectionReversalRequired } from '../constan
 import Icon, { DEFAULT_ICON_SIZE, SMALL_ICON_SIZE } from './base/Icon'
 import Text from './base/Text'
 
-const DateRow = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  align-items: flex-start;
-  gap: 4px;
-`
+const DateRow = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  alignItems: 'flex-start',
+  gap: 4,
+}))
 
-const InlineWrap = styled.View<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 4px;
-`
+const InlineWrap = styled.View<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+  flexWrap: 'wrap',
+  alignItems: 'center',
+  gap: 4,
+}))
 
-const Toggle = styled(TouchableRipple)<{ language: string }>`
-  padding-block: 8px;
-`
+const Toggle = styled(TouchableRipple)({
+  paddingBlock: 8,
+})
 
-const ShowMoreButton = styled(Button)<{ language: string }>`
-  flex-direction: ${props => contentDirection(props.language)};
-`
+const ShowMoreButton = styled(Button)<{ language: string }>(({ language }) => ({
+  flexDirection: contentDirection(language),
+}))
 
 type EventDatesProps = {
   event: EventModel
@@ -90,7 +90,6 @@ const EventDates = ({
       {hasRecurrences && (
         <>
           <Toggle
-            language={language}
             borderless
             accessibilityRole='button'
             accessibilityState={{ expanded }}

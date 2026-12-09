@@ -11,17 +11,16 @@ import useOpenExternalUrl from '../utils/openExternalUrl'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const DetailContainer = styled.View<{ widthPadding?: boolean }>`
-  flex-direction: row;
-  color: ${props => props.theme.colors.onSurface};
-  align-items: center;
-  padding-inline-start: ${props => (props.widthPadding ? '32px' : '0')};
-`
+const DetailContainer = styled.View<{ widthPadding?: boolean }>(({ widthPadding }) => ({
+  flexDirection: 'row',
+  alignItems: 'center',
+  paddingInlineStart: widthPadding ? 32 : 0,
+}))
 
-const StyledIcon = styled(Icon)`
-  color: ${props => props.theme.colors.onSurfaceVariant};
-  margin-inline-end: 8px;
-`
+const StyledIcon = styled(Icon)(({ theme }) => ({
+  color: theme.colors.onSurfaceVariant,
+  marginInlineEnd: 8,
+}))
 
 type PageDetailProps = {
   identifier?: string

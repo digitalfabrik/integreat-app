@@ -4,19 +4,18 @@ import Skeleton from '@mui/material/Skeleton'
 import { styled } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 
-const StyledRight = styled(Box)`
-  display: flex;
-  justify-content: flex-end;
-  gap: 6px;
-  width: 100%;
-`
+const StyledRight = styled(Box)({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  gap: 6,
+  width: '100%',
+})
 
-const StyledLeft = styled(Box)`
-  display: flex;
-  justify-content: flex-start;
-  gap: 6px;
-  width: 100%;
-`
+const StyledLeft = styled(Box)({
+  display: 'flex',
+  gap: 6,
+  width: '100%',
+})
 
 const SkeletonChatConversation = (): ReactElement => (
   <>

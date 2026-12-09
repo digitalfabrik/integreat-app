@@ -17,10 +17,10 @@ import buildConfig from '../constants/buildConfig'
 import useSetRouteTitle from '../hooks/useSetRouteTitle'
 import useOpenExternalUrl from '../utils/openExternalUrl'
 
-const HeaderContainer = styled.View`
-  padding: 0 16px;
-  gap: 16px;
-`
+const HeaderContainer = styled.View({
+  paddingHorizontal: 16,
+  gap: 16,
+})
 
 const OpenSourceHeader = ({ t }: { t: TFunction }): ReactElement => (
   <HeaderContainer>

@@ -11,15 +11,14 @@ import Icon from './base/Icon'
 import IconButton from './base/IconButton'
 import Text from './base/Text'
 
-const NearbyMessageContainer = styled.View`
-  padding: 7px;
-  flex-direction: row;
-  justify-content: space-between;
-`
-const RetryButtonContainer = styled.View`
-  flex-direction: column;
-  height: 46px;
-`
+const NearbyMessageContainer = styled.View({
+  padding: 7,
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+})
+const RetryButtonContainer = styled.View({
+  height: 46,
+})
 
 type NearbyRegionsProps = {
   regions: RegionModel[]

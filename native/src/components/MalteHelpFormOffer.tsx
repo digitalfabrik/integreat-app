@@ -22,15 +22,15 @@ import Text from './base/Text'
 import FormInput from './form/FormInput'
 import FormRadioButtons from './form/FormRadioButtons'
 
-const Container = styled.View`
-  padding: 16px;
-  gap: 16px;
-`
+const Container = styled.View({
+  padding: 16,
+  gap: 16,
+})
 
-const InformationRow = styled.View`
-  flex-direction: row;
-  gap: 8px;
-`
+const InformationRow = styled.View({
+  flexDirection: 'row',
+  gap: 8,
+})
 
 type FormInput = {
   name: string

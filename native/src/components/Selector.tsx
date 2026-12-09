@@ -4,15 +4,11 @@ import styled from 'styled-components/native'
 import SelectorItemModel from '../models/SelectorItemModel'
 import SelectorItem from './SelectorItem'
 
-export const Wrapper = styled.View`
-  display: flex;
-  width: 100%;
-  flex-flow: column;
-  justify-content: center;
-  color: ${props => props.theme.colors.onSurface};
-  text-align: center;
-  align-items: center;
-`
+export const Wrapper = styled.View({
+  width: '100%',
+  justifyContent: 'center',
+  alignItems: 'center',
+})
 
 type SelectorProps = {
   items: SelectorItemModel[]

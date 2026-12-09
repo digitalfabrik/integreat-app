@@ -15,19 +15,19 @@ const MIN_COLUMNS = 2
 const MAX_COLUMNS = 4
 const FULL_WIDTH_PERCENT = 100
 
-const Thumbnail = styled(SimpleImage)`
-  height: ${THUMBNAIL_HEIGHT}px;
-  width: 150px;
-  align-self: center;
-`
+const Thumbnail = styled(SimpleImage)({
+  height: THUMBNAIL_HEIGHT,
+  width: 150,
+  alignSelf: 'center',
+})
 
-const TileContainer = styled(TouchableRipple)`
-  flex-grow: 1;
-  flex-basis: ${MIN_TILE_WIDTH}px;
-  min-width: ${FULL_WIDTH_PERCENT / MAX_COLUMNS}%;
-  max-width: ${FULL_WIDTH_PERCENT / MIN_COLUMNS}%;
-  margin-bottom: 20px;
-`
+const TileContainer = styled(TouchableRipple)({
+  flexGrow: 1,
+  flexBasis: MIN_TILE_WIDTH,
+  minWidth: `${FULL_WIDTH_PERCENT / MAX_COLUMNS}%`,
+  maxWidth: `${FULL_WIDTH_PERCENT / MIN_COLUMNS}%`,
+  marginBottom: 20,
+})
 
 type TileProps = {
   tile: TileModel

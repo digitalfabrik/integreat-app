@@ -14,10 +14,10 @@ import useOpenExternalUrl from '../utils/openExternalUrl'
 import Icon from './base/Icon'
 import Text from './base/Text'
 
-const Container = styled.View<{ language: string }>`
-  justify-content: space-between;
-  flex-direction: ${props => contentDirection(props.language)};
-`
+const Container = styled.View<{ language: string }>(({ language }) => ({
+  justifyContent: 'space-between',
+  flexDirection: contentDirection(language),
+}))
 
 type AddressInfoProps = {
   location: LocationModel<number>
