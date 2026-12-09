@@ -2,6 +2,7 @@ import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
 import { OpeningHoursModel } from 'shared/api'
+import { createOpeningHours } from 'shared/testing'
 
 import renderWithTheme from '../../testing/render'
 import OpeningHours from '../OpeningHours'
@@ -22,16 +23,7 @@ describe('OpeningHours', () => {
         appointmentUrl={appointmentUrl}
       />,
     )
-  const openingHours = Array.from(
-    { length: 7 },
-    () =>
-      new OpeningHoursModel({
-        openAllDay: false,
-        closedAllDay: false,
-        timeSlots: [{ end: '18:00', start: '08:00', timezone: 'Europe/Berlin' }],
-        appointmentOnly: false,
-      }),
-  )
+  const openingHours = Array.from({ length: 7 }, () => createOpeningHours())
 
   it('should display that the location is temporarily closed', async () => {
     const { getByText, queryByText } = await renderOpeningHours(false, true, null, null)

@@ -1,9 +1,8 @@
-import { PlaceModelBuilder } from '../../api/endpoints/testing/index.ts'
-import LocationModel from '../../api/models/LocationModel.ts'
+import { createLocation } from '../../testing/index.ts'
 import getExternalMapsLink from '../getExternalMapsLink.ts'
 
 describe('getExternalMapsLink', () => {
-  const location: LocationModel<number> = new PlaceModelBuilder(1).build()[0]!.location
+  const location = createLocation()
   const long = location.coordinates[0]
   const lat = location.coordinates[1]
 

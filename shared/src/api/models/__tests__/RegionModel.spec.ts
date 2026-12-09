@@ -1,28 +1,8 @@
-import LanguageModelBuilder from '../../endpoints/testing/LanguageModelBuilder.ts'
+import { createRegion } from '../../../testing/index.ts'
 import RegionModel from '../RegionModel.ts'
 
 describe('RegionModel', () => {
-  const regions = [
-    new RegionModel({
-      name: 'Region',
-      code: 'region',
-      live: true,
-      languages: new LanguageModelBuilder(2).build(),
-      eventsEnabled: false,
-      placesEnabled: false,
-      localNewsEnabled: false,
-      externalNewsEnabled: false,
-      sortingName: 'Region',
-      prefix: 'prefix',
-      latitude: 48.369696,
-      longitude: 10.892578,
-      aliases: null,
-      boundingBox: [10.7880103, 48.447238, 11.0174493, 48.297834],
-      chatEnabled: false,
-      bescheidCheckEnabled: false,
-      chatPrivacyPolicyUrl: null,
-    }),
-  ]
+  const regions = [createRegion({ name: 'Region', code: 'region' })]
 
   describe('find region name', () => {
     it('should return the region name if the region exists', () => {

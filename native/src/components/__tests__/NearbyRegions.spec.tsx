@@ -3,7 +3,7 @@ import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-nativ
 import React from 'react'
 import { check, PermissionStatus, request, RESULTS } from 'react-native-permissions'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import useSnackbar from '../../hooks/useSnackbar'
 import render from '../../testing/render'
@@ -39,7 +39,10 @@ describe('NearbyRegions', () => {
     timestamp: 1234566789,
   }
 
-  const regions = new RegionModelBuilder(5).build()
+  const regions = [
+    createRegion({ name: 'Stadt Augsburg', latitude: 48.369696, longitude: 10.892578 }),
+    createRegion({ code: 'nonlive', name: 'Notlive', live: false, latitude: 0, longitude: 0 }),
+  ]
   const navigateToDashboard = jest.fn(key => key)
   const filterText = ''
 

@@ -1,11 +1,10 @@
 import Button from '@mui/material/Button'
 import { fireEvent, waitFor } from '@testing-library/react'
 import EasySpeech from 'easy-speech'
-import { DateTime } from 'luxon'
 import React from 'react'
 import { MemoryRouter } from 'react-router'
 
-import { DocumentModel } from 'shared/api'
+import { createDocument } from 'shared/testing'
 
 import useTtsPlayer from '../../hooks/useTtsPlayer'
 import { renderWithTheme } from '../../testing/render'
@@ -23,14 +22,7 @@ describe('TtsContainer', () => {
   // @ts-expect-error additional properties are missing but never used
   mocked(EasySpeech.status).mockImplementation(() => ({ status: 'init: complete' }))
 
-  const dummyDocument = new DocumentModel({
-    id: 1,
-    path: '/test-path',
-    title: 'test',
-    content: '<p>This is a test.</p>',
-    lastUpdate: DateTime.now(),
-    publishedAt: DateTime.fromISO('2017-11-18T19:30:00.000Z'),
-  })
+  const dummyDocument = createDocument({ title: 'test', content: '<p>This is a test.</p>' })
 
   const testTtsObject = (text: string) => ({
     text,

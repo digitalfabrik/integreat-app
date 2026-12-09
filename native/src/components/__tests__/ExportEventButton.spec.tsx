@@ -4,7 +4,7 @@ import React from 'react'
 import { Text } from 'react-native'
 import { rrulestr } from 'rrule'
 
-import { EventModelBuilder, DateModel } from 'shared/api'
+import { createDate, createEvent } from 'shared/testing'
 
 import render from '../../testing/render'
 import ExportEventButton, { formatFrequency } from '../ExportEventButton'
@@ -41,21 +41,16 @@ describe('formatFrequency', () => {
 })
 
 describe('ExportEventButton', () => {
-  const language = 'de'
-  const event = new EventModelBuilder('seed', 1, 'augsburg', language).build()[0]!
-
   beforeEach(() => {
     jest.clearAllMocks()
   })
 
-  const createEvent = (rrule?: string) =>
-    Object.assign(event, {
-      _date: new DateModel({
+  const createEventWithDate = (rrule?: string) =>
+    createEvent({
+      date: createDate({
         startDate: DateTime.fromISO('2026-01-01T07:00:00.000+02:00'),
         endDate: DateTime.fromISO('2026-01-30T09:00:00.000+02:00'),
-        allDay: false,
         recurrenceRule: rrule ? rrulestr(rrule) : null,
-        onlyWeekdays: false,
       }),
     })
 
@@ -64,7 +59,7 @@ describe('ExportEventButton', () => {
       { id: 'cal-1', title: 'My Calendar', allowsModifications: true, source: 'news:categories.local' },
     ])
 
-    const { getByText, queryByText } = await render(<ExportEventButton event={createEvent()} />)
+    const { getByText, queryByText } = await render(<ExportEventButton event={createEventWithDate()} />)
 
     await fireEvent.press(getByText('events:export.addToCalendar'))
 
@@ -80,7 +75,7 @@ describe('ExportEventButton', () => {
       { id: 'cal-2', title: 'Work', allowsModifications: true, source: 'news:categories.local' },
     ])
 
-    const { getByText, findByText } = await render(<ExportEventButton event={createEvent()} />)
+    const { getByText, findByText } = await render(<ExportEventButton event={createEventWithDate()} />)
 
     await fireEvent.press(getByText('events:export.addToCalendar'))
 
@@ -95,7 +90,7 @@ describe('ExportEventButton', () => {
     ])
 
     const { getByText, findByText } = await render(
-      <ExportEventButton event={createEvent('DTSTART:20260114T050000\nRRULE:FREQ=WEEKLY;BYDAY=MO')} />,
+      <ExportEventButton event={createEventWithDate('DTSTART:20260114T050000\nRRULE:FREQ=WEEKLY;BYDAY=MO')} />,
     )
 
     await fireEvent.press(getByText('events:export.addToCalendar'))

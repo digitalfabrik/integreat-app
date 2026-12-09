@@ -3,7 +3,7 @@ import React from 'react'
 import { Route, Routes } from 'react-router'
 
 import { regionContentPath, PLACES_ROUTE } from 'shared'
-import { RegionModelBuilder, PlaceModelBuilder } from 'shared/api'
+import { createLanguage, createPlace, createRegion } from 'shared/testing'
 
 import {
   mockUseQueryFromEndpointWithData,
@@ -25,12 +25,23 @@ describe('PlacesPage', () => {
   beforeEach(() => {
     jest.clearAllMocks()
   })
-  const regions = new RegionModelBuilder(2).build()
-  const places = new PlaceModelBuilder(2).build()
-  const region = regions[0]!
+  const region = createRegion({
+    placesEnabled: true,
+    languages: [
+      createLanguage({ code: 'en', name: 'English' }),
+      createLanguage({ code: 'de', name: 'Deutsch' }),
+      createLanguage({ code: 'ar', name: 'اَللُّغَةُ اَلْعَرَبِيَّة' }),
+    ],
+  })
   const languageCode = 'ar'
-  const place0 = places[0]!
-  const place1 = places[1]!
+  const place0 = createPlace({
+    id: 1,
+    path: '/augsburg/de/places/test',
+    content: 'Content of place 1',
+    availableLanguages: { de: '/augsburg/de/places/test', en: '/augsburg/en/places/test-translated' },
+  })
+  const place1 = createPlace({ id: 2 })
+  const places = [place0, place1]
 
   const pathname = regionContentPath({ route: PLACES_ROUTE, regionCode: region.code, languageCode })
 

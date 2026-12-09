@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
 import { pathnameFromRouteInformation, PLACES_ROUTE, queryStringFromRouteInformation } from 'shared'
-import { RegionModelBuilder, PlaceModelBuilder } from 'shared/api'
+import { createLocation, createPlace, createPlaceCategory, createRegion } from 'shared/testing'
 
 import { RoutePatterns } from '../../routes'
 import { renderRoute } from '../../testing/render'
@@ -12,12 +12,21 @@ jest.mock('../MapView')
 jest.mock('../Page')
 
 describe('Places', () => {
-  const places = new PlaceModelBuilder(4).build()
-  const place0 = places[0]!
-  const place1 = places[1]!
-  const place2 = places[2]!
-  const place3 = places[3]!
-  const region = new RegionModelBuilder(1).build()[0]!
+  const sharedLocation = createLocation({ id: 0, latitude: 30, longitude: 30 })
+  const place0 = createPlace({ id: 1, location: sharedLocation })
+  const place1 = createPlace({
+    id: 2,
+    content: 'Content of place 2',
+    category: createPlaceCategory({ id: 6, name: 'Dienstleistung', iconName: 'service' }),
+    location: createLocation({ id: 1, latitude: 15, longitude: 15 }),
+  })
+  const place2 = createPlace({
+    id: 3,
+    location: createLocation({ id: 2, latitude: 30 - 0.00001, longitude: 30 + 0.00001 }),
+  })
+  const place3 = createPlace({ id: 4, location: sharedLocation })
+  const places = [place0, place1, place2, place3]
+  const region = createRegion({ placesEnabled: true })
 
   const renderPlaces = ({
     slug = undefined,

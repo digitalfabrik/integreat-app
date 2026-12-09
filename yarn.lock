@@ -8789,13 +8789,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/seedrandom@npm:^3.0.8":
-  version: 3.0.8
-  resolution: "@types/seedrandom@npm:3.0.8"
-  checksum: 10c0/6efdf3df34cd447ee235794946097c73b3d595a43d3afcf8a7edf08bf1111e32372f77edfe37478ba857d1d712361aff7022a5043c98a816dceb11a0e30e251c
-  languageName: node
-  linkType: hard
-
 "@types/sinonjs__fake-timers@npm:^8.1.5":
   version: 8.1.5
   resolution: "@types/sinonjs__fake-timers@npm:8.1.5"
@@ -21628,13 +21621,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"seedrandom@npm:^3.0.5":
-  version: 3.0.5
-  resolution: "seedrandom@npm:3.0.5"
-  checksum: 10c0/929752ac098ff4990b3f8e0ac39136534916e72879d6eb625230141d20db26e2f44c4d03d153d457682e8cbaab0fb7d58a1e7267a157cf23fd8cf34e25044e88
-  languageName: node
-  linkType: hard
-
 "select-hose@npm:^2.0.0":
   version: 2.0.0
   resolution: "select-hose@npm:2.0.0"
@@ -21867,14 +21853,12 @@ __metadata:
     "@types/geojson": "npm:^7946.0.16"
     "@types/normalize-path": "npm:^3.0.2"
     "@types/sanitize-html": "npm:^2.16.1"
-    "@types/seedrandom": "npm:^3.0.8"
     deepmerge-ts: "npm:^8.0.1"
     entities: "npm:^7.0.1"
     highlight-words-core: "npm:^2.0.0"
     htmlparser2: "npm:^12.0.0"
     i18next: "npm:^27.1.5"
     jest-environment-jsdom: "npm:^30.5.2"
-    js-sha256: "npm:^1.1.0"
     luxon: "npm:^3.7.2"
     minisearch: "npm:^7.2.0"
     normalize-path: "npm:^3.0.0"
@@ -21882,7 +21866,6 @@ __metadata:
     react: "npm:19.3.1"
     rrule: "npm:2.8.1"
     sanitize-html: "npm:2.18.1"
-    seedrandom: "npm:^3.0.5"
     sentencex: "npm:^0.4.2"
     translations: "workspace:^"
     uuid: "npm:^14.0.2"

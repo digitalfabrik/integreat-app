@@ -1,12 +1,11 @@
-import { FeaturedImageModel } from 'shared/api'
+import { createFeaturedImage } from 'shared/testing'
 
 import featuredImageToSrcSet from '../featuredImageToSrcSet'
 
 describe('featuredImageToSrcSet', () => {
   it('should calculate the correct sizes for srcSet and encode urls', () => {
     const srcSet = featuredImageToSrcSet(
-      new FeaturedImageModel({
-        description: 'Beschreibung',
+      createFeaturedImage({
         thumbnail: { url: 'thumbnail ', width: 10, height: 15 },
         medium: { url: 'medium', width: 20, height: 30 },
         large: { url: 'large', width: 30, height: 45 },

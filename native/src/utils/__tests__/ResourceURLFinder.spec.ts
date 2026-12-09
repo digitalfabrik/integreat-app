@@ -1,6 +1,4 @@
-import { DateTime } from 'luxon'
-
-import { ExtendedDocumentModel } from 'shared/api'
+import { createExtendedDocument } from 'shared/testing'
 
 import ResourceURLFinder from '../ResourceURLFinder'
 
@@ -43,27 +41,19 @@ describe('ResourceURLFinder', () => {
     const finder = new ResourceURLFinder(['ex.am'])
     finder.init()
     const input = [
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 1,
         path: '/path1',
         thumbnail: 'https://ex.am/thumb.png',
         content: `<img src="https://ex.am/pl1.png" alt="Crazy" />
                   <img src="https://ex.am/noextension" alt="Nöp!" />
                   <img src="invalid-url" alt="Näp!" />`,
-        availableLanguages: {},
-        title: 'test',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
       }),
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 2,
         path: '/path2',
         thumbnail: '',
         content: '<img src="https://ex.am/pl2.png" alt="Crazy" />',
-        availableLanguages: {},
-        title: 'test',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
       }),
     ]
     const fetchMap = finder.buildFetchMap(input, (url, urlHash) => `buildFilePath('${url}', '${urlHash}')`, [])
@@ -75,27 +65,19 @@ describe('ResourceURLFinder', () => {
     const finder = new ResourceURLFinder(['ex.am'])
     finder.init()
     const input = [
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 1,
         path: '/path1',
         thumbnail: 'https://ex.am/thumb.png',
         content: `<img src="https://ex.am/pl1.png" alt="First Pic" />
                   <img src="https://ex.am/pl2.png" alt="Second Pic" />
                   <img src="https://ex.am/pl3.jpg" alt="Third Pic" />`,
-        availableLanguages: {},
-        title: 'test',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
       }),
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 2,
         path: '/path2',
         thumbnail: '',
         content: '<img src="https://ex.am/pl4.pdf" alt="And an entire PDF" />',
-        availableLanguages: {},
-        title: 'test',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
       }),
     ]
     const fetchMap = finder.buildFetchMap(input, (url, urlHash) => `buildFilePath('${url}', '${urlHash}')`, [

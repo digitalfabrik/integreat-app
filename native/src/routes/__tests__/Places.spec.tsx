@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react-native'
 import React, { FC, ReactNode } from 'react'
 import { Text } from 'react-native'
 
-import { RegionModelBuilder, PlaceModelBuilder } from 'shared/api'
+import { createLocation, createPlace, createPlaceCategory, createRegion } from 'shared/testing'
 
 import { UseLocalHistoryReturn } from '../../hooks/useLocalStackHistory'
 import TestingAppContext from '../../testing/TestingAppContext'
@@ -31,12 +31,19 @@ const resetHistory: PlaceHistory = {
   showFilterSelection: false,
 }
 
-const places = new PlaceModelBuilder(4).build()
-const place0 = places[0]!
-const place1 = places[1]!
-const place2 = places[2]!
-const place3 = places[3]!
-const region = new RegionModelBuilder(1).build()[0]!
+const gastronomy = createPlaceCategory({ id: 10, name: 'Gastronomie' })
+const service = createPlaceCategory({ id: 6, name: 'Dienstleistung' })
+const sharedLocation = createLocation({ id: 0, latitude: 30, longitude: 30 })
+const place0 = createPlace({ id: 1, category: gastronomy, location: sharedLocation })
+const place1 = createPlace({
+  id: 2,
+  category: service,
+  location: createLocation({ id: 1, latitude: 15, longitude: 15 }),
+})
+const place2 = createPlace({ id: 3, category: gastronomy, location: createLocation({ id: 2 }) })
+const place3 = createPlace({ id: 4, category: gastronomy, location: sharedLocation })
+const places = [place0, place1, place2, place3]
+const region = createRegion()
 
 const createLocalHistory = (current: PlaceHistory = resetHistory): UseLocalHistoryReturn<PlaceHistory> => ({
   current,

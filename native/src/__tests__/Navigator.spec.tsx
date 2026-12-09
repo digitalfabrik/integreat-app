@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { RegionModelBuilder } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
 import Navigator from '../Navigator'
 import useLoadRegionContent, { RegionContentReturn } from '../hooks/useLoadRegionContent'
@@ -9,7 +9,7 @@ import TestingAppContext from '../testing/TestingAppContext'
 import render from '../testing/render'
 import dataContainer from '../utils/DefaultDataContainer'
 
-const regions = new RegionModelBuilder(3).build()
+const regions = [createRegion({ code: 'augsburg', eventsEnabled: true, localNewsEnabled: true })]
 jest.mock('styled-components')
 jest.mock('../utils/DefaultDataContainer', () => ({ deleteRegion: jest.fn(async () => undefined) }))
 jest.mock('@react-native-community/netinfo')

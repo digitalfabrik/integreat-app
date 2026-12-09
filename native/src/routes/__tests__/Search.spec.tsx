@@ -1,7 +1,8 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { CategoriesMapModelBuilder, EventModelBuilder, ExtendedDocumentModel, PlaceModelBuilder } from 'shared/api'
+import { ExtendedDocumentModel } from 'shared/api'
+import { createCategory, createEvent, createPlace } from 'shared/testing'
 
 import createNavigationMock from '../../testing/createNavigationPropMock'
 import render from '../../testing/render'
@@ -31,15 +32,7 @@ describe('Search', () => {
   const languageCode = 'de'
   const regionCode = 'augsburg'
 
-  const categoriesMapModel = new CategoriesMapModelBuilder(regionCode, languageCode, 2, 2).build()
-  const eventModels = new EventModelBuilder('testseed', 5, regionCode, languageCode).build()
-  const placeModels = new PlaceModelBuilder(3).build()
-
-  const documents = [
-    ...categoriesMapModel.toArray().filter(category => !category.isRoot()),
-    ...eventModels,
-    ...placeModels,
-  ]
+  const documents = [createCategory({ id: 1 }), createEvent({ id: 2 }), createPlace({ id: 3 })]
 
   const props: SearchProps = {
     userLanguageDocuments: documents,

@@ -1,15 +1,13 @@
-import { PlaceModelBuilder } from '../../api/endpoints/testing/index.ts'
 import PlaceModel from '../../api/models/PlaceModel.ts'
 import { embedInCollection, MapFeature, MapFeatureCollection, featureLayerId } from '../../index.ts'
+import { createLocation, createPlace } from '../../testing/index.ts'
 import { prepareMapFeature, prepareMapFeatures } from '../map.ts'
 
 describe('geoJson', () => {
-  const places = new PlaceModelBuilder(4).build()
-
-  const place1 = places[0]!
-  const place2 = places[1]!
-  const place3 = places[2]!
-  const place4 = places[3]!
+  const place1 = createPlace({ id: 1, location: createLocation({ longitude: 30, latitude: 30 }) })
+  const place2 = createPlace({ id: 2, location: createLocation({ longitude: 15, latitude: 15 }) })
+  const place3 = createPlace({ id: 3, location: createLocation({ longitude: 30 + 0.00001, latitude: 30 - 0.00001 }) })
+  const place4 = createPlace({ id: 4, location: createLocation({ longitude: 30, latitude: 30 }) })
 
   const geoJsonMarkerFeature = (id: number, ...places: PlaceModel[]): MapFeature => ({
     type: 'Feature',

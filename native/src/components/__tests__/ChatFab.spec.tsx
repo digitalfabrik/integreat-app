@@ -3,8 +3,9 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { CHAT_ROUTE } from 'shared'
-import { ChatMessageModel, createChatMessagesEndpoint, useLoadFromEndpoint } from 'shared/api'
+import { createChatMessagesEndpoint, useLoadFromEndpoint } from 'shared/api'
 import { mockUseLoadFromEndpointWithData } from 'shared/api/endpoints/testing/mockUseLoadFromEndpoint'
+import { createChatMessage } from 'shared/testing'
 
 import useNavigate from '../../hooks/useNavigate'
 import TestingAppContext from '../../testing/TestingAppContext'
@@ -15,7 +16,7 @@ import ChatFab from '../ChatFab'
 jest.mock('../../hooks/useNavigate')
 
 const buildMessage = (id: number, userIsAuthor: boolean) =>
-  new ChatMessageModel({ id, content: `msg-${id}`, created: DateTime.now(), userIsAuthor, automaticAnswer: false })
+  createChatMessage({ id, content: `msg-${id}`, created: DateTime.now(), userIsAuthor })
 
 const renderChatFab = (chatRegionSettings?: { id: string; seenMessages: number }) =>
   render(

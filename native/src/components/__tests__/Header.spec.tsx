@@ -16,7 +16,8 @@ import {
   PlacesRouteType,
   SEARCH_ROUTE,
 } from 'shared'
-import { LanguageModelBuilder, RegionModelBuilder, LanguageModel } from 'shared/api'
+import { LanguageModel } from 'shared/api'
+import { createLanguage, createRegion } from 'shared/testing'
 
 import { NavigatorIds, ROOT_NAVIGATOR_ID, TAB_NAVIGATOR_ID } from '../../constants'
 import { RouteProps } from '../../constants/NavigationTypes'
@@ -50,9 +51,12 @@ describe('Header', () => {
   spy.mockImplementation(jest.fn())
 
   const t = (key: string) => key
-  const regionModels = new RegionModelBuilder(1).build()
-  const regionModel = regionModels[0]!
-  const languageModels = new LanguageModelBuilder(3).build()
+  const regionModel = createRegion()
+  const languageModels = [
+    createLanguage({ code: 'en', name: 'English' }),
+    createLanguage({ code: 'de', name: 'Deutsch' }),
+    createLanguage({ code: 'ar', name: 'العربية' }),
+  ]
   const languageModel = languageModels[0]!
   const defaultAvailableLanguages = ['de', 'en']
   const defaultPageTitle = 'Test Category'

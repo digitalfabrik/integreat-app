@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
 import { LANGUAGES_ROUTE, LanguagesRouteType } from 'shared'
-import { LanguageModelBuilder } from 'shared/api'
+import { createLanguage } from 'shared/testing'
 
 import TestingAppContext from '../../testing/TestingAppContext'
 import createNavigationScreenPropMock from '../../testing/createNavigationPropMock'
@@ -14,7 +14,11 @@ describe('LanguageSelection', () => {
     jest.clearAllMocks()
   })
 
-  const languages = new LanguageModelBuilder(3).build()
+  const languages = [
+    createLanguage({ code: 'en', name: 'English' }),
+    createLanguage({ code: 'de', name: 'Deutsch' }),
+    createLanguage({ code: 'ar', name: 'العربية' }),
+  ]
   const selectedLanguage = languages[0]!
   const unavailableLanguage = languages[1]!
   const availableLanguage = languages[2]!

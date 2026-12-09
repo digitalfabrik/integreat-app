@@ -2,7 +2,8 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { getExcerpt, MAX_DAYS_NEW } from 'shared'
-import { AMAL_NEWS_SOURCE, LOCAL_NEWS_SOURCE, NewsModel, NewsSource, TU_NEWS_SOURCE } from 'shared/api'
+import { AMAL_NEWS_SOURCE, LOCAL_NEWS_SOURCE, NewsSource, TU_NEWS_SOURCE } from 'shared/api'
+import { createNews } from 'shared/testing'
 
 import { EXCERPT_MAX_CHARS } from '../../constants'
 import { NEWS_VISITED_IDS_STORAGE_KEY } from '../../hooks/useLocalStorage'
@@ -20,12 +21,12 @@ jest.mock('../LastUpdateInfo', () =>
 
 describe('NewsListItem', () => {
   const lastUpdate = DateTime.fromISO('2020-03-20T17:50:00.000Z')
-  const buildNews = (source: NewsSource) =>
-    new NewsModel({
+  const buildNews = (source: NewsSource, publishedAt: DateTime = lastUpdate) =>
+    createNews({
       id: 'local-217',
       title: 'Tick bite - What to do?',
       lastUpdate,
-      publishedAt: lastUpdate,
+      publishedAt,
       content:
         'In summer there are often ticks in forest and meadows with high grass. These are very small animals. They feed on the blood of people or animals they sting, like mosquitoes. But they stay in the skin longer and can transmit dangerous diseases. If you have been in high grass, you should search your body very thoroughly for ticks. They like to sit in the knees, armpits or in the groin area. If you discover a tick in your skin, you should carefully pull it out with tweezers without crushing it. If the sting inflames, you must see a doctor.',
       availableLanguages: { de: 'local-123', it: 'local-234' },
@@ -71,8 +72,8 @@ describe('NewsListItem', () => {
   })
 
   describe('new chip', () => {
-    const createNews = (publishedDaysAgo: number) =>
-      Object.assign(buildNews(LOCAL_NEWS_SOURCE), { _publishedAt: DateTime.now().minus({ days: publishedDaysAgo }) })
+    const buildNewsPublishedDaysAgo = (publishedDaysAgo: number) =>
+      buildNews(LOCAL_NEWS_SOURCE, DateTime.now().minus({ days: publishedDaysAgo }))
 
     beforeEach(() => {
       localStorage.clear()
@@ -80,14 +81,14 @@ describe('NewsListItem', () => {
 
     it('should show chip for new news which was not visited yet', () => {
       const { getByText } = renderWithRouterAndTheme(
-        <NewsListItem news={createNews(MAX_DAYS_NEW - 1)} languageCode='de' regionCode='augsburg' />,
+        <NewsListItem news={buildNewsPublishedDaysAgo(MAX_DAYS_NEW - 1)} languageCode='de' regionCode='augsburg' />,
       )
 
       expect(getByText('common:state.new')).toBeTruthy()
     })
 
     it('should not show chip for new news which was already visited', () => {
-      const newNews = createNews(MAX_DAYS_NEW - 1)
+      const newNews = buildNewsPublishedDaysAgo(MAX_DAYS_NEW - 1)
       localStorage.setItem(
         NEWS_VISITED_IDS_STORAGE_KEY,
         JSON.stringify({ augsburg: { [newNews.id]: DateTime.now().toISODate() } }),
@@ -102,7 +103,7 @@ describe('NewsListItem', () => {
 
     it('should not show chip for old news', () => {
       const { queryByText } = renderWithRouterAndTheme(
-        <NewsListItem news={createNews(MAX_DAYS_NEW + 1)} languageCode='de' regionCode='augsburg' />,
+        <NewsListItem news={buildNewsPublishedDaysAgo(MAX_DAYS_NEW + 1)} languageCode='de' regionCode='augsburg' />,
       )
 
       expect(queryByText('common:state.new')).toBeFalsy()

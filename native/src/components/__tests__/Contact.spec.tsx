@@ -1,6 +1,6 @@
 import React from 'react'
 
-import ContactModelBuilder from 'shared/api/endpoints/testing/ContactModelBuilder'
+import { createContact } from 'shared/testing'
 
 import render from '../../testing/render'
 import Contact from '../Contact'
@@ -8,10 +8,8 @@ import Contact from '../Contact'
 jest.mock('../base/Icon')
 
 describe('Contact', () => {
-  const contactBuilder = new ContactModelBuilder()
-
   it('should render correctly with all contact information', async () => {
-    const contact = contactBuilder.everything()
+    const contact = createContact()
     const { getByLabelText, getByText } = await render(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByLabelText('common:contacts.website')).toHaveTextContent('common:contacts.website')
@@ -21,7 +19,7 @@ describe('Contact', () => {
   })
 
   it('should render correctly without website', async () => {
-    const contact = contactBuilder.noWebsite()
+    const contact = createContact({ website: null })
     const { getByText, getByLabelText, queryByLabelText } = await render(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(queryByLabelText('common:contacts.website')).toBeNull()
@@ -31,7 +29,7 @@ describe('Contact', () => {
   })
 
   it('should render correctly without phone number', async () => {
-    const contact = contactBuilder.noPhoneNumber()
+    const contact = createContact({ phoneNumber: null })
     const { getByText, getByLabelText, queryByLabelText } = await render(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByLabelText('common:contacts.website')).toHaveTextContent('common:contacts.website')
@@ -41,7 +39,7 @@ describe('Contact', () => {
   })
 
   it('should render correctly without email', async () => {
-    const contact = contactBuilder.noEmail()
+    const contact = createContact({ email: null })
     const { getByText, getByLabelText, queryByLabelText } = await render(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByLabelText('common:contacts.website')).toHaveTextContent('common:contacts.website')
@@ -51,7 +49,7 @@ describe('Contact', () => {
   })
 
   it('should render correctly without mobile phone number', async () => {
-    const contact = contactBuilder.noMobileNumber()
+    const contact = createContact({ mobileNumber: null })
     const { getByText, getByLabelText, queryByLabelText } = await render(<Contact contact={contact} />)
     expect(getByText(contact.headline!)).toBeTruthy()
     expect(getByLabelText('common:contacts.website')).toHaveTextContent('common:contacts.website')

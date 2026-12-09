@@ -1,9 +1,18 @@
 import { DateTime } from 'luxon'
 
-import CategoriesMapModelBuilder from 'shared/api/endpoints/testing/CategoriesMapModelBuilder'
-import EventModelBuilder from 'shared/api/endpoints/testing/EventModelBuilder'
-import PlaceModelBuilder from 'shared/api/endpoints/testing/PlaceModelBuilder'
-import RegionModelBuilder from 'shared/api/endpoints/testing/RegionModelBuilder'
+import { CategoriesMapModel } from 'shared/api'
+import {
+  createCategory,
+  createContact,
+  createEvent,
+  createOffer,
+  createOpeningHours,
+  createOrganization,
+  createPlace,
+  createPlaceCategory,
+  createRegion,
+  createRootCategory,
+} from 'shared/testing'
 
 import BlobUtil from '../../__mocks__/react-native-blob-util'
 import DatabaseContext from '../../models/DatabaseContext'
@@ -29,11 +38,46 @@ describe('DefaultDataContainer', () => {
 
   const region = 'augsburg'
   const language = 'de'
-  const testPlaces = new PlaceModelBuilder(2).build()
-  const testRegions = new RegionModelBuilder(2).build()
-  const testCategoriesMap = new CategoriesMapModelBuilder(region, language).build()
-  const anotherTestCategoriesMap = new CategoriesMapModelBuilder(region, language, 1, 1).build()
-  const testEvents = new EventModelBuilder('seed', 2, region, language).build()
+  const testPlaces = [
+    createPlace({
+      id: 1,
+      openingHours: [createOpeningHours({ openAllDay: true })],
+      contacts: [createContact()],
+      organization: createOrganization(),
+      barrierFree: true,
+    }),
+    createPlace({
+      id: 2,
+      category: createPlaceCategory({ id: 6, name: 'Dienstleistung' }),
+      openingHours: [createOpeningHours({ appointmentOnly: true })],
+      appointmentUrl: 'https://example.com/appointment',
+      barrierFree: false,
+    }),
+  ]
+  const testRegions = [
+    createRegion({ code: 'augsburg', prefix: 'Stadt', eventsEnabled: true }),
+    createRegion({ code: 'oldtown', live: false, chatPrivacyPolicyUrl: 'https://example.com/privacy' }),
+  ]
+  const rootCategory = createRootCategory({ path: `/${region}/${language}` })
+  const testCategoriesMap = new CategoriesMapModel([
+    rootCategory,
+    createCategory({
+      id: 1,
+      parentPath: rootCategory.path,
+      organization: createOrganization(),
+      embeddedOffers: [createOffer()],
+    }),
+    createCategory({ id: 2, parentPath: rootCategory.path }),
+  ])
+  const anotherRootCategory = createRootCategory({ path: `/${region}/en` })
+  const anotherTestCategoriesMap = new CategoriesMapModel([
+    anotherRootCategory,
+    createCategory({ id: 3, parentPath: anotherRootCategory.path }),
+  ])
+  const testEvents = [
+    createEvent({ id: 1, thumbnail: 'https://cms.integreat-app.de/thumbnails/event_1.png' }),
+    createEvent({ id: 2, meetingUrl: 'https://example.com/meeting' }),
+  ]
 
   describe('isCached', () => {
     it('should return true if CacheType places is stored', async () => {

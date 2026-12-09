@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/dom'
 import React from 'react'
 
-import { CategoriesMapModelBuilder } from 'shared/api'
+import { createCategory } from 'shared/testing'
 
 import { TtsContext } from '../../contexts/TtsContext'
 import { mockDimensions } from '../../hooks/__mocks__/useDimensions'
@@ -14,7 +14,7 @@ jest.mock('../../hooks/useDimensions')
 
 describe('RegionContentMenu', () => {
   const { mocked } = jest
-  const category = new CategoriesMapModelBuilder('augsburg', 'de').build().toArray()[3]!
+  const category = createCategory()
   const showTtsPlayer = jest.fn()
   const defaultTtsContext = {
     setSentences: () => undefined,
@@ -41,7 +41,7 @@ describe('RegionContentMenu', () => {
 
     expect(getByText('categories:pdf.create').closest('a')).toHaveAttribute(
       'href',
-      'https://cms-test.integreat-app.de/augsburg/de/wp-json/ig-mpdf/v1/pdf?url=%2Faugsburg%2Fde%2Fcategory_0%2Fcategory_1',
+      `https://cms-test.integreat-app.de/augsburg/de/wp-json/ig-mpdf/v1/pdf?url=${encodeURIComponent(category.path)}`,
     )
     expect(getByText('feedback:title')).toBeTruthy()
     expect(getByText('tts:title')).toBeTruthy()

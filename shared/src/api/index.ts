@@ -14,7 +14,6 @@ export { default as mapAvailableLanguages } from './mapping/mapAvailableLanguage
 export type { ChatMessagesReturn } from './mapping/mapChatMessages.ts'
 export * from './types.ts'
 export * from './constants/index.ts'
-export * from './endpoints/testing/index.ts'
 export { type ErrorCode, ErrorCodes, fromError } from './ErrorCodes.ts'
 export { setUserAgent, request } from './request.ts'
 export { isRateLimitError, rateLimitRetryOptions, useRateLimitRetryWindow } from './rateLimit.ts'

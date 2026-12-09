@@ -2,13 +2,8 @@ import { fireEvent, waitFor } from '@testing-library/react'
 import React from 'react'
 
 import { pathnameFromRouteInformation, SEARCH_ROUTE } from 'shared'
-import {
-  CategoriesMapModelBuilder,
-  RegionModelBuilder,
-  EventModelBuilder,
-  ExtendedDocumentModel,
-  PlaceModelBuilder,
-} from 'shared/api'
+import { ExtendedDocumentModel } from 'shared/api'
+import { createCategory, createEvent, createPlace, createRegion } from 'shared/testing'
 
 import useLoadSearchDocuments from '../../hooks/useLoadSearchDocuments'
 import { renderRoute } from '../../testing/render'
@@ -31,22 +26,20 @@ jest.mock('../../hooks/useLoadSearchDocuments')
 
 describe('SearchPage', () => {
   const { mocked } = jest
-  const regions = new RegionModelBuilder(2).build()
-  const regionModel = regions[0]!
+  const regionModel = createRegion()
   const regionCode = 'augsburg'
   const languageCode = 'en'
 
-  const categoriesMap = new CategoriesMapModelBuilder(regionCode, languageCode).build()
-  const categoryModels = categoriesMap.toArray()
-  const category1 = categoryModels[1]!
+  const categoryModels = [1, 2, 3].map(id => createCategory({ id, parentPath: `/${regionCode}/${languageCode}` }))
+  const category1 = categoryModels[0]!
 
-  const eventModels = new EventModelBuilder('testseed', 1, regionCode, languageCode).build()
+  const eventModels = [createEvent()]
   const event0 = eventModels[0]!
 
-  const placeModels = new PlaceModelBuilder(3).build()
+  const placeModels = [1, 2, 3].map(id => createPlace({ id }))
   const place0 = placeModels[0]!
 
-  const searchDocuments = [...categoryModels.filter(category => !category.isRoot()), ...eventModels, ...placeModels]
+  const searchDocuments = [...categoryModels, ...eventModels, ...placeModels]
 
   const hookReturn = {
     data: searchDocuments,

@@ -2,6 +2,7 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { ChatMessageModel } from 'shared/api'
+import { createChatMessage } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import ChatConversation from '../ChatConversation'
@@ -18,14 +19,13 @@ const render = (messages: ChatMessageModel[], isTyping: boolean) =>
 
 describe('ChatConversation', () => {
   const testMessages: ChatMessageModel[] = [
-    new ChatMessageModel({
+    createChatMessage({
       id: 1,
       content: 'Informationen zu Ihrer Frage finden Sie auf folgenden Seiten:',
       created: DateTime.fromISO('2026-03-10T10:28:00.316Z'),
       userIsAuthor: true,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 2,
       content:
         'Willkommen in der Integreat Chat Testumgebung auf Deutsch. Unser Team antwortet werktags, während unser Chatbot zusammenfassende Antworten aus verlinkten Artikeln liefert, die Sie zur Überprüfung wichtiger Informationen lesen sollten.',
@@ -33,66 +33,60 @@ describe('ChatConversation', () => {
       userIsAuthor: false,
       automaticAnswer: true,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 3,
       content:
         '<b>Meine Frage lautet</b>, warum bei Integreat eigentlich alles gelb ist. <a rel="noopener" class="link-external" target="_blank" href="https://www.google.com" >Weitere Infos</a>',
       created: DateTime.fromISO('2026-03-10T10:28:02.316Z'),
       userIsAuthor: false,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 4,
       content: 'Wie kann ich mein Deutsch verbessern?',
       created: DateTime.fromISO('2026-03-10T10:28:03.316Z'),
       userIsAuthor: true,
-      automaticAnswer: false,
     }),
   ]
   const testMessages2: ChatMessageModel[] = [
-    new ChatMessageModel({
+    createChatMessage({
       id: 1,
       content: 'Consultant Message 1',
       created: DateTime.fromISO('2026-03-10T10:28:04.316Z'),
       userIsAuthor: false,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 2,
       content: 'Bot Message 1',
       created: DateTime.fromISO('2026-03-10T10:28:05.316Z'),
       userIsAuthor: false,
       automaticAnswer: true,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 3,
       content: 'User Message 1',
       created: DateTime.fromISO('2026-03-10T10:28:06.316Z'),
       userIsAuthor: true,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 4,
       content: 'Consultant Message 2',
       created: DateTime.fromISO('2026-03-10T10:28:07.316Z'),
       userIsAuthor: false,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 5,
       content: 'Consultant Message 3',
       created: DateTime.fromISO('2026-03-10T10:28:08.316Z'),
       userIsAuthor: false,
-      automaticAnswer: false,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 6,
       content: 'Bot Message 2',
       created: DateTime.fromISO('2026-03-10T10:28:09.316Z'),
       userIsAuthor: false,
       automaticAnswer: true,
     }),
-    new ChatMessageModel({
+    createChatMessage({
       id: 7,
       content: 'Bot Message 3',
       created: DateTime.fromISO('2026-03-10T10:28:10.316Z'),
@@ -115,7 +109,7 @@ describe('ChatConversation', () => {
   })
 
   it('should hide typing indicator if isTyping changes to false', () => {
-    const botMessage = new ChatMessageModel({
+    const botMessage = createChatMessage({
       id: 20,
       content: 'Bot Message',
       created: DateTime.fromISO('2026-03-10T10:28:00.316Z'),

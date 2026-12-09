@@ -3,7 +3,7 @@ import { fireEvent, waitFor } from '@testing-library/react-native'
 import React from 'react'
 import { Text } from 'react-native'
 
-import { PlaceModelBuilder } from 'shared/api'
+import { createContact, createLocation, createOrganization, createPlace } from 'shared/testing'
 
 import useSnackbar from '../../hooks/useSnackbar'
 import renderWithTheme from '../../testing/render'
@@ -27,7 +27,25 @@ describe('PlaceDetails', () => {
   const { mocked } = jest
   mocked(useSnackbar).mockImplementation(() => showSnackbar)
 
-  const places = new PlaceModelBuilder(3).build()
+  const places = [
+    createPlace({
+      id: 1,
+      title: 'Test Title',
+      location: createLocation({
+        name: 'Test Title',
+        address: 'Test Address 1',
+        postcode: '12345',
+        town: 'Test Town',
+        latitude: 30,
+        longitude: 30,
+      }),
+      contacts: [createContact()],
+      organization: createOrganization({ name: 'Tür an Tür' }),
+      barrierFree: true,
+    }),
+    createPlace({ id: 2, contacts: [], barrierFree: false }),
+    createPlace({ id: 3, barrierFree: null }),
+  ]
   const language = 'de'
   const distance = 3.1
 

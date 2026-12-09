@@ -1,7 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
-import { LanguageModelBuilder } from 'shared/api'
+import { createLanguage } from 'shared/testing'
 
 import TestingAppContext from '../../testing/TestingAppContext'
 import render from '../../testing/render'
@@ -19,7 +19,11 @@ describe('LanguageNotAvailablePage', () => {
     jest.clearAllMocks()
   })
 
-  const languages = new LanguageModelBuilder(3).build()
+  const languages = [
+    createLanguage({ code: 'en', name: 'English' }),
+    createLanguage({ code: 'de', name: 'Deutsch' }),
+    createLanguage({ code: 'ar', name: 'العربية' }),
+  ]
   const changeLanguageCode = jest.fn()
 
   const renderLanguageNotAvailablePage = () =>

@@ -2,7 +2,7 @@ import { fireEvent, waitFor } from '@testing-library/react-native'
 import React from 'react'
 
 import { PLACES_ROUTE, PlacesRouteType } from 'shared'
-import { RegionModelBuilder, LanguageModelBuilder, PlaceModelBuilder } from 'shared/api'
+import { createPlace, createRegion } from 'shared/testing'
 
 import useHeader from '../../hooks/useHeader'
 import useLoadRegionContent from '../../hooks/useLoadRegionContent'
@@ -33,9 +33,16 @@ jest.mock('../Places', () => {
   )
 })
 
-const places = new PlaceModelBuilder(3).build()
-const region = new RegionModelBuilder(1).build()[0]!
-const languages = new LanguageModelBuilder(2).build()
+const places = [
+  createPlace({
+    id: 1,
+    path: '/augsburg/de/places/test',
+    availableLanguages: { en: '/augsburg/en/places/test-translated' },
+  }),
+  createPlace({ id: 2 }),
+]
+const region = createRegion({ placesEnabled: true })
+const { languages } = region
 
 const data = {
   places,

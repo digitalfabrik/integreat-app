@@ -3,7 +3,7 @@ import { DateTime } from 'luxon'
 import React from 'react'
 import { MemoryRouter } from 'react-router'
 
-import { EventModelBuilder } from 'shared/api'
+import { createEvent } from 'shared/testing'
 
 import useDateFilter from '../useDateFilter'
 
@@ -11,7 +11,7 @@ const createWrapper =
   (entry = '/') =>
   ({ children }: { children: React.ReactNode }) => <MemoryRouter initialEntries={[entry]}>{children}</MemoryRouter>
 
-const events = new EventModelBuilder('seed', 5, 'augsburg', 'de').build()
+const events = [1, 2, 3, 4, 5].map(id => createEvent({ id }))
 
 describe('useDateFilter', () => {
   it('should read dates from query params', () => {

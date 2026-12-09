@@ -2,7 +2,7 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { MAX_DAYS_NEW } from 'shared'
-import { EventModelBuilder } from 'shared/api'
+import { createEvent } from 'shared/testing'
 
 import { EVENTS_VISITED_IDS_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import { renderWithRouterAndTheme } from '../../testing/render'
@@ -14,10 +14,8 @@ describe('EventDetail', () => {
   const language = 'de'
   const regionCode = 'augsburg'
 
-  const createEvent = (publishedDaysAgo: number) =>
-    Object.assign(new EventModelBuilder('seed', 1, regionCode, language).build()[0]!, {
-      _publishedAt: DateTime.now().minus({ days: publishedDaysAgo }),
-    })
+  const createEventPublishedDaysAgo = (publishedDaysAgo: number) =>
+    createEvent({ publishedAt: DateTime.now().minus({ days: publishedDaysAgo }) })
 
   const getStoredVisitedIds = () => JSON.parse(localStorage.getItem(EVENTS_VISITED_IDS_STORAGE_KEY) ?? '{}')
 
@@ -26,7 +24,7 @@ describe('EventDetail', () => {
   })
 
   it('should show title and chip for new event on first visit', () => {
-    const event = createEvent(MAX_DAYS_NEW - 1)
+    const event = createEventPublishedDaysAgo(MAX_DAYS_NEW - 1)
 
     const { getByRole, getByText } = renderWithRouterAndTheme(
       <EventDetail event={event} languageCode={language} regionCode={regionCode} />,
@@ -37,7 +35,7 @@ describe('EventDetail', () => {
   })
 
   it('should mark event as visited', () => {
-    const event = createEvent(MAX_DAYS_NEW - 1)
+    const event = createEventPublishedDaysAgo(MAX_DAYS_NEW - 1)
 
     renderWithRouterAndTheme(<EventDetail event={event} languageCode={language} regionCode={regionCode} />)
 
@@ -45,7 +43,7 @@ describe('EventDetail', () => {
   })
 
   it('should keep visited events of other regions', () => {
-    const event = createEvent(MAX_DAYS_NEW - 1)
+    const event = createEventPublishedDaysAgo(MAX_DAYS_NEW - 1)
     const otherRegionVisitedIds = { muenchen: { 42: DateTime.now().toISO() } }
     localStorage.setItem(EVENTS_VISITED_IDS_STORAGE_KEY, JSON.stringify(otherRegionVisitedIds))
 
@@ -58,7 +56,7 @@ describe('EventDetail', () => {
   })
 
   it('should not show chip for new event which was already visited', () => {
-    const event = createEvent(MAX_DAYS_NEW - 1)
+    const event = createEventPublishedDaysAgo(MAX_DAYS_NEW - 1)
     localStorage.setItem(
       EVENTS_VISITED_IDS_STORAGE_KEY,
       JSON.stringify({ [regionCode]: { [event.id]: DateTime.now().minus({ days: 1 }).toISO() } }),
@@ -72,7 +70,7 @@ describe('EventDetail', () => {
   })
 
   it('should not show chip for old event', () => {
-    const event = createEvent(MAX_DAYS_NEW + 1)
+    const event = createEventPublishedDaysAgo(MAX_DAYS_NEW + 1)
 
     const { queryByText } = renderWithRouterAndTheme(
       <EventDetail event={event} languageCode={language} regionCode={regionCode} />,

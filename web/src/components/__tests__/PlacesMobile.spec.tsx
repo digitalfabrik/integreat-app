@@ -1,7 +1,8 @@
 import React from 'react'
 
 import { LocationType, MapViewViewport, prepareMapFeatures } from 'shared'
-import { PlaceModel, PlaceModelBuilder } from 'shared/api'
+import { PlaceModel } from 'shared/api'
+import { createLocation, createPlace, createPlaceCategory } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import PlacesMobile from '../PlacesMobile'
@@ -12,7 +13,16 @@ jest.mock('../MapView', () => ({
 }))
 
 describe('PlacesMobile', () => {
-  const places = new PlaceModelBuilder(3).build()
+  const places = [
+    createPlace({ id: 1, location: createLocation({ id: 1, latitude: 30, longitude: 30 }) }),
+    createPlace({
+      id: 2,
+      content: 'Content of place 2',
+      category: createPlaceCategory({ id: 6, name: 'Dienstleistung', iconName: 'service' }),
+      location: createLocation({ id: 2, address: 'Address of place 2', latitude: 15, longitude: 15 }),
+    }),
+    createPlace({ id: 3, location: createLocation({ id: 3, latitude: 30, longitude: 30 }) }),
+  ]
   const placeCategories = places.map(it => it.category)
   const userLocation = [10.994217, 48.415402] as LocationType
   const mapFeatures = prepareMapFeatures(places)

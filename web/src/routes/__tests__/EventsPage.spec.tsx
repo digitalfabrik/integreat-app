@@ -2,7 +2,7 @@ import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
 import { EVENTS_ROUTE, pathnameFromRouteInformation } from 'shared'
-import { EventModelBuilder, RegionModelBuilder } from 'shared/api'
+import { createEvent, createLanguage, createRegion } from 'shared/testing'
 
 import {
   mockUseQueryFromEndpointWithData,
@@ -23,10 +23,23 @@ describe('EventsPage', () => {
     jest.clearAllMocks()
   })
 
-  const region = new RegionModelBuilder(1).build()[0]!
   const languageCode = 'de'
   const arabicName = 'اَللُّغَةُ اَلْعَرَبِيَّة'
-  const events = new EventModelBuilder('seed', 2, region.code, languageCode).build()
+  const region = createRegion({
+    eventsEnabled: true,
+    languages: [
+      createLanguage({ code: 'en', name: 'English' }),
+      createLanguage({ code: 'de', name: 'Deutsch' }),
+      createLanguage({ code: 'ar', name: arabicName }),
+      createLanguage({ code: 'es', name: 'Español' }),
+    ],
+  })
+  const events = [1, 2].map(id =>
+    createEvent({
+      id,
+      availableLanguages: { en: `/augsburg/en/events/event-${id}`, ar: `/augsburg/ar/events/event-${id}` },
+    }),
+  )
   const eventsPathname = pathnameFromRouteInformation({ route: EVENTS_ROUTE, regionCode: region.code, languageCode })
   const routePattern = `/:regionCode/:languageCode/${RoutePatterns[EVENTS_ROUTE]}`
   const detailRoutePattern = `${routePattern}/:eventId`

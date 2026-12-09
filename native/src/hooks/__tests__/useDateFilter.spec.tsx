@@ -2,7 +2,7 @@ import { useNavigation, useRoute } from '@react-navigation/native'
 import { renderHook, act } from '@testing-library/react-native'
 import { DateTime } from 'luxon'
 
-import { EventModelBuilder } from 'shared/api'
+import { createEvent } from 'shared/testing'
 
 import createNavigationPropMock from '../../testing/createNavigationPropMock'
 import useDateFilter from '../useDateFilter'
@@ -11,7 +11,7 @@ jest.mock('@react-navigation/native')
 
 describe('useDateFilter', () => {
   const { mocked } = jest
-  const events = new EventModelBuilder('seed', 5, 'augsburg', 'de').build()
+  const events = [createEvent({ id: 1 }), createEvent({ id: 2 })]
 
   const setupUseDateFilter = async () => {
     let params: { startDate?: DateTime; endDate?: DateTime } = {}

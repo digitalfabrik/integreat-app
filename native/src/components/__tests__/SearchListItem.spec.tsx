@@ -2,7 +2,7 @@ import React from 'react'
 import type { TestInstance } from 'test-renderer'
 
 import { NewsRouteType, parseHTML } from 'shared'
-import { CategoriesMapModelBuilder, RegionModelBuilder, LanguageModelBuilder } from 'shared/api'
+import { createCategory } from 'shared/testing'
 
 import useNavigate from '../../hooks/useNavigate'
 import createNavigationScreenPropMock from '../../testing/createNavigationPropMock'
@@ -17,11 +17,11 @@ jest.mock('../CategoryListItem', () => ({
 jest.mock('../../hooks/useNavigate')
 
 describe('SearchListItem', () => {
-  const regionModel = new RegionModelBuilder(1).build()[0]!
-  const language = new LanguageModelBuilder(1).build()[0]!
-  const { categories: categoriesMapModel } = new CategoriesMapModelBuilder(regionModel.code, language.code).buildAll()
-  const categories = categoriesMapModel.toArray()
-  const category = categories[1]!
+  const languageCode = 'de'
+  const category = createCategory({
+    title: 'Category with id 0',
+    content: '<h1>Page of Category 0</h1> <p>This is a sample page</p>',
+  })
   const contentWithoutHtml = parseHTML(category.content)
 
   beforeEach(() => {
@@ -41,7 +41,7 @@ describe('SearchListItem', () => {
       <SearchListItem
         contentWithoutHtml={contentWithoutHtml}
         query={query}
-        language={language.code}
+        language={languageCode}
         title={category.title}
         path={category.path}
       />,

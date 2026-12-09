@@ -75,6 +75,7 @@ Per-brand translation overrides live under `translations/src/override-translatio
 - Native test utilities in `native/src/testing/`: `renderWithTheme`/`renderWithNavigator` (`render.tsx`), `wrapWithTheme`, `createNavigationPropMock`, `TestingAppContext`.
 - **Web**: mock API calls with helpers from `web/src/testing/mockUseQueryFromEndpoint.ts` (`mockUseQueryFromEndpointWithData`, `mockUseQueryFromEndpointOnceWithData`, `mockUseQueryFromEndpointWithError`, `mockUseQueryFromEndpointLoading`). Add `jest.mock('<relative-path>/useQueryFromEndpoint')` at the top of each test file.
 - **Native / shared**: mock API calls with `mockUseLoadFromEndpointWithData` from `shared/api/endpoints/testing/mockUseLoadFromEndpoint`.
+- **Test data**: create models with the factories from `shared/testing` (`createRegion`, `createEvent`, `createCategory`, …) and pass only the fields the test depends on, e.g. `createRegion({ chatEnabled: true })`. Never overwrite private model fields (`Object.assign(model, { _field })`). Build category trees explicitly, e.g. `new CategoriesMapModel([root, createCategory({ parentPath: root.path })])` with `createRootCategory`. Model and mapping specs may construct models directly, since the full construction is what they test.
 - Test files live in `__tests__/` subdirectories next to the code they test, named `*.spec.tsx` (`*.spec.ts` without JSX).
 - Use JSX instead of createElement
 - Create unit tests, i.e. don't recreate behavior and use mocks instead

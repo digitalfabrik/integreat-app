@@ -3,14 +3,8 @@ import { DateTime } from 'luxon'
 import React from 'react'
 
 import { MAX_DAYS_NEW, NEWS_ROUTE, pathnameFromRouteInformation } from 'shared'
-import {
-  AMAL_NEWS_SOURCE,
-  LOCAL_NEWS_SOURCE,
-  NewsModel,
-  NewsSource,
-  RegionModelBuilder,
-  TU_NEWS_SOURCE,
-} from 'shared/api'
+import { AMAL_NEWS_SOURCE, LOCAL_NEWS_SOURCE, NewsSource, TU_NEWS_SOURCE } from 'shared/api'
+import { createLanguage, createNews, createRegion } from 'shared/testing'
 
 import { NEWS_VISITED_IDS_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import {
@@ -29,19 +23,25 @@ describe('NewsDetailPage', () => {
     jest.clearAllMocks()
   })
 
-  const region = new RegionModelBuilder(1).build()[0]!
   const languageCode = 'de'
   const newsId = 'local-217'
   const arabicName = 'اَللُّغَةُ اَلْعَرَبِيَّة'
+  const region = createRegion({
+    languages: [
+      createLanguage({ code: 'en', name: 'English' }),
+      createLanguage({ code: 'de', name: 'Deutsch' }),
+      createLanguage({ code: 'ar', name: arabicName }),
+    ],
+  })
 
-  const buildNews = (source: NewsSource) =>
-    new NewsModel({
+  const buildNews = (source: NewsSource, publishedAt = DateTime.fromISO('2023-01-01T00:00:00.000Z')) =>
+    createNews({
       id: newsId,
       title: 'News title',
       content: '<p>News body https://example.com</p>',
       source,
       lastUpdate: DateTime.fromISO('2023-03-20T17:50:00.000Z'),
-      publishedAt: DateTime.fromISO('2023-01-01T00:00:00.000Z'),
+      publishedAt,
       availableLanguages: { de: newsId, en: 'local-42' },
       externalUrl: 'https://external.example.com',
     })
@@ -139,9 +139,7 @@ describe('NewsDetailPage', () => {
   })
 
   describe('new chip', () => {
-    const newNews = Object.assign(buildNews(LOCAL_NEWS_SOURCE), {
-      _publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }),
-    })
+    const newNews = buildNews(LOCAL_NEWS_SOURCE, DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }))
     const getStoredVisitedIds = () => JSON.parse(localStorage.getItem(NEWS_VISITED_IDS_STORAGE_KEY) ?? '{}')
 
     beforeEach(() => {

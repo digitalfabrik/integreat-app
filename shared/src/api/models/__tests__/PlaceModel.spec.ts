@@ -1,7 +1,12 @@
-import { PlaceModelBuilder } from '../../endpoints/testing/index.ts'
+import { createLocation, createOpeningHours, createPlace } from '../../../testing/index.ts'
 
 describe('PlaceModel', () => {
-  const place = new PlaceModelBuilder(1).build()
+  const place = createPlace({
+    path: '/augsburg/de/places/test',
+    title: 'Test Title',
+    location: createLocation({ id: 0 }),
+    openingHours: [createOpeningHours({ openAllDay: true })],
+  })
 
   const expectedGeoJsonPlace = {
     id: 0,
@@ -20,10 +25,10 @@ describe('PlaceModel', () => {
   ]
 
   it('should return geo location', () => {
-    expect(place[0]!.getFeature()).toEqual(expectedGeoJsonPlace)
+    expect(place.getFeature()).toEqual(expectedGeoJsonPlace)
   })
 
   it('should return openingHours', () => {
-    expect(place[0]!.openingHours).toEqual(expectedOpeningHoursJson)
+    expect(place.openingHours).toEqual(expectedOpeningHoursJson)
   })
 })

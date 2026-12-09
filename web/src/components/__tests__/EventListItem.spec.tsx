@@ -3,8 +3,7 @@ import React from 'react'
 import { rrulestr } from 'rrule'
 
 import { getExcerpt, MAX_DAYS_NEW } from 'shared'
-import { DateModel, EventModelBuilder } from 'shared/api'
-import { mockT } from 'shared/testing'
+import { createDate, createEvent, mockT } from 'shared/testing'
 
 import { EventThumbnailPlaceholder1, EventThumbnailPlaceholder2, EventThumbnailPlaceholder3 } from '../../assets'
 import { EXCERPT_MAX_CHARS } from '../../constants'
@@ -16,7 +15,7 @@ jest.useFakeTimers({ now: new Date('2023-10-02T05:23:57.443+02:00') })
 describe('EventListItem', () => {
   const language = 'de'
 
-  const event = new EventModelBuilder('seed', 1, 'augsburg', language).build()[0]!
+  const event = createEvent({ thumbnail: 'https://example.com/event-thumbnail.png' })
   const excerpt = getExcerpt(event.excerpt, { maxChars: EXCERPT_MAX_CHARS })
 
   it('should show event list item with specific thumbnail', () => {
@@ -33,7 +32,7 @@ describe('EventListItem', () => {
   })
 
   it('should show event list item with placeholder thumbnail', () => {
-    const eventWithoutThumbnail = Object.assign(event, { _thumbnail: undefined })
+    const eventWithoutThumbnail = createEvent({ thumbnail: null })
 
     const { getByText, getByRole } = renderWithRouterAndTheme(
       <EventListItem event={eventWithoutThumbnail} languageCode={language} regionCode='augsburg' />,
@@ -52,19 +51,17 @@ describe('EventListItem', () => {
   })
 
   describe('date icon', () => {
-    const createEvent = (rrule?: string) =>
-      Object.assign(event, {
-        _date: new DateModel({
+    const createEventWithDate = (rrule?: string) =>
+      createEvent({
+        date: createDate({
           startDate: DateTime.fromISO('2023-10-09T07:00:00.000+02:00'),
           endDate: DateTime.fromISO('2023-10-10T09:00:00.000+02:00'),
-          allDay: false,
           recurrenceRule: rrule ? rrulestr(rrule) : null,
-          onlyWeekdays: false,
         }),
       })
 
     it('should show no icon for for one time event', () => {
-      const event = createEvent()
+      const event = createEventWithDate()
 
       const { queryByLabelText } = renderWithRouterAndTheme(
         <EventListItem event={event} languageCode={language} regionCode='augsburg' />,
@@ -74,7 +71,7 @@ describe('EventListItem', () => {
     })
 
     it('should show icon if recurring event', () => {
-      const event = createEvent('DTSTART:20230414T050000\nRRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20231029T050000')
+      const event = createEventWithDate('DTSTART:20230414T050000\nRRULE:FREQ=WEEKLY;BYDAY=MO;UNTIL=20231029T050000')
 
       const { queryByLabelText } = renderWithRouterAndTheme(
         <EventListItem event={event} languageCode={language} regionCode='augsburg' />,
@@ -85,9 +82,7 @@ describe('EventListItem', () => {
   })
 
   describe('new chip', () => {
-    const newEvent = Object.assign(new EventModelBuilder('seed', 1, 'augsburg', language).build()[0]!, {
-      _publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }),
-    })
+    const newEvent = createEvent({ publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW - 1 }) })
 
     beforeEach(() => {
       localStorage.clear()
@@ -128,9 +123,7 @@ describe('EventListItem', () => {
     })
 
     it('should not show chip for old event', () => {
-      const oldEvent = Object.assign(new EventModelBuilder('seed', 1, 'augsburg', language).build()[0]!, {
-        _publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW + 1 }),
-      })
+      const oldEvent = createEvent({ publishedAt: DateTime.now().minus({ days: MAX_DAYS_NEW + 1 }) })
 
       const { queryByText } = renderWithRouterAndTheme(
         <EventListItem event={oldEvent} languageCode={language} regionCode='augsburg' />,

@@ -1,59 +1,43 @@
 import { renderHook, waitFor } from '@testing-library/react'
-import { DateTime } from 'luxon'
 
-import ExtendedDocumentModel from '../../api/models/ExtendedDocumentModel.ts'
+import { createExtendedDocument } from '../../testing/index.ts'
 import useMultiLanguageSearch, { useSearch } from '../useSearch.ts'
 
 describe('useSearch', () => {
   const documents = [
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 1,
       path: '/testumgebung/de/arbeit',
       title: 'Arbeit',
       content: 'Arbeit',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/work' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 2,
       path: '/testumgebung/de/willkommen',
       title: 'Willkommen',
       content: 'Willkommen in der Testumgebung',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/welcome' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 3,
       path: '/testumgebung/de/willkommen/willkommen-in-deutschland',
       title: 'Willkommen in Deutschland',
       content: 'Mein Text über Deutschland',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/welcome/welcome-to-germany' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 4,
       path: '/testumgebung/de/willkommen/arrival',
       title: 'Ankommen',
       content: 'Herzlich Willkommen!',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/welcome/welcome-to-germany' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 5,
       path: '/testumgebung/de/bildung/grundschule',
       title: 'Grundschule',
       content: 'Grundschule',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/education/primary-school' },
     }),
   ]
@@ -102,67 +86,49 @@ describe('useSearch', () => {
 
 describe('useMultiLanguageSearch', () => {
   const userLanguageDocuments = [
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 1,
       path: '/testumgebung/en/work',
       title: 'Work',
       content: 'Work content',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { de: '/testumgebung/de/arbeit' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 2,
       path: '/testumgebung/en/welcome',
       title: 'Welcome',
       content: 'Welcome to the test environment',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { de: '/testumgebung/de/willkommen' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 3,
       path: '/testumgebung/en/education',
       title: 'Education',
       content: 'Education content',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { de: '/testumgebung/de/bildung' },
     }),
   ]
 
   const sourceLanguageDocuments = [
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 1,
       path: '/testumgebung/de/arbeit',
       title: 'Arbeit',
       content: 'Arbeit Inhalt',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/work' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 2,
       path: '/testumgebung/de/willkommen',
       title: 'Willkommen',
       content: 'Willkommen im Testumgebung',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: { en: '/testumgebung/en/welcome' },
     }),
-    new ExtendedDocumentModel({
+    createExtendedDocument({
       id: 3,
       path: '/testumgebung/de/nur-deutsch',
       title: 'Nur Deutsch',
       content: 'Nur auf Deutsch verfügbar',
-      lastUpdate: DateTime.now(),
-      publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-      thumbnail: null,
       availableLanguages: {},
     }),
   ]
@@ -224,26 +190,20 @@ describe('useMultiLanguageSearch', () => {
   it('should not return duplicates when content appears in both user language and source language results', async () => {
     // "work" matches both English "Work" doc and maps German "Arbeit" → English "Work"
     const overlappingUserDocs = [
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 1,
         path: '/testumgebung/en/work',
         title: 'Work',
         content: 'Work content',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-        thumbnail: null,
         availableLanguages: { de: '/testumgebung/de/arbeit' },
       }),
     ]
     const overlappingSourceDocs = [
-      new ExtendedDocumentModel({
+      createExtendedDocument({
         id: 2,
         path: '/testumgebung/de/arbeit',
         title: 'Arbeit',
         content: 'Work Arbeit',
-        lastUpdate: DateTime.now(),
-        publishedAt: DateTime.fromISO('2016-01-07 10:36:24'),
-        thumbnail: null,
         availableLanguages: { en: '/testumgebung/en/work' },
       }),
     ]

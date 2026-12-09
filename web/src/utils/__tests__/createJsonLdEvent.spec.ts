@@ -1,65 +1,31 @@
 import { DateTime } from 'luxon'
 
-import { DateModel, EventModel, FeaturedImageModel, LocationModel } from 'shared/api'
+import { createDate, createEvent, createFeaturedImage, createLocationWithoutCoordinates } from 'shared/testing'
 
 import createJsonLdEvent from '../createJsonLdEvent'
 
 describe('createJsonLdEvent', () => {
   it('should create correct json-ld', () => {
-    const dateModel = new DateModel({
-      startDate: DateTime.fromISO('2017-11-18T09:30:00.000Z'),
-      endDate: DateTime.fromISO('2017-11-19T09:30:00.000Z'),
-      allDay: false,
-      recurrenceRule: null,
-      onlyWeekdays: false,
-    })
-    const locationModel = new LocationModel({
-      id: 1,
-      name: 'Café Tür an Tür',
-      address: 'Wertachstr. 29',
-      town: 'Augsburg',
-      postcode: '86153',
-      country: 'DE',
-      latitude: null,
-      longitude: null,
-    })
-    const eventModel = new EventModel({
-      id: 1,
-      path: '/events/event0',
+    const eventModel = createEvent({
       title: 'Sample Event',
-      content: 'hi',
-      thumbnail: '/img/thm.jpg',
-      date: dateModel,
-      location: locationModel,
-      meetingUrl: 'meeting-url',
       excerpt: 'This is a sample event. Have fun sampling.',
-      availableLanguages: {},
-      lastUpdate: DateTime.fromISO('2017-11-18T09:30:00.000Z'),
-      publishedAt: DateTime.fromISO('2017-11-18T09:30:00.000Z'),
-      featuredImage: new FeaturedImageModel({
-        description: 'whoohoo',
-        thumbnail: {
-          url: '/thumbnail.jpg',
-          width: 10,
-          height: 10,
-        },
-        medium: {
-          url: '/medium.jpg',
-          width: 20,
-          height: 20,
-        },
-        large: {
-          url: '/medium.jpg',
-          width: 30,
-          height: 30,
-        },
-        full: {
-          url: '/full.jpg',
-          width: 40,
-          height: 40,
-        },
+      date: createDate({
+        startDate: DateTime.fromISO('2017-11-18T09:30:00.000Z'),
+        endDate: DateTime.fromISO('2017-11-19T09:30:00.000Z'),
       }),
-      placePath: '/testumgebung/de/places/testort/',
+      location: createLocationWithoutCoordinates({
+        name: 'Café Tür an Tür',
+        address: 'Wertachstr. 29',
+        town: 'Augsburg',
+        postcode: '86153',
+        country: 'DE',
+      }),
+      featuredImage: createFeaturedImage({
+        thumbnail: { url: '/thumbnail.jpg', width: 10, height: 10 },
+        medium: { url: '/medium.jpg', width: 20, height: 20 },
+        large: { url: '/medium.jpg', width: 30, height: 30 },
+        full: { url: '/full.jpg', width: 40, height: 40 },
+      }),
     })
     expect(createJsonLdEvent(eventModel)).toEqual({
       '@context': 'https://schema.org',

@@ -1,7 +1,8 @@
 import { fireEvent, waitFor } from '@testing-library/dom'
 import React from 'react'
 
-import { InvalidEmailError, OfferModel, submitMalteHelpForm } from 'shared/api'
+import { InvalidEmailError, submitMalteHelpForm } from 'shared/api'
+import { createOffer } from 'shared/testing'
 
 import { renderWithRouterAndTheme, renderWithTheme } from '../../testing/render'
 import MalteHelpForm from '../MalteHelpForm'
@@ -32,12 +33,7 @@ describe('MalteHelpForm', () => {
     jest.clearAllMocks()
   })
 
-  const offer = new OfferModel({
-    alias: 'help',
-    title: 'Hilfebutton',
-    path: 'https://zammad-malte.tuerantuer.org',
-    thumbnail: '',
-  })
+  const offer = createOffer({ alias: 'help', title: 'Hilfebutton', path: 'https://zammad-malte.tuerantuer.org' })
 
   const props = {
     regionCode: 'testumgebung',

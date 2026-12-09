@@ -46,3 +46,5 @@ export const parseMissingKeyHandler = (
     .map(([_, value]) => value)
   return parameters.length > 0 ? `${key} ${parameters.length === 1 ? parameters[0] : JSON.stringify(parameters)}` : key
 }
+
+export * from './factories.ts'

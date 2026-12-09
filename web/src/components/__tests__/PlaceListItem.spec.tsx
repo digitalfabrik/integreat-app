@@ -1,14 +1,14 @@
 import { fireEvent } from '@testing-library/react'
 import React from 'react'
 
-import { PlaceModelBuilder } from 'shared/api'
+import { createPlace } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import PlaceListItem from '../PlaceListItem'
 
 describe('PlaceListItem', () => {
   const onClick = jest.fn()
-  const place = new PlaceModelBuilder(1).build()[0]!
+  const place = createPlace()
 
   it('should render list item information', () => {
     const { getByText } = renderWithRouterAndTheme(<PlaceListItem onClick={onClick} place={place} distance={3.1} />)

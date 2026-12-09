@@ -1,19 +1,12 @@
 import React from 'react'
 
-import { SprungbrettJobModel } from 'shared/api'
+import { createSprungbrettJob } from 'shared/testing'
 
 import { renderWithRouterAndTheme } from '../../testing/render'
 import SprungbrettListItem from '../SprungbrettListItem'
 
 describe('SprungbrettListItem', () => {
-  const job = new SprungbrettJobModel({
-    id: 0,
-    title: 'WebDeveloper',
-    location: 'Augsburg',
-    isEmployment: true,
-    isApprenticeship: true,
-    url: 'http://awesome-jobs.domain',
-  })
+  const job = createSprungbrettJob({ title: 'WebDeveloper', url: 'http://awesome-jobs.domain' })
 
   it('should render a sprungbrett list item', () => {
     const { getByText } = renderWithRouterAndTheme(<SprungbrettListItem job={job} />)
