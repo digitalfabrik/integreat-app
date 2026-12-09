@@ -18,6 +18,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { ACCEPTED_FILE_EXTENSION_NAMES, bescheidCheckName, formatDate, UNSUPPORTED_BESCHEID_TYPE } from 'shared'
 import { BescheidCheckResultType } from 'shared/api'
 
+import BescheidCheckTranslation from './BescheidCheckTranslation'
 import RemoteContent from './RemoteContent'
 import StatusBox from './base/StatusBox'
 import StatusChip from './base/StatusChip'
@@ -56,6 +57,15 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
   const { classification, topic, actionRequired, deadline, explanation } = result
   const recognized = classification.type !== UNSUPPORTED_BESCHEID_TYPE
   const { t, i18n } = useTranslation()
+
+  const translation = (
+    <BescheidCheckTranslation
+      pages={result.pages}
+      pagesByFile={result.pagesByFile}
+      sourceLanguage={result.sourceLanguage}
+      targetLanguage={result.targetLanguage}
+    />
+  )
 
   const actions = (
     <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ gap: 2, justifyContent: 'flex-end', displayPrint: 'none' }}>
@@ -112,6 +122,7 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
           <Typography variant='body2'>{t($ => $.bescheidCheck.result.description)}</Typography>
         </ResultOverview>
         {explanation && <RemoteContent html={explanation.content} />}
+        {translation}
         <Alert severity='info'>
           <Trans ns='bescheidCheck' i18nKey={$ => $.bescheidCheck.disclaimer} values={{ name: bescheidCheckName }} />
         </Alert>
@@ -164,6 +175,7 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
           </Stepper>
         </Stack>
       )}
+      {translation}
       {actions}
     </Stack>
   )

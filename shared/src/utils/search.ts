@@ -60,7 +60,7 @@ export const filterSortRegions = (
   )
 }
 
-const getLanguageNames = (languageCode: string): Intl.DisplayNames | null => {
+export const getLanguageNames = (languageCode: string): Intl.DisplayNames | null => {
   try {
     return new Intl.DisplayNames([languageCode], { type: 'language' })
   } catch (_) {

@@ -118,6 +118,14 @@ const resources = {
           }
         }
       }
+    },
+    "translation": {
+      "title": "Bescheid in detail",
+      "description": "Here you can see the original text and the full translation.",
+      "aiTranslated": "AI-translated",
+      "page": "Page {{number}}",
+      "original": "Original text {{language}}",
+      "translation": "Translation {{language}}"
     }
   },
   "categories": {

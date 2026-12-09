@@ -1,9 +1,5 @@
 import CloseIcon from '@mui/icons-material/Close'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
-import Accordion from '@mui/material/Accordion'
-import AccordionDetails from '@mui/material/AccordionDetails'
-import AccordionSummary, { accordionSummaryClasses } from '@mui/material/AccordionSummary'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import FormControl from '@mui/material/FormControl'
@@ -24,6 +20,7 @@ import buildConfig from '../constants/buildConfig'
 import { cmsApiBaseUrl } from '../constants/urls'
 import useLocalStorage, { COUNSELING_PROFILE_STORAGE_KEY } from '../hooks/useLocalStorage'
 import useQueryFromEndpoint from '../hooks/useQueryFromEndpoint'
+import OutlinedAccordion from './base/OutlinedAccordion'
 import Snackbar from './base/Snackbar'
 
 const Fields = styled('div')(({ theme }) => ({
@@ -35,20 +32,6 @@ const Fields = styled('div')(({ theme }) => ({
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
   },
 }))
-
-const StyledAccordionSummary = styled(AccordionSummary)({
-  padding: 24,
-  alignItems: 'flex-start',
-
-  [`& .${accordionSummaryClasses.content}`]: {
-    margin: 0,
-  },
-})
-
-const StyledAccordionDetails = styled(AccordionDetails)({
-  padding: 24,
-  paddingTop: 0,
-})
 
 const StyledInputLabel = styled(InputLabel)(({ theme }) => ({
   ...theme.typography.subtitle2,
@@ -125,69 +108,57 @@ const BescheidCheckCounselingProfile = ({ regionCode }: BescheidCheckCounselingP
 
   return (
     <>
-      <Accordion
-        variant='outlined'
-        disableGutters
+      <OutlinedAccordion
+        id='counseling-profile'
+        title={t($ => $.bescheidCheck.counselingProfile.title)}
+        description={t($ => $.bescheidCheck.counselingProfile.description)}
         expanded={expanded}
-        onChange={(_, isExpanded) => setExpanded(isExpanded)}
-        slotProps={{ heading: { component: 'h2' } }}
-        sx={{ borderRadius: 1 }}>
-        <StyledAccordionSummary
-          id='counseling-profile-header'
-          aria-controls='counseling-profile-content'
-          expandIcon={<ExpandMoreIcon />}>
-          <Stack sx={{ gap: 1 }}>
-            <Typography variant='subtitle1'>{t($ => $.bescheidCheck.counselingProfile.title)}</Typography>
-            <Typography variant='body2'>{t($ => $.bescheidCheck.counselingProfile.description)}</Typography>
-          </Stack>
-        </StyledAccordionSummary>
-        <StyledAccordionDetails>
-          <Stack sx={{ gap: 3 }}>
-            <Alert severity='info'>
-              <Trans ns='bescheidCheck' i18nKey={$ => $.bescheidCheck.counselingProfile.privacy} />
-            </Alert>
-            <Fields>
-              <SelectField
-                id='counseling-profile-residence-status'
-                label={t($ => $.bescheidCheck.counselingProfile.residenceStatus.label)}
-                value={tempProfile.residenceStatus}
-                options={RESIDENCE_STATUSES.map(residenceStatus => ({
-                  value: residenceStatus,
-                  label: t($ => $.bescheidCheck.counselingProfile.residenceStatus.options[residenceStatus]),
-                }))}
-                onChange={residenceStatus => updateProfile({ residenceStatus })}
-              />
-              <SelectField
-                id='counseling-profile-age'
-                label={t($ => $.bescheidCheck.counselingProfile.age.label)}
-                value={tempProfile.age}
-                options={AGE_GROUPS.map(age => ({
-                  value: age,
-                  label: t($ => $.bescheidCheck.counselingProfile.age.options[age]),
-                }))}
-                onChange={age => updateProfile({ age })}
-              />
-              <SelectField
-                id='counseling-profile-region'
-                label={t($ => $.bescheidCheck.counselingProfile.region.label)}
-                value={tempProfile.regionCode}
-                options={filterSortRegions(regions, '', buildConfig().featureFlags.developerFriendly).map(region => ({
-                  value: region.code,
-                  label: region.name,
-                }))}
-                onChange={code => updateProfile({ regionCode: code })}
-              />
-              <Stack direction='row' sx={{ gap: 1 }}>
-                <InfoOutlinedIcon fontSize='small' />
-                <Typography variant='body2'>{t($ => $.bescheidCheck.counselingProfile.hint)}</Typography>
-              </Stack>
-            </Fields>
-            <Button variant='contained' onClick={submit} sx={{ alignSelf: 'flex-end' }}>
-              {t($ => $.bescheidCheck.counselingProfile.submit)}
-            </Button>
-          </Stack>
-        </StyledAccordionDetails>
-      </Accordion>
+        onChange={(_, isExpanded) => setExpanded(isExpanded)}>
+        <Stack sx={{ gap: 3 }}>
+          <Alert severity='info'>
+            <Trans ns='bescheidCheck' i18nKey={$ => $.bescheidCheck.counselingProfile.privacy} />
+          </Alert>
+          <Fields>
+            <SelectField
+              id='counseling-profile-residence-status'
+              label={t($ => $.bescheidCheck.counselingProfile.residenceStatus.label)}
+              value={tempProfile.residenceStatus}
+              options={RESIDENCE_STATUSES.map(residenceStatus => ({
+                value: residenceStatus,
+                label: t($ => $.bescheidCheck.counselingProfile.residenceStatus.options[residenceStatus]),
+              }))}
+              onChange={residenceStatus => updateProfile({ residenceStatus })}
+            />
+            <SelectField
+              id='counseling-profile-age'
+              label={t($ => $.bescheidCheck.counselingProfile.age.label)}
+              value={tempProfile.age}
+              options={AGE_GROUPS.map(age => ({
+                value: age,
+                label: t($ => $.bescheidCheck.counselingProfile.age.options[age]),
+              }))}
+              onChange={age => updateProfile({ age })}
+            />
+            <SelectField
+              id='counseling-profile-region'
+              label={t($ => $.bescheidCheck.counselingProfile.region.label)}
+              value={tempProfile.regionCode}
+              options={filterSortRegions(regions, '', buildConfig().featureFlags.developerFriendly).map(region => ({
+                value: region.code,
+                label: region.name,
+              }))}
+              onChange={code => updateProfile({ regionCode: code })}
+            />
+            <Stack direction='row' sx={{ gap: 1 }}>
+              <InfoOutlinedIcon fontSize='small' />
+              <Typography variant='body2'>{t($ => $.bescheidCheck.counselingProfile.hint)}</Typography>
+            </Stack>
+          </Fields>
+          <Button variant='contained' onClick={submit} sx={{ alignSelf: 'flex-end' }}>
+            {t($ => $.bescheidCheck.counselingProfile.submit)}
+          </Button>
+        </Stack>
+      </OutlinedAccordion>
       <Snackbar
         open={snackbarOpen}
         onClose={() => setSnackbarOpen(false)}

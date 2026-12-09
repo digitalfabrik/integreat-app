@@ -28,7 +28,10 @@ describe('BescheidCheckPage', () => {
     deadline: { date: null, text: null },
     explanation: null,
     counseling: null,
-    pages: [{ pageNumber: 1, originalHtml: '<p>Bescheid</p>', translatedHtml: '<p>Decision</p>' }],
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    pages: [{ pageNumber: 1, paragraphs: [{ id: 'p-1-0', original: 'Bescheid', translation: 'Bescheid' }] }],
+    pagesByFile: null,
   }
 
   beforeEach(() => {
