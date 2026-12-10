@@ -30,6 +30,9 @@ const StyledChip = styled(Chip)(() => ({
 }))
 
 const StyledTable = styled(Table)(({ theme }) => ({
+  '& td': {
+    textAlign: 'start',
+  },
   '& tbody tr:hover td': {
     backgroundImage: `linear-gradient(${theme.palette.action.hover}, ${theme.palette.action.hover})`,
   },
