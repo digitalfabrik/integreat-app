@@ -45,9 +45,6 @@ const analyzeBescheid = async ({
   files.forEach((file, index) => body.append('files', file, `${index + 1}-${file.name}`))
   body.append('region', regionCode)
   const requestOptions = { method: 'POST', body, signal: withTimeout(signal, ANALYSIS_TIMEOUT) }
-  const filePageCounts = Promise.all(
-    files.map(async file => ({ fileName: file.name, pageCount: await countPages(file) })),
-  ).catch(() => null)
 
   const throwFetchError = (error: unknown): never => {
     const innerError = error instanceof Error ? error : new Error()
@@ -67,7 +64,10 @@ const analyzeBescheid = async ({
 
   if (lastEvent?.event === 'result') {
     const result: JsonBescheidCheckResultType = JSON.parse(lastEvent.data)
-    return mapBescheidCheckResultJson(result, await filePageCounts)
+    const filePageCounts = await Promise.all(
+      files.map(async file => ({ fileName: file.name, pageCount: await countPages(file) })),
+    ).catch(() => null)
+    return mapBescheidCheckResultJson(result, filePageCounts)
   }
   if (lastEvent?.event === 'error') {
     const { reason }: JsonBescheidCheckErrorType = JSON.parse(lastEvent.data)
