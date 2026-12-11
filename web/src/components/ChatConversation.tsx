@@ -40,6 +40,7 @@ type ChatConversationProps = {
   onSubmitFeedback: (rating: Rating, comment?: string) => void
   sendingStatus: SendingStatusType
   closeAlert: () => void
+  onCloseFeedback: () => void
 }
 
 const ChatConversation = ({
@@ -55,6 +56,7 @@ const ChatConversation = ({
   onSubmitFeedback,
   sendingStatus,
   closeAlert,
+  onCloseFeedback,
 }: ChatConversationProps): ReactElement => {
   const [messagesCount, setMessagesCount] = useState(0)
   const messagesEndRef = useRef<HTMLDivElement>(null)
@@ -114,6 +116,7 @@ const ChatConversation = ({
               onCommentChanged={onCommentChanged}
               onSubmitFeedback={onSubmitFeedback}
               sendingStatus={sendingStatus}
+              onClose={onCloseFeedback}
             />
           )}
           {sendingStatus === 'successful' && (

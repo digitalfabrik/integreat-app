@@ -152,7 +152,15 @@ const resources = {
     "unread_two": "{{count}} unread chat messages",
     "unread_few": "{{count}} unread chat messages",
     "unread_many": "{{count}} unread chat messages",
-    "unread_other": "{{count}} unread chat messages"
+    "unread_other": "{{count}} unread chat messages",
+    "feedback": {
+      "question": "Could we answer your question?",
+      "yes": "Yes",
+      "no": "No",
+      "additionalQuestion": "What was missing, or what could we improve?",
+      "shareOpinion": "Let us know what you think.",
+      "placeholder": "Feel free to tell us more..."
+    }
   },
   "common": {
     "actions": {
@@ -315,16 +323,6 @@ const resources = {
       },
       "noResultsInUserLanguage": "Sorry, we could not find any matching results in your language.",
       "noResultsInUserAndSourceLanguage": "Sorry, we could not find any matching results in your language or in German."
-    },
-    "chat": {
-      "question": "Could we answer your question?",
-      "rating": {
-        "positive": "Yes",
-        "negative": "No"
-      },
-      "additionalQuestion": "What was missing, or what could we improve?",
-      "shareOpinion": "Let us know what you think.",
-      "placeholder": "Feel free to tell us more..."
     }
   },
   "intro": {
