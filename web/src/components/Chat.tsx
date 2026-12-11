@@ -62,14 +62,6 @@ const Chat = ({
   const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
   const [dismissedAnswerCreated, setDismissedAnswerCreated] = useState<number | null>(null)
 
-  useEffect(() => {
-    if (sendingStatus !== 'successful' && sendingStatus !== 'failed') {
-      return undefined
-    }
-    const timeout = setTimeout(() => setSendingStatus('idle'), SNACKBAR_AUTO_HIDE_DURATION)
-    return () => clearTimeout(timeout)
-  }, [sendingStatus])
-
   const unsyncedMessages = serializedUnsyncedMessages.map(ChatMessageModel.deserialize)
 
   const [acceptedPrivacyPolicies, setAcceptedPrivacyPolicies] = useLocalStorage<Record<string, boolean>>({

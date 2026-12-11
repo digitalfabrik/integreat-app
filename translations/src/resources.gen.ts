@@ -154,7 +154,7 @@ const resources = {
     "unread_many": "{{count}} unread chat messages",
     "unread_other": "{{count}} unread chat messages",
     "feedback": {
-      "question": "Could we answer your question?",
+      "question": "Did we answer your question?",
       "yes": "Yes",
       "no": "No",
       "additionalQuestion": "What was missing, or what could we improve?",
