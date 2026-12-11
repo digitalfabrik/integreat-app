@@ -1,7 +1,9 @@
+import CloseIcon from '@mui/icons-material/Close'
 import SendIcon from '@mui/icons-material/Send'
 import ThumbDownIcon from '@mui/icons-material/ThumbDown'
 import ThumbUpIcon from '@mui/icons-material/ThumbUp'
 import Button from '@mui/material/Button'
+import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import ToggleButton, { toggleButtonClasses } from '@mui/material/ToggleButton'
@@ -14,12 +16,19 @@ import { useTranslation } from 'react-i18next'
 import { DEFAULT_ROWS_NUMBER, Rating, RATING_NEGATIVE, RATING_POSITIVE, SendingStatusType } from 'shared'
 
 const Container = styled(Stack)(({ theme }) => ({
+  position: 'relative',
   gap: theme.spacing(2),
   padding: theme.spacing(3),
   marginLeft: 44,
   width: '66%',
   backgroundColor: theme.palette.background.accent,
   borderRadius: 8,
+}))
+
+const CloseButton = styled(IconButton)(({ theme }) => ({
+  position: 'absolute',
+  top: theme.spacing(1),
+  right: theme.spacing(1),
 }))
 
 const StyledToggleButtonGroup = styled(ToggleButtonGroup)(({ theme }) => ({
@@ -51,6 +60,7 @@ const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
 type ChatFeedbackButtonsProps = {
   rating: Rating | null
   comment: string
+  onClose: () => void
   onCommentChanged: (comment: string) => void
   onSubmitFeedback: (rating: Rating, comment?: string) => void
   sendingStatus: SendingStatusType
@@ -60,6 +70,7 @@ const ChatFeedback = ({
   rating,
   sendingStatus,
   comment,
+  onClose,
   onCommentChanged,
   onSubmitFeedback,
 }: ChatFeedbackButtonsProps): ReactElement => {
@@ -81,9 +92,12 @@ const ChatFeedback = ({
 
   return (
     <Container>
+      <CloseButton onClick={onClose} aria-label={t($ => $.common.actions.close)} size='small'>
+        <CloseIcon fontSize='small' />
+      </CloseButton>
       <Stack sx={{ gap: 1, width: '100%' }}>
         <Typography variant='subtitle2' id='toggleQuestion'>
-          {t($ => $.feedback.chat.question)}
+          {t($ => $.chat.feedback.question)}
         </Typography>
         <StyledToggleButtonGroup
           exclusive
@@ -93,19 +107,19 @@ const ChatFeedback = ({
           aria-describedby='toggleQuestion'>
           <StyledToggleButton value={RATING_POSITIVE} size='small'>
             <ThumbUpIcon />
-            {t($ => $.feedback.chat.rating.positive)}
+            {t($ => $.chat.feedback.yes)}
           </StyledToggleButton>
           <StyledToggleButton value={RATING_NEGATIVE} size='small'>
             <ThumbDownIcon />
-            {t($ => $.feedback.chat.rating.negative)}
+            {t($ => $.chat.feedback.no)}
           </StyledToggleButton>
         </StyledToggleButtonGroup>
       </Stack>
       {rating === RATING_NEGATIVE && (
         <Stack sx={{ gap: 1 }}>
           <Stack>
-            <Typography variant='subtitle2'>{t($ => $.feedback.chat.additionalQuestion)}</Typography>
-            <Typography variant='subtitle2'>{t($ => $.feedback.chat.shareOpinion)}</Typography>
+            <Typography variant='subtitle2'>{t($ => $.chat.feedback.additionalQuestion)}</Typography>
+            <Typography variant='subtitle2'>{t($ => $.chat.feedback.shareOpinion)}</Typography>
           </Stack>
           <TextField
             fullWidth
@@ -115,7 +129,7 @@ const ChatFeedback = ({
             value={comment}
             disabled={sending}
             onChange={event => onCommentChanged(event.target.value)}
-            placeholder={t($ => $.feedback.chat.placeholder)}
+            placeholder={t($ => $.chat.feedback.placeholder)}
           />
           <Button variant='contained' startIcon={<SendIcon />} onClick={handleSendComment} disabled={!canSendComment}>
             {t($ => $.feedback.give)}

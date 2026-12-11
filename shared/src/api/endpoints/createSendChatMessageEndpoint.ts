@@ -10,6 +10,7 @@ type ParamsType = {
   languageCode: string
   chatId: string
   message: string
+  internal?: boolean
 }
 
 export default (baseUrl: string): Endpoint<ParamsType, ChatMessagesReturn> =>
@@ -19,9 +20,12 @@ export default (baseUrl: string): Endpoint<ParamsType, ChatMessagesReturn> =>
         `${baseUrl}/api/${API_VERSION}/${params.regionCode}/${params.languageCode}/${CHAT_ENDPOINT_NAME}/${params.chatId}/`,
     )
     .withParamsToBodyMapper((params: ParamsType): FormData => {
-      const { message } = params
+      const { message, internal = false } = params
       const formData = new FormData()
       formData.append('message', message)
+      if (internal) {
+        formData.append('internal', 'true')
+      }
       return formData
     })
     .withMapper(mapChatMessages)
