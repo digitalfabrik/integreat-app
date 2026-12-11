@@ -30,7 +30,7 @@ const PrivacyCheckbox = ({
       setChecked={setChecked}
       label={
         <Typography variant='body2'>
-          <Trans i18nKey={i18nKey} components={{ Link: <Link to={privacyUrl} highlighted /> }} />
+          <Trans i18nKey={i18nKey} components={{ Link: <Link to={privacyUrl} /> }} />
         </Typography>
       }
     />

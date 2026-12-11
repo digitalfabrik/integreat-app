@@ -23,7 +23,7 @@ const ContactDetail = ({ icon, link, content, iconEnd }: ContactDetailProps): Re
   const Icon = icon
   const IconEnd = iconEnd
   return (
-    <StyledLink to={link}>
+    <StyledLink to={link} disableHighlight>
       <Icon fontSize='small' />
       <Typography variant='body2' color='primary'>
         {content}
