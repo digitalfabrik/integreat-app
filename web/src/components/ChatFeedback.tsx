@@ -57,7 +57,7 @@ const StyledToggleButton = styled(ToggleButton)(({ theme }) => ({
   },
 }))
 
-type ChatFeedbackButtonsProps = {
+type ChatFeedbackProps = {
   rating: Rating | null
   comment: string
   onClose: () => void
@@ -73,7 +73,7 @@ const ChatFeedback = ({
   onClose,
   onCommentChanged,
   onSubmitFeedback,
-}: ChatFeedbackButtonsProps): ReactElement => {
+}: ChatFeedbackProps): ReactElement => {
   const { t } = useTranslation()
   const sending = sendingStatus === 'sending'
   const canSendComment = rating !== null && comment.trim().length > 0 && !sending

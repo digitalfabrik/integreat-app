@@ -23,7 +23,7 @@ const StyledList = styled(List)({
 })
 
 const StyledAlert = styled(Alert)({
-  maxWidth: '420px',
+  maxWidth: '66%',
   marginLeft: '48px',
 })
 
