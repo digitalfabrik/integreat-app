@@ -1,4 +1,5 @@
 import { fireEvent, waitFor } from '@testing-library/react'
+import { DateTime } from 'luxon'
 import React from 'react'
 
 import { ChatMessageModel, createSendChatMessageEndpoint, ChatMessagesReturn, SerializedChatMessage } from 'shared/api'
@@ -7,6 +8,7 @@ import { createRegion } from 'shared/testing'
 import { CHAT_PRIVACY_POLICIES_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import { UseQueryFromEndpointReturn } from '../../hooks/useQueryFromEndpoint'
 import { renderWithTheme } from '../../testing/render'
+import { CHAT_FEEDBACK_SENT_STORAGE_KEY } from '../../utils/chat'
 import Chat from '../Chat'
 
 jest.mock(
@@ -22,6 +24,14 @@ jest.mock('shared/api', () => ({
 window.HTMLElement.prototype.scrollIntoView = jest.fn()
 
 const region = createRegion()
+const chatId = 'test-chat-id'
+
+const chatData = (override: Partial<ChatMessagesReturn> = {}): ChatMessagesReturn => ({
+  messages: [],
+  botTyping: false,
+  ticketUrl: 'https://zammad.example.com/#ticket/zoom/1',
+  ...override,
+})
 
 const mockResponse = (
   override: Partial<UseQueryFromEndpointReturn<ChatMessagesReturn>> = {},
@@ -40,7 +50,7 @@ const render = (response = mockResponse(), serializedUnsyncedMessages: Serialize
   renderWithTheme(
     <Chat
       region={region}
-      chatId='test-chat-id'
+      chatId={chatId}
       response={response}
       languageCode='de'
       serializedUnsyncedMessages={serializedUnsyncedMessages}
@@ -130,6 +140,128 @@ describe('Chat', () => {
 
       await waitFor(() => expect(sendMessage).toHaveBeenCalledTimes(1))
       expect(mockSetUnsyncedMessages).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('feedback', () => {
+    const question = new ChatMessageModel({
+      id: 1,
+      content: 'Wie kann ich mein Deutsch verbessern?',
+      created: DateTime.fromISO('2026-03-10T10:28:00.000Z'),
+      userIsAuthor: true,
+      automaticAnswer: false,
+    })
+    const answer = new ChatMessageModel({
+      id: 2,
+      content: 'Besuche einen Deutschkurs.',
+      created: DateTime.fromISO('2026-03-10T10:28:05.000Z'),
+      userIsAuthor: false,
+      automaticAnswer: false,
+    })
+
+    const renderWithMessages = (messages: ChatMessageModel[], botTyping = false) =>
+      render(mockResponse({ data: chatData({ messages, botTyping }) }))
+
+    const setFeedbackSentAt = (timestamp: number) =>
+      localStorage.setItem(CHAT_FEEDBACK_SENT_STORAGE_KEY, JSON.stringify({ [chatId]: timestamp }))
+
+    const getFeedbackSentAt = (): number | undefined =>
+      JSON.parse(localStorage.getItem(CHAT_FEEDBACK_SENT_STORAGE_KEY) ?? '{}')[chatId]
+
+    const yesButton = { name: 'chat:feedback.yes' }
+    const noButton = { name: 'chat:feedback.no' }
+    const commentPlaceholder = 'chat:feedback.placeholder'
+
+    it('should show feedback after an answer', () => {
+      const { getByRole } = renderWithMessages([question, answer])
+      expect(getByRole('button', yesButton)).toBeTruthy()
+      expect(getByRole('button', noButton)).toBeTruthy()
+    })
+
+    it('should not show feedback without an answer', () => {
+      const { queryByRole } = renderWithMessages([question])
+      expect(queryByRole('button', yesButton)).toBeNull()
+    })
+
+    it('should not show feedback while the bot is typing', () => {
+      const { queryByRole } = renderWithMessages([question, answer], true)
+      expect(queryByRole('button', yesButton)).toBeNull()
+    })
+
+    it('should not show feedback if the answer was already rated', () => {
+      setFeedbackSentAt(answer.created.toMillis())
+      const { queryByRole } = renderWithMessages([question, answer])
+      expect(queryByRole('button', yesButton)).toBeNull()
+    })
+
+    it('should show feedback again for an answer received after the last feedback', () => {
+      setFeedbackSentAt(question.created.toMillis())
+      const { getByRole } = renderWithMessages([question, answer])
+      expect(getByRole('button', yesButton)).toBeTruthy()
+    })
+
+    it('should send a positive rating as internal note and show the success alert after', async () => {
+      const { getByRole, findByText, queryByRole } = renderWithMessages([question, answer])
+
+      fireEvent.click(getByRole('button', yesButton))
+
+      expect(await findByText('feedback:thanks.title')).toBeTruthy()
+      expect(sendMessage).toHaveBeenCalledTimes(1)
+      expect(sendMessage).toHaveBeenCalledWith(
+        expect.objectContaining({ chatId, message: 'Feedback: positiv', internal: true }),
+      )
+      expect(queryByRole('button', yesButton)).toBeNull()
+      expect(getFeedbackSentAt()).toBe(answer.created.toMillis())
+    })
+
+    it('should keep the feedback open with the text field after a negative rating', async () => {
+      const { getByRole, findByPlaceholderText, queryByText } = renderWithMessages([question, answer])
+
+      fireEvent.click(getByRole('button', noButton))
+
+      expect(await findByPlaceholderText(commentPlaceholder)).toBeTruthy()
+      await waitFor(() => expect(getFeedbackSentAt()).toBe(answer.created.toMillis()))
+      expect(sendMessage).toHaveBeenCalledWith(
+        expect.objectContaining({ message: 'Feedback: negativ', internal: true }),
+      )
+      expect(queryByText('feedback:thanks.title')).toBeNull()
+    })
+
+    it('should send the comment as additional internal note', async () => {
+      const { getByRole, findByPlaceholderText, findByText } = renderWithMessages([question, answer])
+
+      fireEvent.click(getByRole('button', noButton))
+      const textField = await findByPlaceholderText(commentPlaceholder)
+      await waitFor(() => expect(textField).toBeEnabled())
+
+      fireEvent.change(textField, { target: { value: 'Too long' } })
+      fireEvent.click(getByRole('button', { name: 'feedback:give' }))
+
+      expect(await findByText('feedback:thanks.title')).toBeTruthy()
+      expect(sendMessage).toHaveBeenCalledTimes(2)
+      expect(sendMessage).toHaveBeenLastCalledWith(
+        expect.objectContaining({ message: 'Feedback: negativ\nKommentar: Too long', internal: true }),
+      )
+    })
+
+    it('should show an error alert and keep the feedback if sending fails', async () => {
+      sendMessage.mockRejectedValue(new Error('send failed'))
+      const { getByRole, findByText } = renderWithMessages([question, answer])
+
+      fireEvent.click(getByRole('button', yesButton))
+
+      expect(await findByText('error:unknownError')).toBeTruthy()
+      expect(getByRole('button', yesButton)).toBeTruthy()
+      expect(getFeedbackSentAt()).toBeUndefined()
+    })
+
+    it('should hide the feedback without sending anything when closing it', () => {
+      const { getByRole, queryByRole } = renderWithMessages([question, answer])
+
+      fireEvent.click(getByRole('button', { name: 'common:actions.close' }))
+
+      expect(queryByRole('button', yesButton)).toBeNull()
+      expect(sendMessage).not.toHaveBeenCalled()
     })
   })
 

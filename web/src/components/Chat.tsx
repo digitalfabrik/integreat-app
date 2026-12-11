@@ -4,9 +4,10 @@ import IconButton from '@mui/material/IconButton'
 import Stack from '@mui/material/Stack'
 import Tooltip from '@mui/material/Tooltip'
 import { styled } from '@mui/material/styles'
-import React, { ReactElement, SetStateAction, useState } from 'react'
+import React, { ReactElement, SetStateAction, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { Rating, RATING_NEGATIVE, SendingStatusType, SNACKBAR_AUTO_HIDE_DURATION } from 'shared'
 import {
   ChatMessageModel,
   ChatMessagesReturn,
@@ -21,6 +22,7 @@ import {
 import { cmsApiBaseUrl } from '../constants/urls'
 import useLocalStorage, { CHAT_PRIVACY_POLICIES_STORAGE_KEY } from '../hooks/useLocalStorage'
 import { UseQueryFromEndpointReturn } from '../hooks/useQueryFromEndpoint'
+import { CHAT_FEEDBACK_SENT_STORAGE_KEY, createChatFeedbackNote } from '../utils/chat'
 import { captureError } from '../utils/sentry'
 import ChatConversation from './ChatConversation'
 import ChatInput from './ChatInput'
@@ -55,6 +57,10 @@ const Chat = ({
   const [sendingError, setSendingError] = useState<Error | null>(null)
   const [textInput, setTextInput] = useState<string>('')
   const { t } = useTranslation()
+  const [rating, setRating] = useState<Rating | null>(null)
+  const [comment, setComment] = useState<string>('')
+  const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
+  const [dismissedAnswerCreated, setDismissedAnswerCreated] = useState<number | null>(null)
 
   const unsyncedMessages = serializedUnsyncedMessages.map(ChatMessageModel.deserialize)
 
@@ -65,6 +71,12 @@ const Chat = ({
   const privacyPolicyAccepted = acceptedPrivacyPolicies[region.code] ?? false
   const acceptCustomPrivacyPolicy = () =>
     setAcceptedPrivacyPolicies({ ...acceptedPrivacyPolicies, [region.code]: true })
+
+  const [feedbackSentAt, setFeedbackSentAt] = useLocalStorage<Record<string, number>>({
+    key: CHAT_FEEDBACK_SENT_STORAGE_KEY,
+    initialValue: {},
+  })
+  const lastFeedbackSentAt = feedbackSentAt[chatId]
 
   const { setData, data, isPending, refetch } = response
   const botTyping = data?.botTyping ?? false
@@ -100,6 +112,9 @@ const Chat = ({
   const onSubmit = () => {
     submitMessage(textInput).catch(captureError)
     setTextInput('')
+    // A new question starts a new feedback round, a leftover rating must not be carried over to the next answer
+    setRating(null)
+    setComment('')
   }
 
   const retry = async () => {
@@ -114,6 +129,60 @@ const Chat = ({
       },
       isRetry: true,
     }).catch(captureError)
+  }
+
+  // Feedback is only asked once the bot finished answering and as long as the user didn't ask something new
+  const lastMessage = messages[messages.length - 1]
+  const lastAnswerCreated =
+    lastMessage !== undefined && !lastMessage.userIsAuthor && !botTyping ? lastMessage.created.toMillis() : undefined
+  const lastAnswerRated =
+    lastAnswerCreated !== undefined && lastFeedbackSentAt !== undefined && lastAnswerCreated <= lastFeedbackSentAt
+  const lastAnswerDismissed =
+    lastAnswerCreated !== undefined && dismissedAnswerCreated !== null && lastAnswerCreated <= dismissedAnswerCreated
+  // The success alert replaces the feedback, a negative rating keeps it open until a comment is sent
+  const showFeedback =
+    lastAnswerCreated !== undefined &&
+    !lastAnswerDismissed &&
+    sendingStatus !== 'successful' &&
+    (!lastAnswerRated || rating !== null)
+
+  const closeFeedback = () => {
+    if (lastAnswerCreated !== undefined) {
+      setDismissedAnswerCreated(lastAnswerCreated)
+    }
+    setRating(null)
+    setComment('')
+  }
+
+  const submitFeedback = (newRating: Rating, newComment = ''): void => {
+    const ratedAnswerCreated = lastAnswerCreated ?? Date.now()
+    setRating(newRating)
+    setSendingStatus('sending')
+
+    const request = async () => {
+      // Feedback is sent as internal note, so it is only visible to the consultants in Zammad
+      await loadFromEndpoint(createSendChatMessageEndpoint, cmsApiBaseUrl, {
+        regionCode: region.code,
+        languageCode,
+        chatId,
+        message: createChatFeedbackNote(newRating, newComment),
+        internal: true,
+      })
+      setFeedbackSentAt({ ...feedbackSentAt, [chatId]: ratedAnswerCreated })
+
+      // After a negative rating the text field stays open, so a comment can still be added
+      const done = newRating !== RATING_NEGATIVE || newComment.trim().length > 0
+      if (done) {
+        setRating(null)
+        setComment('')
+      }
+      setSendingStatus(done ? 'successful' : 'idle')
+    }
+
+    request().catch(err => {
+      captureError(err)
+      setSendingStatus('failed')
+    })
   }
 
   if (!privacyPolicyAccepted) {
@@ -141,6 +210,14 @@ const Chat = ({
         botTyping={botTyping}
         loading={isPending}
         openUrl={openUrl}
+        showFeedback={showFeedback}
+        rating={rating}
+        comment={comment}
+        onCommentChanged={setComment}
+        onSubmitFeedback={submitFeedback}
+        sendingStatus={sendingStatus}
+        closeAlert={() => setSendingStatus('idle')}
+        onCloseFeedback={closeFeedback}
       />
       <Stack sx={{ paddingInline: 2, gap: 1 }}>
         {(error || sendingError) && (

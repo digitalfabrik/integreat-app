@@ -150,7 +150,15 @@
     "unread_two": "{{count}} unread chat messages",
     "unread_few": "{{count}} unread chat messages",
     "unread_many": "{{count}} unread chat messages",
-    "unread_other": "{{count}} unread chat messages"
+    "unread_other": "{{count}} unread chat messages",
+    "feedback": {
+      "question": "Did we answer your question?",
+      "yes": "Yes",
+      "no": "No",
+      "additionalQuestion": "What was missing, or what could we improve?",
+      "shareOpinion": "Let us know what you think.",
+      "placeholder": "Feel free to tell us more..."
+    }
   },
   "common": {
     "actions": {

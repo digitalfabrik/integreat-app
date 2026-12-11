@@ -150,7 +150,15 @@
     "unread_two": "{{count}} ungelesene Chat-Nachrichten",
     "unread_few": "{{count}} ungelesene Chat-Nachrichten",
     "unread_many": "{{count}} ungelesene Chat-Nachrichten",
-    "unread_other": "{{count}} ungelesene Chat-Nachrichten"
+    "unread_other": "{{count}} ungelesene Chat-Nachrichten",
+    "feedback": {
+      "question": "Konnten wir deine Frage beantworten?",
+      "yes": "Ja",
+      "no": "Nein",
+      "additionalQuestion": "Was hat gefehlt oder was können wir verbessern?",
+      "shareOpinion": "Schreib uns deine Meinung.",
+      "placeholder": "Teile uns gerne mehr mit..."
+    }
   },
   "common": {
     "actions": {
