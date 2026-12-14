@@ -21,6 +21,8 @@ export const initSentry = (): void => {
     dsn: 'https://3dfd3051678042b2b04cb5a6c2d869a4@sentry.tuerantuer.org/2',
     // Session tracking allows tracking users across app usages
     enableAutoSessionTracking: false,
+    // Already started in MainApplication.kt and AppDelegate.swift, restarting it here would drop their beforeSend
+    autoInitializeNativeSdk: false,
     beforeSend: event => ({
       ...event,
       user: { id: uuid() },
