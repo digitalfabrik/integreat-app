@@ -17,11 +17,10 @@ const FeedbackOpener = ({ rating }: { rating: string }) => {
 }
 
 const mockRequest = jest.fn()
-jest.mock('shared/api', () => ({
-  ...jest.requireActual('shared/api'),
-  createFeedbackEndpoint: () => ({
-    request: mockRequest,
-  }),
+jest.mock('shared/api/endpoints/createFeedbackEndpoint', () => ({
+  ...jest.requireActual('shared/api/endpoints/createFeedbackEndpoint'),
+  __esModule: true,
+  default: () => ({ request: mockRequest }),
 }))
 
 describe('FeedbackContainer', () => {
@@ -31,7 +30,7 @@ describe('FeedbackContainer', () => {
     renderAllRoutes(path, {
       RegionContentElement: (
         <>
-          <FeedbackContainer slug={null} />
+          <FeedbackContainer slug={null} regionCode='augsburg' />
           {opener}
         </>
       ),
@@ -74,14 +73,13 @@ describe('FeedbackContainer', () => {
     fireEvent.click(getByText('common:actions.send'))
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       region: 'augsburg',
       language: 'de',
       comment: '',
       contactMail: '',
       rating: RATING_POSITIVE,
       query,
-      searchTerm: query,
       slug: undefined,
     })
   })
@@ -135,14 +133,13 @@ describe('FeedbackContainer', () => {
     fireEvent.click(getByText('common:actions.send'))
     expect(mockRequest).toHaveBeenCalledTimes(1)
     expect(mockRequest).toHaveBeenCalledWith({
-      routeType: SEARCH_ROUTE,
+      routeName: SEARCH_ROUTE,
       region: 'augsburg',
       language: 'de',
       comment: '',
       contactMail: '',
       rating: RATING_NEGATIVE,
-      query,
-      searchTerm: fullSearchTerm,
+      query: fullSearchTerm,
       slug: undefined,
     })
   })

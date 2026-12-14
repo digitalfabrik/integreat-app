@@ -7,8 +7,8 @@ class DashboardPage extends Page {
     return identifyByLabel('Search')
   }
 
-  get settingsIcon(): ReturnType<typeof $> {
-    return identifyByLabel('Settings')
+  get menuIcon(): ReturnType<typeof $> {
+    return identifyByLabel('Menu')
   }
 
   get languageIcon(): ReturnType<typeof $> {

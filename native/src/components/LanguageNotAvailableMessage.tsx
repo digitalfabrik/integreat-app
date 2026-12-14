@@ -2,7 +2,6 @@ import React, { ReactElement, useContext } from 'react'
 import { Trans } from 'react-i18next'
 
 import { FEEDBACK_ROUTE, LanguagesRouteType } from 'shared'
-import { FeedbackType } from 'shared/api'
 
 import { NavigationProps } from '../constants/NavigationTypes'
 import { AppContext } from '../contexts/AppContext'
@@ -11,31 +10,28 @@ import Text from './base/Text'
 
 type LanguageNotAvailableMessageProps = {
   navigation: NavigationProps<LanguagesRouteType>
-  routeType?: FeedbackType
+  routeName: string
   slug?: string
   close: () => void
 }
 
 const LanguageNotAvailableMessage = ({
   navigation,
-  routeType,
+  routeName,
   slug,
   close,
 }: LanguageNotAvailableMessageProps): ReactElement => {
   const { languageCode, regionCode } = useContext(AppContext)
-  const canGiveFeedback = !!regionCode && !!routeType
 
   const navigateToFeedback = () => {
-    if (regionCode && routeType) {
-      close()
-      navigation.navigate(FEEDBACK_ROUTE, {
-        routeType,
-        language: languageCode,
-        regionCode,
-        slug,
-        rating: 'negative',
-      })
-    }
+    close()
+    navigation.navigate(FEEDBACK_ROUTE, {
+      routeName,
+      language: languageCode,
+      regionCode,
+      slug,
+      rating: 'negative',
+    })
   }
 
   return (
@@ -43,9 +39,7 @@ const LanguageNotAvailableMessage = ({
       <Trans
         ns='languages'
         i18nKey={$ => $.languages.error.notFound.description}
-        components={{
-          Link: canGiveFeedback ? <Link onPress={navigateToFeedback}>feedback</Link> : <Text>feedback</Text>,
-        }}
+        components={{ Link: <Link onPress={navigateToFeedback} /> }}
       />
     </Text>
   )

@@ -1,15 +1,14 @@
 import { Rating, RATING_NEGATIVE, RATING_POSITIVE } from '../../constants/index.ts'
 import {
   CATEGORIES_ROUTE,
-  CategoriesRouteType,
   IMPRINT_ROUTE,
-  ImprintRouteType,
+  IMAGE_VIEW_ROUTE,
   EVENTS_ROUTE,
-  EventsRouteType,
+  NEWS_ROUTE,
+  PDF_VIEW_ROUTE,
   PLACES_ROUTE,
-  PlacesRouteType,
   SEARCH_ROUTE,
-  SearchRouteType,
+  LANGUAGES_ROUTE,
 } from '../../routes/index.ts'
 import Endpoint from '../Endpoint.ts'
 import EndpointBuilder from '../EndpointBuilder.ts'
@@ -32,24 +31,36 @@ export const ApiFeedbackTypes = {
 
 type ApiFeedbackType = (typeof ApiFeedbackTypes)[keyof typeof ApiFeedbackTypes]
 
-const CONTENT_FEEDBACK_CATEGORY = 'Inhalte'
+const FALLBACK_FEEDBACK_REGION = 'feedback'
 
-export type FeedbackType = CategoriesRouteType | EventsRouteType | PlacesRouteType | ImprintRouteType | SearchRouteType
+const DEFAULT_FEEDBACK_CATEGORY = 'Inhalte'
+const FORWARD_FEEDBACK_CATEGORY = 'Technisches Feedback'
+
+const REGION_CONTENT_ROUTES: string[] = [
+  CATEGORIES_ROUTE,
+  EVENTS_ROUTE,
+  PLACES_ROUTE,
+  NEWS_ROUTE,
+  IMPRINT_ROUTE,
+  SEARCH_ROUTE,
+  LANGUAGES_ROUTE,
+  PDF_VIEW_ROUTE,
+  IMAGE_VIEW_ROUTE,
+]
 
 export type ParamsType = {
-  routeType: FeedbackType
-  region: string
+  routeName: string
+  region: string | null
   language: string
   comment: string
   contactMail: string
   query?: string
   slug?: string
-  searchTerm?: string
   rating: Rating | null
 }
 
-const getFeedbackType = (routeType: FeedbackType, slug?: string): ApiFeedbackType => {
-  switch (routeType) {
+const getFeedbackType = ({ routeName, slug, query }: ParamsType): ApiFeedbackType | null => {
+  switch (routeName) {
     case EVENTS_ROUTE:
       return slug ? ApiFeedbackTypes.Event : ApiFeedbackTypes.Events
 
@@ -63,22 +74,24 @@ const getFeedbackType = (routeType: FeedbackType, slug?: string): ApiFeedbackTyp
       return slug ? ApiFeedbackTypes.Page : ApiFeedbackTypes.Categories
 
     case SEARCH_ROUTE:
-      return ApiFeedbackTypes.Search
+      // The CMS rejects search feedback without a query
+      return query ? ApiFeedbackTypes.Search : null
 
     default:
-      return ApiFeedbackTypes.Categories
+      return null
   }
 }
 
 export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
   new EndpointBuilder<ParamsType, Record<string, never>>(FEEDBACK_ENDPOINT_NAME)
     .withParamsToUrlMapper(params => {
-      const { region, language, routeType, slug } = params
+      const { region, language } = params
+      const feedbackType = getFeedbackType(params) ?? ApiFeedbackTypes.Categories
 
-      return `${baseUrl}/api/${API_VERSION}/${region}/${language}/feedback/${getFeedbackType(routeType, slug)}/`
+      return `${baseUrl}/api/${API_VERSION}/${region ?? FALLBACK_FEEDBACK_REGION}/${language}/feedback/${feedbackType}/`
     })
     .withParamsToBodyMapper((params: ParamsType): FormData => {
-      const { rating, comment, contactMail, query, searchTerm, slug } = params
+      const { rating, comment, contactMail, query, slug, region, routeName } = params
       const formData = new FormData()
 
       if (rating === RATING_POSITIVE) {
@@ -89,19 +102,21 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
         formData.append('rating', API_RATING_NEGATIVE)
       }
 
-      const queryWithSearchTerm = searchTerm || query
-      if (queryWithSearchTerm) {
-        formData.append('query', queryWithSearchTerm)
+      if (query) {
+        formData.append('query', query)
       }
 
       if (slug) {
         formData.append('slug', slug)
       }
 
-      formData.append('category', CONTENT_FEEDBACK_CATEGORY)
+      // Feedback not about region content is forwarded to the Netzwerkverwaltung by the category
+      const isRegionContentFeedback = region !== null && REGION_CONTENT_ROUTES.includes(routeName)
+      formData.append('category', isRegionContentFeedback ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
-      const commentWithMail = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}`
-      formData.append('comment', commentWithMail)
+      const routeInformation = region === null || getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
+      const fullComment = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}${routeInformation}`
+      formData.append('comment', fullComment)
 
       return formData
     })

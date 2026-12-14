@@ -80,7 +80,8 @@ Information needed from our CMS.
 - Share base url
 - Allowed host names
 - Internal url pattern
-- [depends] Region name (to skip the regions screen)
+- Make sure an archived `feedback` region is set up to be able to send feedback without a selected region
+- [optional] Region name (to skip the regions screen)
 
 ## AppTeam TODOs
 

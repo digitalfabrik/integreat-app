@@ -32,7 +32,7 @@ describe('RegionContentMenu', () => {
     const { getByText, getByLabelText } = renderAllRoutes('/augsburg/de', {
       RegionContentElement: (
         <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu category={category} pageTitle='Test Page' />,
+          <RegionContentMenu category={category} pageTitle='Test Page' showFeedback />,
         </TtsContext.Provider>
       ),
     })
@@ -58,7 +58,7 @@ describe('RegionContentMenu', () => {
     const { getByText, getByLabelText } = renderAllRoutes('/augsburg/de', {
       RegionContentElement: (
         <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu category={category} pageTitle='Test Page' />,
+          <RegionContentMenu category={category} pageTitle='Test Page' showFeedback />,
         </TtsContext.Provider>
       ),
     })
@@ -78,7 +78,7 @@ describe('RegionContentMenu', () => {
     const { queryByText, getByText, getByLabelText } = renderAllRoutes('/augsburg/de/events', {
       RegionContentElement: (
         <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu pageTitle='Test Page' />,
+          <RegionContentMenu pageTitle='Test Page' showFeedback />,
         </TtsContext.Provider>
       ),
     })
@@ -92,29 +92,11 @@ describe('RegionContentMenu', () => {
     expect(getByText('tour:title')).toBeTruthy()
   })
 
-  it('should hide feedback for news routes', () => {
-    const { queryByText, getByText, getByLabelText } = renderAllRoutes('/augsburg/de/news/local', {
-      RegionContentElement: (
-        <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu pageTitle='Test Page' />,
-        </TtsContext.Provider>
-      ),
-    })
-
-    fireEvent.click(getByLabelText('common:labels.menu'))
-
-    expect(queryByText('categories:pdf.create')).toBeFalsy()
-    expect(queryByText('feedback:title')).toBeFalsy()
-    expect(getByText('tts:title')).toBeTruthy()
-    expect(getByText('settings:contrast.title')).toBeTruthy()
-    expect(getByText('tour:title')).toBeTruthy()
-  })
-
   it('tts toolbar item should be disabled if there is nothing to read', () => {
     const { getByText, getByLabelText } = renderAllRoutes('/augsburg/de', {
       RegionContentElement: (
         <TtsContext.Provider value={{ ...defaultTtsContext, canRead: false }}>
-          <RegionContentMenu pageTitle='Test Page' />,
+          <RegionContentMenu pageTitle='Test Page' showFeedback />,
         </TtsContext.Provider>
       ),
     })
@@ -124,12 +106,11 @@ describe('RegionContentMenu', () => {
     expect(getByText('tts:title').closest('li')).toHaveClass('Mui-disabled')
   })
 
-  it('should hide feedback on desktop', () => {
-    mocked(useDimensions).mockImplementation(() => ({ ...mockDimensions, desktop: true, mobile: false }))
+  it('should hide feedback if not enabled', () => {
     const { queryByText, getByText, getByLabelText } = renderAllRoutes('/augsburg/de/events', {
       RegionContentElement: (
         <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu pageTitle='Test Page' />,
+          <RegionContentMenu pageTitle='Test Page' showFeedback={false} />,
         </TtsContext.Provider>
       ),
     })
@@ -148,7 +129,7 @@ describe('RegionContentMenu', () => {
     const { getByText, getByLabelText } = renderAllRoutes('/augsburg/de/events', {
       RegionContentElement: (
         <TtsContext.Provider value={defaultTtsContext}>
-          <RegionContentMenu pageTitle='Test Page' />
+          <RegionContentMenu pageTitle='Test Page' showFeedback />
         </TtsContext.Provider>
       ),
     })

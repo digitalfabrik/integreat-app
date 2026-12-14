@@ -8,7 +8,6 @@ import useDimensions from '../hooks/useDimensions'
 import useQueryParam from '../hooks/useQueryParam'
 import BottomNavigation from './BottomNavigation'
 import ChatContainer from './ChatContainer'
-import FeedbackContainer from './FeedbackContainer'
 import Footer from './Footer'
 import { LanguageChangePath } from './LanguageSelection'
 import Layout from './Layout'
@@ -86,6 +85,8 @@ const RegionContentLayout = ({
     <Layout
       fitScreen={fitScreen}
       skipToContentVisible={!chatVisible}
+      feedbackSlug={slug}
+      feedbackRegionCode={region.code}
       header={
         <RegionContentHeader
           category={category}
@@ -94,6 +95,7 @@ const RegionContentLayout = ({
           languageCode={languageCode}
           pageTitle={pageTitle}
           fitScreen={fitScreen}
+          showFeedback={!desktop || !toolbar}
         />
       }
       footer={
@@ -103,7 +105,6 @@ const RegionContentLayout = ({
             <ToolsContainer region={region} languageCode={languageCode} languageChangePaths={languageChangePaths} />
           )}
           {tourVisible && <TourContainer region={region} languageCode={languageCode} />}
-          <FeedbackContainer slug={slug} />
           {mobile && <BottomNavigation regionModel={region} languageCode={languageCode} />}
         </>
       }

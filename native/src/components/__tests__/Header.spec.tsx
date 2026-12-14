@@ -6,7 +6,10 @@ import {
   BOTTOM_TAB_ROUTE,
   CATEGORIES_ROUTE,
   CATEGORIES_TAB_ROUTE,
+  EVENTS_ROUTE,
+  FEEDBACK_ROUTE,
   CategoriesRouteType,
+  EventsRouteType,
   EVENTS_TAB_ROUTE,
   LANGUAGES_ROUTE,
   IMPRINT_ROUTE,
@@ -103,7 +106,7 @@ describe('Header', () => {
     languages?: LanguageModel[]
     availableLanguages?: string[]
     shareUrl?: string
-    route?: RouteProps<CategoriesRouteType | PlacesRouteType | ImprintRouteType | NewsRouteType>
+    route?: RouteProps<CategoriesRouteType | EventsRouteType | PlacesRouteType | ImprintRouteType | NewsRouteType>
     menuItems?: ReactElement[]
   }) =>
     render(
@@ -136,7 +139,7 @@ describe('Header', () => {
     expect(navigation.navigate).toHaveBeenCalledWith(LANGUAGES_ROUTE, {
       availableLanguages: defaultAvailableLanguages,
       languages: languageModels,
-      routeType: CATEGORIES_ROUTE,
+      routeName: CATEGORIES_ROUTE,
       slug: undefined,
     })
   })
@@ -252,9 +255,9 @@ describe('Header', () => {
       }),
     )
 
-    const { getByTestId, getByText } = await renderHeader({})
+    const { getByLabelText, getByText } = await renderHeader({})
 
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalled()
@@ -262,18 +265,18 @@ describe('Header', () => {
     expect(showSnackbar).toHaveBeenCalledWith({ text: 'error:unknownError' })
   })
 
-  it('should replace the default menu items if menu items are passed', async () => {
-    const { getByTestId, queryByText, getByText } = await renderHeader({ menuItems: [] })
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+  it('should keep feedback and share if menu items are replaced', async () => {
+    const { getByLabelText, queryByText, getByText } = await renderHeader({ menuItems: [] })
+    await fireEvent.press(getByLabelText('common:labels.menu'))
 
-    expect(queryByText('feedback:title')).toBeNull()
+    expect(getByText('feedback:title')).toBeTruthy()
     expect(queryByText('tts:title')).toBeNull()
     expect(getByText('share:title')).toBeTruthy()
   })
 
   it('should use the share url from the route params if none is passed', async () => {
     const shareUrl = 'https://example.com/file.pdf'
-    const { getByTestId, getByText } = await render(
+    const { getByLabelText, getByText } = await render(
       <TestingAppContext regionCode={regionModel.code} languageCode={languageModel.code}>
         <Header
           navigation={navigation}
@@ -283,7 +286,7 @@ describe('Header', () => {
         />
       </TestingAppContext>,
     )
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalledWith({
@@ -293,10 +296,10 @@ describe('Header', () => {
   })
 
   it('should create proper share message including page title', async () => {
-    const { getByTestId, getByText } = await renderHeader({
+    const { getByLabelText, getByText } = await renderHeader({
       route: { key: 'key-0', name: CATEGORIES_ROUTE, params: { title: defaultPageTitle } },
     })
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalledWith({
@@ -309,10 +312,10 @@ describe('Header', () => {
     const openURL = jest.fn()
     const spy = jest.spyOn(Linking, 'openURL')
     spy.mockImplementation(openURL)
-    const { getByTestId, getByText } = await renderHeader({
+    const { getByLabelText, getByText } = await renderHeader({
       route: { key: 'key-0', name: IMPRINT_ROUTE },
     })
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalledWith({
@@ -325,10 +328,10 @@ describe('Header', () => {
     const openURL = jest.fn()
     const spy = jest.spyOn(Linking, 'openURL')
     spy.mockImplementation(openURL)
-    const { getByTestId, getByText } = await renderHeader({
+    const { getByLabelText, getByText } = await renderHeader({
       route: { key: 'key-0', name: CATEGORIES_ROUTE, params: { title: 'Stadt Augsburg' } },
     })
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalledWith({
@@ -341,10 +344,10 @@ describe('Header', () => {
     const openURL = jest.fn()
     const spy = jest.spyOn(Linking, 'openURL')
     spy.mockImplementation(openURL)
-    const { getByTestId, getByText } = await renderHeader({
+    const { getByLabelText, getByText } = await renderHeader({
       route: { key: 'key-0', name: CATEGORIES_ROUTE, params: { title: 'Willkommen' } },
     })
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText(t('share:title')))
 
     expect(Share.share).toHaveBeenCalledWith({
@@ -355,7 +358,7 @@ describe('Header', () => {
 
   it('should show additional menu items', async () => {
     const onPress = jest.fn()
-    const { getByTestId, getByText } = await render(
+    const { getByLabelText, getByText } = await render(
       <TestingAppContext regionCode={regionModel.code} languageCode={languageModel.code}>
         <Header
           navigation={navigation}
@@ -365,18 +368,40 @@ describe('Header', () => {
         />
       </TestingAppContext>,
     )
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     await fireEvent.press(getByText('Extra item'))
 
     expect(onPress).toHaveBeenCalledTimes(1)
   })
 
   it('should not show a create pdf menu item on pages other than categories', async () => {
-    const { getByTestId, queryByText } = await renderHeader({
+    const { getByLabelText, queryByText } = await renderHeader({
       route: { key: 'key-0', name: IMPRINT_ROUTE },
     })
 
-    await fireEvent.press(getByTestId('header-overflow-menu-button'))
+    await fireEvent.press(getByLabelText('common:labels.menu'))
     expect(queryByText(t('categories:pdf.create'))).toBeNull()
   })
+
+  it.each`
+    route                                                                                    | routeName           | slug
+    ${{ key: 'key-0', name: CATEGORIES_ROUTE, params: { path: '/augsburg/de/willkommen' } }} | ${CATEGORIES_ROUTE} | ${'willkommen'}
+    ${{ key: 'key-0', name: EVENTS_ROUTE, params: { slug: 'event-1' } }}                     | ${EVENTS_ROUTE}     | ${'event-1'}
+    ${{ key: 'key-0', name: IMPRINT_ROUTE, params: {} }}                                     | ${IMPRINT_ROUTE}    | ${IMPRINT_ROUTE}
+  `(
+    'should navigate to feedback for $routeName with the slug of the current page',
+    async ({ route, routeName, slug }) => {
+      const { getByLabelText, getByText } = await renderHeader({ route })
+      await fireEvent.press(getByLabelText('common:labels.menu'))
+      await fireEvent.press(getByText('feedback:title'))
+
+      expect(navigation.navigate).toHaveBeenCalledWith(FEEDBACK_ROUTE, {
+        routeName,
+        language: languageModel.code,
+        regionCode: regionModel.code,
+        slug,
+        query: undefined,
+      })
+    },
+  )
 })

@@ -1,6 +1,7 @@
 import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 
+import { FEEDBACK_ROUTE, SEARCH_ROUTE } from 'shared'
 import { ExtendedDocumentModel } from 'shared/api'
 import { createCategory, createEvent, createPlace } from 'shared/testing'
 
@@ -83,5 +84,18 @@ describe('Search', () => {
 
     expect(getByText('feedback:search.noResultsInUserLanguage')).toBeTruthy()
     expect(getByText('feedback:search.informUs')).toBeTruthy()
+  })
+
+  it('should navigate to feedback with the current query', async () => {
+    const { getByPlaceholderText, getByLabelText, getByText } = await renderSearch(props)
+
+    await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+    await fireEvent.press(getByLabelText('common:labels.menu'))
+    await fireEvent.press(getByText('feedback:title'))
+
+    expect(props.navigation.navigate).toHaveBeenCalledWith(
+      FEEDBACK_ROUTE,
+      expect.objectContaining({ routeName: SEARCH_ROUTE, query: 'zeugnis' }),
+    )
   })
 })

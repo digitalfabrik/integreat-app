@@ -1,21 +1,14 @@
 import Stack from '@mui/material/Stack'
 import React, { ReactElement } from 'react'
 
-import { NEWS_ROUTE, RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
+import { RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
 
 import { TOOLBAR_ELEMENT_ID } from '../constants/layout'
-import useRegionContentParams from '../hooks/useRegionContentParams'
 import useUpdateDimensions from '../hooks/useUpdateDimensions'
 import FeedbackToolbarItem from './FeedbackToolbarItem'
 
-const RegionContentToolbar = (): ReactElement | null => {
-  const { route } = useRegionContentParams()
+const RegionContentToolbar = (): ReactElement => {
   useUpdateDimensions()
-
-  if (route === NEWS_ROUTE) {
-    // Feedback is currently not supported for the news route
-    return null
-  }
 
   return (
     <Stack id={TOOLBAR_ELEMENT_ID}>

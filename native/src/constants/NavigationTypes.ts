@@ -54,7 +54,7 @@ import {
   Rating,
   NewsSourceFilter,
 } from 'shared'
-import { LanguageModel, FeedbackType } from 'shared/api'
+import { LanguageModel } from 'shared/api'
 
 import { NavigatorIds } from './index'
 
@@ -133,7 +133,7 @@ export type RootRoutesParamsType = {
   [LANGUAGES_ROUTE]: {
     languages: LanguageModel[]
     availableLanguages: string[]
-    routeType?: FeedbackType
+    routeName: string
     slug?: string
   }
   [PDF_VIEW_ROUTE]: {
@@ -145,9 +145,9 @@ export type RootRoutesParamsType = {
     shareUrl: string
   }
   [FEEDBACK_ROUTE]: RouteTitle & {
-    routeType: FeedbackType
+    routeName: string
     language: string
-    regionCode: string
+    regionCode: string | null
     query?: string
     slug?: string
     rating?: Rating

@@ -4,12 +4,12 @@ import React, { ReactElement, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
-import { FEEDBACK_QUERY_KEY, parseQueryParams, Rating, SEARCH_ROUTE, SendingStatusType } from 'shared'
-import { createFeedbackEndpoint, FeedbackType } from 'shared/api'
+import { FEEDBACK_QUERY_KEY, parseQueryParams, Rating, SEARCH_ROUTE } from 'shared'
+import { useSendFeedback } from 'shared/api'
 
 import { cmsApiBaseUrl } from '../constants/urls'
 import useQueryParam from '../hooks/useQueryParam'
-import useRegionContentParams from '../hooks/useRegionContentParams'
+import { useRouteParams } from '../hooks/useRegionContentParams'
 import { captureError } from '../utils/sentry'
 import Feedback from './Feedback'
 import Dialog from './base/Dialog'
@@ -17,22 +17,23 @@ import Snackbar from './base/Snackbar'
 
 type FeedbackContainerProps = {
   slug: string | null
+  regionCode: string | null
 }
 
-const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | null => {
+const FeedbackContainer = ({ slug, regionCode }: FeedbackContainerProps): ReactElement | null => {
   const [feedbackQueryParam, setFeedbackQueryParam] = useQueryParam(FEEDBACK_QUERY_KEY)
   const [queryParams] = useSearchParams()
   const { t } = useTranslation()
-  const { route, regionCode, languageCode } = useRegionContentParams()
+  const { route, languageCode } = useRouteParams()
   const { searchText } = parseQueryParams(queryParams)
   const query = route === SEARCH_ROUTE ? searchText : undefined
   const rating = typeof feedbackQueryParam === 'string' ? feedbackQueryParam : null
 
   const [comment, setComment] = useState<string>('')
   const [contactMail, setContactMail] = useState<string>('')
-  const [sendingStatus, setSendingStatus] = useState<SendingStatusType>('idle')
   const [snackbarOpen, setSnackbarOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState<string | undefined>(query)
+  const { sendingStatus, sendFeedback } = useSendFeedback(cmsApiBaseUrl, captureError)
 
   const setRating = (newRating: Rating | null) => setFeedbackQueryParam(newRating ?? true)
 
@@ -47,33 +48,21 @@ const FeedbackContainer = ({ slug }: FeedbackContainerProps): ReactElement | nul
     setSearchTerm(query)
   }
 
-  const handleSubmit = () => {
-    setSendingStatus('sending')
-
-    const request = async () => {
-      const feedbackEndpoint = createFeedbackEndpoint(cmsApiBaseUrl)
-      await feedbackEndpoint.request({
-        routeType: route as FeedbackType,
-        region: regionCode,
-        language: languageCode,
-        comment,
-        contactMail,
-        query,
-        slug: slug ?? undefined,
-        searchTerm,
-        rating,
-      })
-
-      setSendingStatus('successful')
-      setSnackbarOpen(true)
+  const handleSubmit = async () => {
+    const successful = await sendFeedback({
+      routeName: route,
+      region: regionCode,
+      language: languageCode,
+      comment,
+      contactMail,
+      query: searchTerm,
+      slug: slug ?? undefined,
+      rating,
+    })
+    setSnackbarOpen(true)
+    if (successful) {
       closeAndReset()
     }
-
-    request().catch(err => {
-      captureError(err)
-      setSendingStatus('failed')
-      setSnackbarOpen(true)
-    })
   }
 
   return (

@@ -18,6 +18,7 @@ import FailureSwitcherWithHelmet from '../components/FailureSwitcherWithHelmet'
 import Helmet from '../components/Helmet'
 import NewsListItem from '../components/NewsListItem'
 import RegionContentLayout, { RegionContentLayoutProps } from '../components/RegionContentLayout'
+import RegionContentToolbar from '../components/RegionContentToolbar'
 import SkeletonList from '../components/SkeletonList'
 import ToggleTextButtonGroup from '../components/ToggleTextButtonGroup'
 import H1 from '../components/base/H1'
@@ -59,6 +60,7 @@ const NewsPage = ({ languageCode, regionCode, region }: RegionRouteProps): React
     languageCode,
     pageTitle,
     slug: null,
+    toolbar: <RegionContentToolbar />,
   }
 
   if (response.error) {

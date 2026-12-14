@@ -7,9 +7,10 @@ import { SEARCH_ROUTE } from 'shared'
 import SearchFeedback from '../SearchFeedback'
 
 const mockRequest = jest.fn()
-jest.mock('shared/api', () => ({
-  ...jest.requireActual('shared/api'),
-  createFeedbackEndpoint: () => ({ request: mockRequest }),
+jest.mock('shared/api/endpoints/createFeedbackEndpoint', () => ({
+  ...jest.requireActual('shared/api/endpoints/createFeedbackEndpoint'),
+  __esModule: true,
+  default: () => ({ request: mockRequest }),
 }))
 
 const searchText = 'test'
@@ -67,12 +68,12 @@ describe('SearchFeedback', () => {
       await waitFor(() => expect(getByText('feedback:thanks.title')).toBeTruthy())
       expect(mockRequest).toHaveBeenCalledTimes(1)
       expect(mockRequest).toHaveBeenCalledWith({
-        routeType: SEARCH_ROUTE,
+        routeName: SEARCH_ROUTE,
         region: 'augsburg',
         language: 'de',
         comment: '',
         contactMail: '',
-        searchTerm: searchText,
+        query: searchText,
         rating: 'negative',
       })
       expect(router.state.location.search).not.toContain('feedback=')
