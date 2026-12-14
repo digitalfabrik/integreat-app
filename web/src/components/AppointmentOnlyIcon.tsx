@@ -28,7 +28,7 @@ const AppointmentOnlyIcon = ({ appointmentUrl }: AppointmentOnlyIconProps): Reac
             <Trans
               ns='places'
               i18nKey={$ => $.places.hours.appointment.make.description}
-              components={{ Link: appointmentUrl ? <StyledLink to={appointmentUrl} highlighted /> : <span /> }}
+              components={{ Link: appointmentUrl ? <StyledLink to={appointmentUrl} /> : <span /> }}
             />
           </Typography>
         </Stack>

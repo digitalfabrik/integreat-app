@@ -45,7 +45,7 @@ const OrganizationContentInfo = ({ organization }: OrganizationContentInfoProps)
               ns='categories'
               i18nKey={$ => $.categories.organization.description}
               values={{ organization: organization.name, domain: new URL(organization.url).hostname }}
-              components={{ Link: <Link to={organization.url} highlighted /> }}
+              components={{ Link: <Link to={organization.url} /> }}
             />
           </Typography>
         </Stack>
