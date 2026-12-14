@@ -114,7 +114,7 @@ export default (baseUrl: string): Endpoint<ParamsType, Record<string, never>> =>
       const isRegionContentFeedback = region !== null && REGION_CONTENT_ROUTES.includes(routeName)
       formData.append('category', isRegionContentFeedback ? DEFAULT_FEEDBACK_CATEGORY : FORWARD_FEEDBACK_CATEGORY)
 
-      const routeInformation = getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
+      const routeInformation = region === null || getFeedbackType(params) === null ? `    Route: ${routeName}` : ''
       const fullComment = `${comment}    Kontaktadresse: ${contactMail || 'Keine Angabe'}${routeInformation}`
       formData.append('comment', fullComment)
 

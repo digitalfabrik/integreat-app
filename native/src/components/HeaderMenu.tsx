@@ -154,9 +154,8 @@ const HeaderMenu = ({
             icon='dots-vertical'
             iconColor={theme.colors.onSurface}
             onPress={() => setVisible(!visible)}
-            accessibilityLabel={t($ => $.settings.title)}
+            accessibilityLabel={t($ => $.common.labels.menu)}
             accessibilityState={{ expanded: visible }}
-            testID='header-overflow-menu-button'
           />
         }>
         {withDividers(items)}

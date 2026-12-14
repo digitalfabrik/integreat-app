@@ -1,7 +1,6 @@
 import { RATING_NEGATIVE, RATING_POSITIVE } from '../../../constants/index.ts'
 import {
   CATEGORIES_ROUTE,
-  CHAT_ROUTE,
   IMPRINT_ROUTE,
   IMAGE_VIEW_ROUTE,
   EVENTS_ROUTE,
