@@ -8,7 +8,7 @@ import { Button } from 'react-native-paper'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import styled from 'styled-components/native'
 
-import { filterLanguages, LanguagesRouteType } from 'shared'
+import { filterLanguages, getLanguageNames, LanguagesRouteType } from 'shared'
 import { useLoadAsync } from 'shared/api'
 import { config } from 'translations'
 
@@ -67,7 +67,7 @@ const LanguageSelection = ({ navigation, route }: LanguageSelectionProps): React
   const currentLanguage = languages.find(lang => lang.code === languageCode)
   const filteredLanguages = loading ? languages : filterLanguages(languages, query, languageCode, config.sourceLanguage)
 
-  const userLanguageNames = !loading ? new Intl.DisplayNames([languageCode], { type: 'language' }) : null
+  const userLanguageNames = !loading ? getLanguageNames(languageCode) : null
 
   const selectorItems = filteredLanguages.map(({ code, name }) => {
     const isLanguageAvailable = availableLanguages.includes(code)

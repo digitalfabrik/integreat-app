@@ -47,17 +47,21 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
   const { region: regionCode } = parseQueryParams(searchParams)
   const [files, setFiles] = useState<SelectedFile[]>([])
   const [privacyPolicyAccepted, setPrivacyPolicyAccepted] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { mobile } = useDimensions()
-  const showAnalysis = location.state === ANALYSIS_STATE && files.length > 0
+  const showAnalysis = submitted && location.state === ANALYSIS_STATE && files.length > 0
 
   const fallbackBackTo = regionCode
     ? regionContentPath({ regionCode, languageCode })
     : pathnameFromRouteInformation({ route: REGIONS_ROUTE, languageCode })
 
-  const submit = () => navigate({ search: location.search }, { state: ANALYSIS_STATE })
+  const submit = () => {
+    setSubmitted(true)
+    navigate({ search: location.search }, { state: ANALYSIS_STATE })
+  }
 
   const startNewAnalysis = () => {
     files.forEach(({ url }) => URL.revokeObjectURL(url))

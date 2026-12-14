@@ -1,9 +1,8 @@
-import { DateTime } from 'luxon'
-
 import { ANALYSIS_STAGES, BESCHEID_ENDPOINT_URL } from '../../constants/bescheidCheck.ts'
-import { parseDate } from '../../utils/date.ts'
+import { countPages } from '../../utils/bescheidCheckUtils.ts'
 import FetchError from '../errors/FetchError.ts'
 import ResponseError from '../errors/ResponseError.ts'
+import mapBescheidCheckResultJson, { BescheidCheckResultType } from '../mapping/mapBescheidCheckResultJson.ts'
 import readServerEvents from '../readServerEvents.ts'
 import { JsonBescheidCheckErrorType, JsonBescheidCheckResultType, JsonBescheidCheckStageType } from '../types.ts'
 
@@ -14,40 +13,6 @@ const ANALYSIS_TIMEOUT = 300_000
 export class BescheidCheckAnalysisError extends Error {}
 
 type BescheidCheckStage = (typeof ANALYSIS_STAGES)[keyof typeof ANALYSIS_STAGES]
-
-export type BescheidCheckResultType = {
-  classification: { type: string; confidence: number; reason: string }
-  topic: string | null
-  actionRequired: boolean
-  deadline: { date: DateTime | null; text: string | null }
-  explanation: { title: string; content: string; url: string } | null
-  counseling: { question: string; counselingName: string; region: string } | null
-  pages: { pageNumber: number; originalHtml: string; translatedHtml: string }[]
-}
-
-const mapResult = ({
-  classification,
-  extracted_data: extractedData,
-  explanation,
-  counseling,
-  pages,
-}: JsonBescheidCheckResultType): BescheidCheckResultType => ({
-  classification,
-  topic: extractedData.topic ?? null,
-  actionRequired: !!extractedData.required_action,
-  deadline: { date: parseDate(extractedData.deadline_date) ?? null, text: extractedData.deadline_text ?? null },
-  explanation,
-  counseling: counseling && {
-    question: counseling.question,
-    counselingName: counseling.counseling_name,
-    region: counseling.region,
-  },
-  pages: pages.map(page => ({
-    pageNumber: page.page_no,
-    originalHtml: page.original_html,
-    translatedHtml: page.translated_html,
-  })),
-})
 
 // Returns a signal that aborts as soon as the passed signal aborts or the timeout is reached.
 // Not using AbortSignal.any since it doesn't exist before iOS 17.4 and would throw there.
@@ -99,7 +64,10 @@ const analyzeBescheid = async ({
 
   if (lastEvent?.event === 'result') {
     const result: JsonBescheidCheckResultType = JSON.parse(lastEvent.data)
-    return mapResult(result)
+    const filePageCounts = await Promise.all(
+      files.map(async file => ({ fileName: file.name, pageCount: await countPages(file) })),
+    ).catch(() => null)
+    return mapBescheidCheckResultJson(result, filePageCounts)
   }
   if (lastEvent?.event === 'error') {
     const { reason }: JsonBescheidCheckErrorType = JSON.parse(lastEvent.data)

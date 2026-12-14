@@ -39,5 +39,12 @@ const GlobalStyle = ({ theme }: { theme: Theme }): SerializedStyles =>
         minHeight: bottomSheetHandleHeight,
       },
     },
+
+    // Browsers don't print the dark backgrounds, so the contrast theme's light text would be unreadable on paper
+    '@media print': {
+      'body *': {
+        color: `${theme.palette.common.black} !important`,
+      },
+    },
   })
 export default GlobalStyle

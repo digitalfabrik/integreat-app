@@ -23,6 +23,7 @@ import {
   ACCEPTED_FILE_EXTENSION_NAMES,
   ACCEPTED_FILE_EXTENSIONS,
   BYTES_PER_MB,
+  hasExtension,
   MAX_FILE_SIZE_MB,
   MAX_FILES,
 } from 'shared'
@@ -91,11 +92,7 @@ type RejectedFileNames = {
 
 const noRejectedFileNames: RejectedFileNames = { unsupportedType: [], tooLarge: [], duplicate: [], tooMany: [] }
 
-// Checking the extension instead of the mime type, since browsers often report an empty type for heic files
-const hasExtension = (file: File, extensions: string[]): boolean =>
-  extensions.some(extension => file.name.toLowerCase().endsWith(extension))
-
-const isSupported = (file: File): boolean => hasExtension(file, ACCEPTED_FILE_EXTENSIONS)
+const isSupported = (file: File): boolean => hasExtension(file.name, ACCEPTED_FILE_EXTENSIONS)
 
 const isTooLarge = (file: File): boolean => file.size > MAX_FILE_SIZE_MB * BYTES_PER_MB
 
@@ -157,7 +154,7 @@ type SelectedFileListItemProps = {
 const SelectedFileListItem = ({ selectedFile, remove }: SelectedFileListItemProps): ReactElement => {
   const { t } = useTranslation()
   const { file, url } = selectedFile
-  const FileIcon = hasExtension(file, ['.pdf']) ? PictureAsPdfIcon : ImageIcon
+  const FileIcon = hasExtension(file.name, ['.pdf']) ? PictureAsPdfIcon : ImageIcon
 
   return (
     <StyledListItem disablePadding>

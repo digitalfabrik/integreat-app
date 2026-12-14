@@ -116,6 +116,14 @@
           }
         }
       }
+    },
+    "translation": {
+      "title": "Bescheid im Detail",
+      "description": "Hier kannst du den Originaltext und die vollständige Übersetzung ansehen.",
+      "aiTranslated": "KI-übersetzt",
+      "page": "Seite {{number}}",
+      "original": "Originaltext {{language}}",
+      "translation": "Übersetzung {{language}}"
     }
   },
   "categories": {
