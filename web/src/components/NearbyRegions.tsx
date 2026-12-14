@@ -1,5 +1,5 @@
-import RefreshIcon from '@mui/icons-material/Refresh'
-import IconButton from '@mui/material/IconButton'
+import MyLocationIcon from '@mui/icons-material/MyLocation'
+import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
 import React, { ReactElement } from 'react'
@@ -29,14 +29,14 @@ const NearbyRegions = ({ regions, language, filterText }: NearbyRegionsProps): R
     return (
       <Stack sx={{ paddingBlock: 1 }}>
         <StickyListSubheader>{t($ => $.userLocation.nearby)}</StickyListSubheader>
-        <Stack direction='row' sx={{ alignItems: 'center', justifyContent: 'space-between', paddingInline: 2 }}>
-          <ListItemText
-            primary={t($ => (userLocation ? $.regions.nearby.nothingFound : $.userLocation.locationAccessRequired))}
-          />
-          <IconButton aria-label={t($ => $.regions.nearby.refresh)} onClick={refresh}>
-            <RefreshIcon />
-          </IconButton>
-        </Stack>
+        {userLocation ? (
+          <ListItemText primary={t($ => $.regions.nearby.nothingFound)} sx={{ paddingInline: 2 }} />
+        ) : (
+          <ListItemButton onClick={refresh} sx={{ gap: 2 }}>
+            <ListItemText primary={t($ => $.userLocation.locationAccessRequired)} />
+            <MyLocationIcon color='action' />
+          </ListItemButton>
+        )}
       </Stack>
     )
   }

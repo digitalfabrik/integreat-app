@@ -1,7 +1,8 @@
 import Geolocation from '@react-native-community/geolocation'
 import { act, fireEvent, userEvent, waitFor } from '@testing-library/react-native'
 import React from 'react'
-import { check, PermissionStatus, request, RESULTS } from 'react-native-permissions'
+import { AppState } from 'react-native'
+import { check, openSettings, PermissionStatus, request, RESULTS } from 'react-native-permissions'
 
 import { createRegion } from 'shared/testing'
 
@@ -16,6 +17,7 @@ const { mocked } = jest
 const mockCheckPermission = mocked(check)
 const mockRequestPermission = mocked(request)
 const mockGetCurrentPosition = mocked(Geolocation.getCurrentPosition)
+const mockAddAppStateListener = mocked(AppState.addEventListener)
 
 describe('NearbyRegions', () => {
   beforeEach(() => {
@@ -93,7 +95,7 @@ describe('NearbyRegions', () => {
     expect(mockGetCurrentPosition).toHaveBeenCalledTimes(1)
   })
 
-  it('should show snackbar if permission is blocked on retry clicked', async () => {
+  it('should open settings if permission is blocked on press', async () => {
     mockCheckPermission.mockImplementation(async () => RESULTS.BLOCKED)
     let resolveRequest: (status: PermissionStatus) => void = () => undefined
     mockRequestPermission.mockImplementationOnce(
@@ -102,22 +104,23 @@ describe('NearbyRegions', () => {
           resolveRequest = resolve
         }),
     )
-    const { getByText, getByLabelText } = await renderNearbyRegions()
+    const { getByText, getByRole } = await renderNearbyRegions()
     await waitFor(() => expect(getByText('userLocation:noPermission')).toBeTruthy())
     expect(mockCheckPermission).toHaveBeenCalledTimes(1)
     expect(showSnackbar).not.toHaveBeenCalled()
-    const retryDetermineLocationButton = getByLabelText('regions:nearby.refresh')
-    await user.press(retryDetermineLocationButton)
+    const enableLocationButton = getByRole('button', { name: 'userLocation:noPermission' })
+    await user.press(enableLocationButton)
     expect(getByText('userLocation:loading')).toBeTruthy()
     await act(() => resolveRequest(RESULTS.BLOCKED))
     await waitFor(() => expect(getByText('userLocation:noPermission')).toBeTruthy())
-    await waitFor(() => expect(showSnackbar).toHaveBeenCalled())
+    await waitFor(() => expect(openSettings).toHaveBeenCalledTimes(1))
+    expect(showSnackbar).not.toHaveBeenCalled()
     expect(mockCheckPermission).toHaveBeenCalledTimes(1)
     expect(mockRequestPermission).toHaveBeenCalledTimes(1)
     expect(mockGetCurrentPosition).not.toHaveBeenCalled()
   })
 
-  it('should determine location if permission is granted on retry click', async () => {
+  it('should determine location if permission is granted on press', async () => {
     mockCheckPermission.mockImplementationOnce(async () => RESULTS.BLOCKED)
     let resolveRequest: (status: PermissionStatus) => void = () => undefined
     mockRequestPermission.mockImplementationOnce(
@@ -127,12 +130,12 @@ describe('NearbyRegions', () => {
         }),
     )
     mockGetCurrentPosition.mockImplementationOnce(setPosition => setPosition(augsburgCoordinates))
-    const { queryByText, getByText, getByLabelText } = await renderNearbyRegions()
+    const { queryByText, getByText, getByRole } = await renderNearbyRegions()
     await waitFor(() => expect(getByText('userLocation:noPermission')).toBeTruthy())
     expect(mockCheckPermission).toHaveBeenCalledTimes(1)
     await waitFor(() => expect(queryByText('Stadt Augsburg')).toBeFalsy())
-    const retryDetermineLocationButton = getByLabelText('regions:nearby.refresh')
-    await user.press(retryDetermineLocationButton)
+    const enableLocationButton = getByRole('button', { name: 'userLocation:noPermission' })
+    await user.press(enableLocationButton)
     expect(getByText('userLocation:loading')).toBeTruthy()
     await act(() => resolveRequest(RESULTS.GRANTED))
     await waitFor(() => expect(getByText('Stadt Augsburg')).toBeTruthy())
@@ -142,7 +145,7 @@ describe('NearbyRegions', () => {
     expect(showSnackbar).not.toHaveBeenCalled()
   })
 
-  it('should request permission and determine location on retry if not granted yet', async () => {
+  it('should request permission and determine location on press if not granted yet', async () => {
     mockCheckPermission.mockImplementation(async () => RESULTS.BLOCKED)
     let resolveRequest: (status: PermissionStatus) => void = () => undefined
     mockRequestPermission.mockImplementationOnce(
@@ -152,12 +155,12 @@ describe('NearbyRegions', () => {
         }),
     )
     mockGetCurrentPosition.mockImplementationOnce(setPosition => setPosition(augsburgCoordinates))
-    const { queryByText, getByText, getByLabelText } = await renderNearbyRegions()
+    const { queryByText, getByText, getByRole } = await renderNearbyRegions()
     await waitFor(() => expect(getByText('userLocation:noPermission')).toBeTruthy())
     expect(mockCheckPermission).toHaveBeenCalledTimes(1)
     await waitFor(() => expect(queryByText('Stadt Augsburg')).toBeFalsy())
-    const retryDetermineLocationButton = getByLabelText('regions:nearby.refresh')
-    await user.press(retryDetermineLocationButton)
+    const enableLocationButton = getByRole('button', { name: 'userLocation:noPermission' })
+    await user.press(enableLocationButton)
     expect(getByText('userLocation:loading')).toBeTruthy()
     await act(() => resolveRequest(RESULTS.GRANTED))
     await waitFor(() => expect(getByText('Stadt Augsburg')).toBeTruthy())
@@ -170,5 +173,19 @@ describe('NearbyRegions', () => {
     await fireEvent.press(getByText('Stadt Augsburg'))
     expect(navigateToDashboard).toHaveBeenCalledTimes(1)
     expect(navigateToDashboard).toHaveBeenCalledWith(regions[0])
+  })
+
+  it('should determine location when returning to the app after granting permission in settings', async () => {
+    mockCheckPermission.mockImplementationOnce(async () => RESULTS.BLOCKED)
+    mockGetCurrentPosition.mockImplementationOnce(setPosition => setPosition(augsburgCoordinates))
+    const { getByText } = await renderNearbyRegions()
+    await waitFor(() => expect(getByText('userLocation:noPermission')).toBeTruthy())
+
+    mockCheckPermission.mockImplementationOnce(async () => RESULTS.GRANTED)
+    const onAppStateChange = mockAddAppStateListener.mock.calls.at(-1)?.[1]
+    await act(() => onAppStateChange?.('active'))
+
+    await waitFor(() => expect(getByText('Stadt Augsburg')).toBeTruthy())
+    expect(mockRequestPermission).not.toHaveBeenCalled()
   })
 })

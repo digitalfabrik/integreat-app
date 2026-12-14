@@ -1,14 +1,13 @@
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
-import styled, { useTheme } from 'styled-components/native'
+import { List as PaperList, ListIconProps } from 'react-native-paper'
+import styled from 'styled-components/native'
 
 import { getNearbyRegions } from 'shared'
 import { RegionModel } from 'shared/api'
 
 import useUserLocation from '../hooks/useUserLocation'
 import RegionEntry from './RegionEntry'
-import Icon from './base/Icon'
-import IconButton from './base/IconButton'
 import Text from './base/Text'
 
 const NearbyMessageContainer = styled.View({
@@ -16,9 +15,8 @@ const NearbyMessageContainer = styled.View({
   flexDirection: 'row',
   justifyContent: 'space-between',
 })
-const RetryButtonContainer = styled.View({
-  height: 46,
-})
+
+const renderLocationIcon = (props: Omit<ListIconProps, 'icon'>) => <PaperList.Icon {...props} icon='crosshairs-gps' />
 
 type NearbyRegionsProps = {
   regions: RegionModel[]
@@ -31,24 +29,17 @@ const NearbyRegions = ({ regions, navigateToDashboard, filterText }: NearbyRegio
     requestPermissionInitially: false,
   })
   const { t } = useTranslation()
-  const theme = useTheme()
 
   if (!userLocation) {
     return (
-      <NearbyMessageContainer>
-        <Text variant='body2' style={{ paddingTop: 16 }}>
-          {t($ => $.userLocation[message])}
-        </Text>
-        <RetryButtonContainer>
-          {status !== 'loading' && (
-            <IconButton
-              icon={<Icon color={theme.colors.onSurfaceVariant} source='refresh' />}
-              onPress={refreshPermissionAndLocation}
-              accessibilityLabel={t($ => $.regions.nearby.refresh)}
-            />
-          )}
-        </RetryButtonContainer>
-      </NearbyMessageContainer>
+      <PaperList.Item
+        title={t($ => $.userLocation[message])}
+        titleNumberOfLines={0}
+        right={renderLocationIcon}
+        onPress={() => refreshPermissionAndLocation({ openSettingsIfBlocked: true })}
+        disabled={status === 'loading'}
+        role='button'
+      />
     )
   }
 

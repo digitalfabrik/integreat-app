@@ -56,7 +56,11 @@ describe('useUserLocation', () => {
           onPress={() => refreshPermissionAndLocation({ showSnackbarIfBlocked: false })}
         />
         <Button
-          title='regions:nearby.refresh'
+          title='refresh w. request and settings'
+          onPress={() => refreshPermissionAndLocation({ openSettingsIfBlocked: true })}
+        />
+        <Button
+          title='refresh w/o request'
           onPress={() => {
             refreshPermissionAndLocation({ requestPermission: false, showSnackbarIfBlocked: false })
           }}
@@ -125,7 +129,7 @@ describe('useUserLocation', () => {
     mockGetCurrentPosition.mockImplementationOnce((setPosition: (position: GeolocationResponse) => void) =>
       setPosition({ ...augsburgCoordinates, coords: { ...augsburgCoordinates.coords, longitude: 0, latitude: 0 } }),
     )
-    await fireEvent.press(getByText('regions:nearby.refresh'))
+    await fireEvent.press(getByText('refresh w/o request'))
 
     await waitFor(() => expect(getByText(`longitude: 0`)).toBeTruthy())
     expect(getByText(`latitude: 0`)).toBeTruthy()
@@ -135,7 +139,7 @@ describe('useUserLocation', () => {
         setError &&
         setError({ code: 2, message: 'timeout', POSITION_UNAVAILABLE: 0, PERMISSION_DENIED: 1, TIMEOUT: 2 }),
     )
-    await fireEvent.press(getByText('regions:nearby.refresh'))
+    await fireEvent.press(getByText('refresh w/o request'))
 
     await waitFor(() => expect(getByText('timeout')).toBeTruthy())
   })
@@ -192,6 +196,36 @@ describe('useUserLocation', () => {
     expect(showSnackbar).not.toHaveBeenCalled()
     expect(mockGetCurrentPosition).not.toHaveBeenCalled()
     expect(mockCheckPermission).not.toHaveBeenCalled()
+  })
+
+  it('should open settings if permission was blocked before', async () => {
+    mockCheckPermission.mockImplementation(async () => RESULTS.BLOCKED)
+    mockRequestPermission.mockImplementationOnce(async () => RESULTS.BLOCKED)
+    const { getByText } = await renderMockComponent(false)
+    await waitFor(() => expect(getByText('noPermission')).toBeTruthy())
+
+    await user.press(getByText('refresh w. request and settings'))
+
+    await waitFor(() => expect(openSettings).toHaveBeenCalledTimes(1))
+    expect(showSnackbar).not.toHaveBeenCalled()
+    expect(mockGetCurrentPosition).not.toHaveBeenCalled()
+  })
+
+  it('should show snackbar if permission was just denied in the system dialog and open settings on the next press', async () => {
+    mockCheckPermission.mockImplementation(async () => RESULTS.DENIED)
+    mockRequestPermission.mockImplementation(async () => RESULTS.BLOCKED)
+    const { getByText } = await renderMockComponent(false)
+    await waitFor(() => expect(getByText('noPermission')).toBeTruthy())
+
+    await user.press(getByText('refresh w. request and settings'))
+
+    await waitFor(() => expect(showSnackbar).toHaveBeenCalledTimes(1))
+    expect(openSettings).not.toHaveBeenCalled()
+
+    await user.press(getByText('refresh w. request and settings'))
+
+    await waitFor(() => expect(openSettings).toHaveBeenCalledTimes(1))
+    expect(showSnackbar).toHaveBeenCalledTimes(1)
   })
 
   it('should request permission if initially denied', async () => {
