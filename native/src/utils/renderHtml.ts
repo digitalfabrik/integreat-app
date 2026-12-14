@@ -78,7 +78,7 @@ const renderJS = (
     }
   })();
 
-  (function adjustForContrastTheme() {
+  (function adjustForDarkTheme() {
     const allElements = document.querySelectorAll('*');
     allElements.forEach(element => {
       if (element instanceof HTMLElement && element.style.color === 'rgb(0, 0, 0)') {

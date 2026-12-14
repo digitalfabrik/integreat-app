@@ -22,10 +22,10 @@ export type SendingStatusType = 'idle' | 'sending' | 'failed' | 'successful'
 export const RATING_POSITIVE: Rating = 'positive'
 export const RATING_NEGATIVE: Rating = 'negative'
 
-export type ThemeType = 'light' | 'contrast'
+export type ThemeType = 'light' | 'dark'
 
 export const THEME_LIGHT: ThemeType = 'light'
-export const THEME_CONTRAST: ThemeType = 'contrast'
+export const THEME_DARK: ThemeType = 'dark'
 
 export const REGION_SEARCH_EXAMPLE = 'Landkreis München'
 

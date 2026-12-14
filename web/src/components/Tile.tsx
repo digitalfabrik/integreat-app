@@ -24,7 +24,7 @@ const Outline = styled('div')(({ theme }) => ({
   borderRadius: 24,
   overflow: 'hidden',
 
-  ...(theme.isContrastTheme && {
+  ...(theme.dark && {
     ':hover': {
       boxShadow: `0 0 0 8px ${theme.palette.secondary.main}`,
     },
@@ -41,7 +41,7 @@ const StyledImage = styled('img')(({ theme }) => ({
     transform: 'scale(1.01)',
   },
 
-  ...(theme.isContrastTheme && {
+  ...(theme.dark && {
     filter: 'invert(1) saturate(0) brightness(7)',
   }),
 }))

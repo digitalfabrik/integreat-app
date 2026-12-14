@@ -368,7 +368,7 @@
       "description": "Vastaanota push-ilmoituksia viimeisimmistä paikallisista uutisista"
     },
     "contrast": {
-      "title": "Suuri kontrasti (beta)",
+      "title": "Suuri kontrasti",
       "description": "Suuren kontrastin tila parantaa luettavuutta"
     },
     "externalSources": {

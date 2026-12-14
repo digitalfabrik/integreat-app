@@ -368,7 +368,7 @@
       "description": "Otrzymuj powiadomienia push z najnowszymi wiadomościami lokalnymi"
     },
     "contrast": {
-      "title": "Wysoki kontrast (beta)",
+      "title": "Wysoki kontrast",
       "description": "Tryb wysokiego kontrastu poprawia czytelność"
     },
     "externalSources": {

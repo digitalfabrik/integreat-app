@@ -368,7 +368,7 @@
       "description": "Push-értesítések fogadása a legfrissebb helyi hírekről"
     },
     "contrast": {
-      "title": "Nagy kontraszt (béta)",
+      "title": "Nagy kontraszt",
       "description": "A kontrasztos mód javítja az olvashatóságot"
     },
     "externalSources": {

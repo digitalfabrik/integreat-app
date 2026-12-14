@@ -21,7 +21,7 @@ const StyledListItem = styled(ListItem)({
 const StyledImage = styled('img')(({ theme }) => ({
   width: 40,
   height: 40,
-  filter: theme.isContrastTheme ? 'invert(1)' : 'none',
+  filter: theme.dark ? 'invert(1)' : 'none',
   objectFit: 'contain',
 }))
 const StyledListItemButton = styled(ListItemButton)({

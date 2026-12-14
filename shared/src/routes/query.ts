@@ -6,12 +6,11 @@ import {
   Rating,
   RATING_NEGATIVE,
   RATING_POSITIVE,
-  THEME_CONTRAST,
-  THEME_LIGHT,
   ThemeType,
 } from '../constants/index.ts'
 import { parseDate } from '../utils/date.ts'
 import { safeParseInt } from '../utils/index.ts'
+import { parseTheme } from '../utils/theme.ts'
 import { NonNullableRouteInformationType } from './RouteInformationTypes.ts'
 import { PLACES_ROUTE, SEARCH_ROUTE } from './index.ts'
 
@@ -76,9 +75,6 @@ export type QueryParams = {
   end: DateTime | undefined
   region: string | undefined
 }
-
-const parseTheme = (theme: string | null): ThemeType | undefined =>
-  theme === THEME_LIGHT || theme === THEME_CONTRAST ? theme : undefined
 
 const parseFeedback = (value: string | null): Rating | true | undefined => {
   if (value === RATING_POSITIVE || value === RATING_NEGATIVE) {
