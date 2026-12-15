@@ -1,8 +1,6 @@
-import { fireEvent } from '@testing-library/react'
 import { DateTime } from 'luxon'
 import React from 'react'
 
-import { RATING_NEGATIVE, RATING_POSITIVE } from 'shared'
 import { ChatMessageModel } from 'shared/api'
 import { createChatMessage } from 'shared/testing'
 
@@ -13,43 +11,21 @@ window.HTMLElement.prototype.scrollIntoView = jest.fn()
 jest.useFakeTimers()
 
 const retrySend = jest.fn()
-const onSubmitFeedback = jest.fn()
-const onCommentChanged = jest.fn()
-const closeAlert = jest.fn()
-const onCloseFeedback = jest.fn()
+const sendNote = jest.fn()
 
-const feedbackProps = {
-  showFeedback: false,
-  rating: null,
-  comment: '',
-  onCommentChanged,
-  onSubmitFeedback,
-  sendingStatus: 'idle',
-  closeAlert,
-  onCloseFeedback,
-} as const
-
-const render = (
-  messages: ChatMessageModel[],
-  isTyping: boolean,
-  props: Partial<typeof feedbackProps> | Record<string, unknown> = {},
-) =>
+const render = (messages: ChatMessageModel[], isTyping: boolean) =>
   renderWithRouterAndTheme(
     <ChatConversation
+      chatId='test-chat-id'
       retrySend={retrySend}
+      sendNote={sendNote}
       messages={messages}
       botTyping={isTyping}
       openUrl={jest.fn()}
-      {...feedbackProps}
-      {...props}
     />,
   )
 
 describe('ChatConversation', () => {
-  beforeEach(() => {
-    jest.clearAllMocks()
-  })
-
   const testMessages: ChatMessageModel[] = [
     createChatMessage({
       id: 1,
@@ -152,11 +128,12 @@ describe('ChatConversation', () => {
     expect(queryByLabelText('chat:typing')).toBeTruthy()
     rerender(
       <ChatConversation
+        chatId='test-chat-id'
+        sendNote={jest.fn()}
         retrySend={retrySend}
         messages={[...testMessages, botMessage]}
         botTyping={false}
         openUrl={jest.fn()}
-        {...feedbackProps}
       />,
     )
     expect(queryByLabelText('chat:typing')).toBeNull()
@@ -185,42 +162,6 @@ describe('ChatConversation', () => {
       expect(avatar).toHaveAttribute('aria-label', expected.label)
       expect(avatar).toHaveStyle(`opacity: ${expected.opacity}`)
       expect(grandparent?.textContent).toMatch(expected.text)
-    })
-  })
-
-  describe('feedback', () => {
-    const yesButton = { name: 'chat:feedback.yes' }
-    const noButton = { name: 'chat:feedback.no' }
-
-    it('should not display feedback if showFeedback is false', () => {
-      const { queryByRole } = render(testMessages2, false)
-      expect(queryByRole('button', yesButton)).toBeNull()
-    })
-
-    it('should display feedback and send the positive feedback', () => {
-      const { getByRole } = render(testMessages2, false, { showFeedback: true })
-
-      fireEvent.click(getByRole('button', yesButton))
-      expect(onSubmitFeedback).toHaveBeenCalledWith(RATING_POSITIVE)
-    })
-
-    it('should display the success alert after positive feedback', () => {
-      const { getByText, queryByRole } = render(testMessages2, false, { sendingStatus: 'successful' })
-
-      expect(getByText('feedback:thanks.title')).toBeTruthy()
-      expect(queryByRole('button', yesButton)).toBeNull()
-    })
-
-    it('should display feedback and send the negative feedback', () => {
-      const { getByRole } = render(testMessages2, false, { showFeedback: true })
-
-      fireEvent.click(getByRole('button', noButton))
-      expect(onSubmitFeedback).toHaveBeenCalledWith(RATING_NEGATIVE)
-    })
-
-    it('should display an error alert if sending failed', () => {
-      const { getByText } = render(testMessages2, false, { showFeedback: true, sendingStatus: 'failed' })
-      expect(getByText('error:unknownError')).toBeTruthy()
     })
   })
 })

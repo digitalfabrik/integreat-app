@@ -9,11 +9,8 @@ export const chatIdKey = (regionCode: string): string => `${CHAT_ID_STORAGE_KEY}
 export const chatSeenMessagesKey = (regionCode: string): string =>
   `${CHAT_SEEN_MESSAGE_COUNT_STORAGE_KEY}-${regionCode}`
 
-// Internal note for the consultants in Zammad, not visible to the user
-export const createChatFeedbackNote = (rating: Rating, comment = ''): string => {
-  const ratingLine = `Feedback: ${rating === RATING_POSITIVE ? 'positiv' : 'negativ'}`
-  const trimmedComment = comment.trim()
-  return trimmedComment.length > 0 ? `${ratingLine}\nKommentar: ${trimmedComment}` : ratingLine
-}
+// Feedback is sent as internal notes, which are only visible to the consultants in Zammad
+export const createChatRatingNote = (rating: Rating): string =>
+  `Feedback: ${rating === RATING_POSITIVE ? 'positiv' : 'negativ'}`
 
-export default createChatFeedbackNote
+export const createChatCommentNote = (comment: string): string => `Kommentar: ${comment.trim()}`
