@@ -35,7 +35,7 @@ platform :android do
 
   desc "Download Gradle dependencies"
   lane :dependencies do
-    gradle(task: "androidDependencies")
+    gradle(task: ":app:dependencies")
   end
 
   # The following parameters have to be passed:
