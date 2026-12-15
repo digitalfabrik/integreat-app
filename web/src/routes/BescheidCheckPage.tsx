@@ -15,16 +15,20 @@ import {
   regionContentPath,
   REGIONS_ROUTE,
 } from 'shared'
+import { createRegionEndpoint } from 'shared/api'
 
 import BackButton from '../components/BackButton'
 import BescheidCheckAnalysis from '../components/BescheidCheckAnalysis'
 import BescheidCheckFileSelection from '../components/BescheidCheckFileSelection'
+import FailureSwitcherWithHelmet from '../components/FailureSwitcherWithHelmet'
 import { SelectedFile } from '../components/FileSelection'
 import Footer from '../components/Footer'
 import GeneralHeader from '../components/GeneralHeader'
 import Layout from '../components/Layout'
 import H1 from '../components/base/H1'
+import { cmsApiBaseUrl } from '../constants/urls'
 import useDimensions from '../hooks/useDimensions'
+import useQueryFromEndpoint from '../hooks/useQueryFromEndpoint'
 
 const ANALYSIS_STATE = 'analysis'
 
@@ -52,7 +56,16 @@ const BescheidCheckPage = ({ languageCode }: BescheidCheckPageProps): ReactEleme
   const navigate = useNavigate()
   const { t } = useTranslation()
   const { mobile } = useDimensions()
+  const { error } = useQueryFromEndpoint(createRegionEndpoint, cmsApiBaseUrl, { region: BESCHEID_CHECK_ROUTE })
   const showAnalysis = submitted && location.state === ANALYSIS_STATE && files.length > 0
+
+  if (error) {
+    return (
+      <Layout header={<GeneralHeader languageCode={languageCode} />} footer={<Footer />}>
+        <FailureSwitcherWithHelmet error={error} />
+      </Layout>
+    )
+  }
 
   const fallbackBackTo = regionCode
     ? regionContentPath({ regionCode, languageCode })

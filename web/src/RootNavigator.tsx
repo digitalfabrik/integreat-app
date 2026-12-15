@@ -71,7 +71,9 @@ const RootNavigator = ({ setContentLanguage }: RootNavigatorProps): ReactElement
       <Route path={RoutePatterns[NOT_FOUND_ROUTE]} element={<NotFoundPage />} />
       <Route path={RoutePatterns[EXTERNAL_SOURCES_ROUTE]} element={<ExternalSourcesPage languageCode={language} />} />
       <Route path={RoutePatterns[OPEN_SOURCE_ROUTE]} element={<OpenSourcePage languageCode={language} />} />
-      <Route path={RoutePatterns[BESCHEID_CHECK_ROUTE]} element={<BescheidCheckPage languageCode={language} />} />
+      {!fixedRegion && (
+        <Route path={RoutePatterns[BESCHEID_CHECK_ROUTE]} element={<BescheidCheckPage languageCode={language} />} />
+      )}
       <Route
         path={regionContentPattern}
         element={
