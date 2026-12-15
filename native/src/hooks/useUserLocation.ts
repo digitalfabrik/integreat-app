@@ -1,5 +1,5 @@
 import Geolocation, { GeolocationError } from '@react-native-community/geolocation'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Platform } from 'react-native'
 import {
@@ -67,6 +67,7 @@ type UseUserLocationProps = {
 
 type RequestPermissionAndLocationOptions = {
   showSnackbarIfBlocked?: boolean
+  openSettingsIfBlocked?: boolean
   requestPermission?: boolean
 }
 
@@ -78,12 +79,15 @@ const initialState: LocationStateType = { status: 'loading', message: 'loading',
 
 const useUserLocation = ({ requestPermissionInitially }: UseUserLocationProps): UseUserLocationReturn => {
   const [locationState, setLocationState] = useState<LocationStateType>(initialState)
+  // Settings are only opened once the permission was already blocked, not right after the user denied the system dialog
+  const wasBlockedRef = useRef(false)
   const showSnackbar = useSnackbar()
   const { t } = useTranslation()
 
   const refreshPermissionAndLocation = useCallback(
     async ({
       showSnackbarIfBlocked = true,
+      openSettingsIfBlocked = false,
       requestPermission = true,
     }: RequestPermissionAndLocationOptions = {}): Promise<LocationStateType | null> => {
       setLocationState(previous => ({ ...previous, message: 'loading', status: 'loading' }))
@@ -95,6 +99,7 @@ const useUserLocation = ({ requestPermissionInitially }: UseUserLocationProps): 
       }
 
       if (locationPermissionStatus === RESULTS.GRANTED) {
+        wasBlockedRef.current = false
         const location = await getUserLocation()
         setLocationState(location)
         return location
@@ -102,11 +107,18 @@ const useUserLocation = ({ requestPermissionInitially }: UseUserLocationProps): 
 
       setLocationState({ message: 'noPermission', status: 'unavailable', userLocation: null })
 
-      if (requestPermission && showSnackbarIfBlocked && locationPermissionStatus === RESULTS.BLOCKED) {
-        showSnackbar({
-          text: t($ => $.userLocation.noPermission),
-          action: { label: t($ => $.settings.title), onPress: openSettings },
-        })
+      if (requestPermission && locationPermissionStatus === RESULTS.BLOCKED) {
+        if (openSettingsIfBlocked && wasBlockedRef.current) {
+          await openSettings()
+        } else if (showSnackbarIfBlocked) {
+          showSnackbar({
+            text: t($ => $.userLocation.noPermission),
+            action: { label: t($ => $.settings.title), onPress: openSettings },
+          })
+        }
+      }
+      if (locationPermissionStatus === RESULTS.BLOCKED) {
+        wasBlockedRef.current = true
       }
       return null
     },

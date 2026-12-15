@@ -1,0 +1,7 @@
+issue_key: 4498
+show_in_stores: true
+platforms:
+  - android
+  - ios
+en: Location access for nearby regions is easier to enable. Tapping the hint asks for permission or opens the settings directly.
+de: Der Standortzugriff für Regionen in der Nähe lässt sich leichter aktivieren. Ein Tippen auf den Hinweis fragt die Berechtigung an oder öffnet direkt die Einstellungen.
