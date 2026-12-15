@@ -74,6 +74,7 @@ jest.mock('@sentry/react-native', () => ({
   init: jest.fn(),
   captureException: jest.fn(),
   addBreadcrumb: jest.fn(),
+  setUser: jest.fn(),
 }))
 
 jest.mock('react-native-worklets', () => require('react-native-worklets/src/mock'))
