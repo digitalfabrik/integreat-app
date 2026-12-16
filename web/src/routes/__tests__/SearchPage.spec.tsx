@@ -6,6 +6,7 @@ import { ExtendedDocumentModel } from 'shared/api'
 import { createCategory, createEvent, createPlace, createRegion } from 'shared/testing'
 
 import useLoadSearchDocuments from '../../hooks/useLoadSearchDocuments'
+import { SEARCH_HISTORY_STORAGE_KEY } from '../../hooks/useLocalStorage'
 import { renderRoute } from '../../testing/render'
 import SearchPage from '../SearchPage'
 import { RoutePatterns } from '../index'
@@ -47,7 +48,10 @@ describe('SearchPage', () => {
     error: null,
   }
 
-  mocked(useLoadSearchDocuments).mockImplementation(() => hookReturn)
+  beforeEach(() => {
+    localStorage.clear()
+    mocked(useLoadSearchDocuments).mockImplementation(() => hookReturn)
+  })
 
   const pathname = pathnameFromRouteInformation({
     route: SEARCH_ROUTE,
@@ -154,6 +158,85 @@ describe('SearchPage', () => {
 
     await waitFor(() => {
       expect(router.state.location.search).toBe('?chat=true')
+    })
+  })
+
+  describe('result type filter', () => {
+    it('should only show filters for types contained in the results', () => {
+      mocked(useLoadSearchDocuments).mockImplementation(() => ({
+        ...hookReturn,
+        data: [...categoryModels, ...placeModels],
+      }))
+      const { getByRole, queryByRole } = renderSearch({ query: '?query=Arbeit' })
+
+      expect(getByRole('button', { name: 'search:types.all' })).toBeTruthy()
+      expect(getByRole('button', { name: 'search:types.categories' })).toBeTruthy()
+      expect(getByRole('button', { name: 'search:types.places' })).toBeTruthy()
+      expect(queryByRole('button', { name: 'search:types.events' })).toBeNull()
+    })
+
+    it('should filter the results by type', async () => {
+      const { getByRole, getAllByText, queryByText, router } = renderSearch({ query: '?query=Arbeit' })
+
+      fireEvent.click(getByRole('button', { name: 'search:types.events' }))
+
+      await waitFor(() => expect(router.state.location.search).toContain('resultType=events'))
+      expect(getAllByText(event0.title)).toBeTruthy()
+      expect(queryByText(category1.title)).toBeNull()
+      expect(queryByText(place0.title)).toBeNull()
+
+      fireEvent.click(getByRole('button', { name: 'search:types.all' }))
+
+      await waitFor(() => expect(router.state.location.search).not.toContain('resultType='))
+      expect(getAllByText(category1.title)).toBeTruthy()
+    })
+  })
+
+  describe('search history', () => {
+    const setSearchHistory = (searchHistory: string[]) =>
+      localStorage.setItem(SEARCH_HISTORY_STORAGE_KEY, JSON.stringify(searchHistory))
+    const getSearchHistory = () => JSON.parse(localStorage.getItem(SEARCH_HISTORY_STORAGE_KEY) ?? '[]')
+
+    it('should only show the search hint and history if no query is entered', () => {
+      setSearchHistory(['Arbeit'])
+      const { getByText, queryByText, getByPlaceholderText } = renderSearch()
+
+      expect(getByText('search:hint')).toBeTruthy()
+      expect(getByText('search:recentSearches')).toBeTruthy()
+
+      fireEvent.change(getByPlaceholderText('search:searchContent'), { target: { value: 'Wohnung' } })
+
+      expect(queryByText('search:hint')).toBeNull()
+      expect(queryByText('search:recentSearches')).toBeNull()
+    })
+
+    it('should search for a recent search', () => {
+      setSearchHistory(['Arbeit'])
+      const { getByText, getByPlaceholderText } = renderSearch()
+
+      fireEvent.click(getByText('Arbeit'))
+
+      expect(getByPlaceholderText('search:searchContent')).toHaveValue('Arbeit')
+    })
+
+    it('should add the query to the search history when the search input loses focus', () => {
+      setSearchHistory(['Wohnung', 'arbeit'])
+      const { getByPlaceholderText } = renderSearch()
+
+      fireEvent.change(getByPlaceholderText('search:searchContent'), { target: { value: 'Arbeit ' } })
+      fireEvent.blur(getByPlaceholderText('search:searchContent'))
+
+      expect(getSearchHistory()).toEqual(['Arbeit', 'Wohnung'])
+    })
+
+    it('should clear the search history', () => {
+      setSearchHistory(['Arbeit'])
+      const { getByRole, queryByText } = renderSearch()
+
+      fireEvent.click(getByRole('button', { name: 'search:clearSearchHistory' }))
+
+      expect(queryByText('Arbeit')).toBeNull()
+      expect(getSearchHistory()).toEqual([])
     })
   })
 })

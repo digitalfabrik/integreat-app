@@ -5,6 +5,7 @@ import AmalNewsLogo from '../../../assets/icons/amal-news.svg'
 import EditLocationIcon from '../../../assets/icons/edit-location.svg'
 import FeedbackHintIcon from '../../../assets/icons/feedback-hint.svg'
 import NotAccessibleIcon from '../../../assets/icons/not-accessible.svg'
+import SearchHistoryIcon from '../../../assets/icons/searchHistory.svg'
 import SprungbrettIcon from '../../../assets/icons/sprungbrett.svg'
 import TuNewsLogo from '../../../assets/icons/tu-news.svg'
 import IntroLanguageIcon from '../../../assets/intro/language.svg'
@@ -28,6 +29,7 @@ export {
   IntroSearchIcon,
   IntroWelcomeIcon,
   NotAccessibleIcon,
+  SearchHistoryIcon,
   SprungbrettIcon,
   TuNewsLogo,
 }

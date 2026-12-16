@@ -5,6 +5,9 @@ import { useTranslation } from 'react-i18next'
 import { useSearchParams } from 'react-router'
 
 import {
+  addToSearchHistory,
+  filterSearchResultsByType,
+  getSearchResultType,
   parseHTML,
   pathnameFromRouteInformation,
   SEARCH_ROUTE,
@@ -16,28 +19,35 @@ import {
 import { ExtendedDocumentModel } from 'shared/api'
 import { config } from 'translations'
 
+import { SearchHistoryIcon } from '../assets'
 import FailureSwitcherWithHelmet from '../components/FailureSwitcherWithHelmet'
 import Helmet from '../components/Helmet'
 import RegionContentLayout, { RegionContentLayoutProps } from '../components/RegionContentLayout'
 import SearchFeedback from '../components/SearchFeedback'
+import SearchHistory from '../components/SearchHistory'
 import SearchInput from '../components/SearchInput'
 import SearchListItem from '../components/SearchListItem'
+import SearchResultTypeFilter from '../components/SearchResultTypeFilter'
 import SkeletonList from '../components/SkeletonList'
 import List from '../components/base/List'
+import Svg from '../components/base/Svg'
 import { cmsApiBaseUrl } from '../constants/urls'
 import useCaptureError from '../hooks/useCaptureError'
 import useLoadSearchDocuments from '../hooks/useLoadSearchDocuments'
+import useLocalStorage, { SEARCH_HISTORY_STORAGE_KEY } from '../hooks/useLocalStorage'
+import useQueryParam from '../hooks/useQueryParam'
 import { RegionRouteProps } from './index'
 
-type SearchProps = {
+type SearchResultsProps = {
   query: string
   loading: boolean
   results: ExtendedDocumentModel[]
   isChatEnabled: boolean
 }
 
-const SearchResults = ({ query, loading, results, isChatEnabled }: SearchProps): ReactElement | null => {
+const SearchResults = ({ query, loading, results, isChatEnabled }: SearchResultsProps): ReactElement | null => {
   const { t } = useTranslation()
+  const [resultType, setResultType] = useQueryParam('resultType', { replace: true })
 
   if (query.length === 0) {
     return null
@@ -47,17 +57,28 @@ const SearchResults = ({ query, loading, results, isChatEnabled }: SearchProps):
     return <SkeletonList listItemHeight={64} />
   }
 
-  const items = results.map(({ title, content, path }) => (
-    <SearchListItem title={title} contentWithoutHtml={parseHTML(content)} key={path} query={query} path={path} />
+  const { resultTypes, selectedResultType, filteredResults } = filterSearchResultsByType(results, resultType)
+  const searchResults = filteredResults.slice(0, MAX_SEARCH_RESULTS)
+
+  const items = searchResults.map(result => (
+    <SearchListItem
+      key={result.path}
+      title={result.title}
+      contentWithoutHtml={parseHTML(result.content)}
+      query={query}
+      path={result.path}
+      type={getSearchResultType(result)}
+    />
   ))
 
   return (
     <>
-      <Typography variant='subtitle2' aria-live={results.length === 0 ? 'assertive' : 'polite'}>
-        {t($ => $.search.resultCount, { count: results.length })}
+      <SearchResultTypeFilter types={resultTypes} value={selectedResultType} onChange={setResultType} />
+      <Typography variant='subtitle2' aria-live={searchResults.length === 0 ? 'assertive' : 'polite'}>
+        {t($ => $.search.resultCount, { count: searchResults.length })}
       </Typography>
       <List items={items} noItemsMessage={<span />} />
-      <SearchFeedback key={query} hasResults={results.length > 0} isChatEnabled={isChatEnabled} />
+      <SearchFeedback key={query} hasResults={searchResults.length > 0} isChatEnabled={isChatEnabled} />
     </>
   )
 }
@@ -102,7 +123,11 @@ const SearchPage = ({ region, regionCode, languageCode }: RegionRouteProps): Rea
     query: debouncedQuery,
     userLanguageCode: languageCode,
   })
-  const searchResults = data.slice(0, MAX_SEARCH_RESULTS)
+
+  const [searchHistory, setSearchHistory] = useLocalStorage<string[]>({
+    key: SEARCH_HISTORY_STORAGE_KEY,
+    initialValue: [],
+  })
 
   const isChatEnabled = region?.chatEnabled
 
@@ -152,14 +177,27 @@ const SearchPage = ({ region, regionCode, languageCode }: RegionRouteProps): Rea
           filterText={query}
           placeholderText={t($ => $.search.searchContent)}
           onFilterTextChange={setQuery}
+          onBlur={() => setSearchHistory(previous => addToSearchHistory(previous, query))}
           autoFocus
         />
-        <SearchResults
-          results={searchResults}
-          query={debouncedQuery}
-          loading={documentsLoading || loading}
-          isChatEnabled={isChatEnabled ?? false}
-        />
+        {query.length === 0 ? (
+          <>
+            <Stack sx={{ alignItems: 'center', gap: 2 }}>
+              <Svg src={SearchHistoryIcon} width={96} height={88} />
+              <Typography variant='body2' sx={{ alignSelf: 'stretch', color: 'text.secondary' }}>
+                {t($ => $.search.hint)}
+              </Typography>
+            </Stack>
+            <SearchHistory searchHistory={searchHistory} onSelect={setQuery} onClear={() => setSearchHistory([])} />
+          </>
+        ) : (
+          <SearchResults
+            results={data}
+            query={debouncedQuery}
+            loading={documentsLoading || loading}
+            isChatEnabled={isChatEnabled ?? false}
+          />
+        )}
       </Stack>
     </RegionContentLayout>
   )

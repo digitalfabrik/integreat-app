@@ -10,12 +10,14 @@ import {
 } from '../constants/index.ts'
 import { parseDate } from '../utils/date.ts'
 import { safeParseInt } from '../utils/index.ts'
+import { SEARCH_RESULT_TYPES, SearchResultType } from '../utils/search.ts'
 import { parseTheme } from '../utils/theme.ts'
 import { NonNullableRouteInformationType } from './RouteInformationTypes.ts'
 import { PLACES_ROUTE, SEARCH_ROUTE } from './index.ts'
 
 export const MULTI_PLACE_QUERY_KEY = 'multiplace'
 export const SEARCH_QUERY_KEY = 'query'
+export const RESULT_TYPE_QUERY_KEY = 'resultType'
 export const CHAT_QUERY_KEY = 'chat'
 export const CHAT_ID_QUERY_KEY = 'chatId'
 export const THEME_QUERY_KEY = 'theme'
@@ -67,6 +69,7 @@ export type QueryParams = {
   chatId: string | undefined
   theme: ThemeType | undefined
   searchText: string | undefined
+  resultType: SearchResultType | undefined
   multiPlace: number | undefined
   placeCategoryId: number | undefined
   zoom: number | undefined
@@ -88,6 +91,7 @@ const parseFeedback = (value: string | null): Rating | true | undefined => {
 
 export const parseQueryParams = (queryParams: URLSearchParams): QueryParams => {
   const searchText = queryParams.get(SEARCH_QUERY_KEY) ?? undefined
+  const resultType = SEARCH_RESULT_TYPES.find(type => type === queryParams.get(RESULT_TYPE_QUERY_KEY))
   const chat = queryParams.get(CHAT_QUERY_KEY) === 'true' || undefined
   const chatId = queryParams.get(CHAT_ID_QUERY_KEY) ?? undefined
   const theme = parseTheme(queryParams.get(THEME_QUERY_KEY))
@@ -99,7 +103,21 @@ export const parseQueryParams = (queryParams: URLSearchParams): QueryParams => {
   const start = parseDate(queryParams.get(START_DATE_QUERY_KEY))
   const end = parseDate(queryParams.get(END_DATE_QUERY_KEY))
   const region = queryParams.get(REGION_QUERY_KEY) ?? undefined
-  return { searchText, multiPlace, placeCategoryId, zoom, chat, chatId, theme, feedback, source, start, end, region }
+  return {
+    searchText,
+    resultType,
+    multiPlace,
+    placeCategoryId,
+    zoom,
+    chat,
+    chatId,
+    theme,
+    feedback,
+    source,
+    start,
+    end,
+    region,
+  }
 }
 
 export const toQueryParams = ({
@@ -107,6 +125,7 @@ export const toQueryParams = ({
   placeCategoryId,
   zoom,
   searchText,
+  resultType,
   chat,
   chatId,
   theme,
@@ -118,6 +137,7 @@ export const toQueryParams = ({
 }: Partial<QueryParams>): URLSearchParams => {
   const queryParams: [string, string | undefined][] = [
     [SEARCH_QUERY_KEY, searchText],
+    [RESULT_TYPE_QUERY_KEY, resultType],
     [CHAT_QUERY_KEY, chat?.toString()],
     [CHAT_ID_QUERY_KEY, chatId],
     [THEME_QUERY_KEY, theme],

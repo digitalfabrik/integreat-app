@@ -21,9 +21,10 @@ type SearchHeaderProps = {
   navigation: NavigationProps<SearchRouteType>
   query: string
   onSearchChanged: (query: string) => void
+  onSearchBlur: () => void
 }
 
-const SearchHeader = ({ query, navigation, onSearchChanged }: SearchHeaderProps): ReactElement => {
+const SearchHeader = ({ query, navigation, onSearchChanged, onSearchBlur }: SearchHeaderProps): ReactElement => {
   const [menuVisible, setMenuVisible] = useState(false)
   const { t } = useTranslation()
   const theme = useTheme()
@@ -40,6 +41,7 @@ const SearchHeader = ({ query, navigation, onSearchChanged }: SearchHeaderProps)
         <SearchInput
           ariaLabel={t($ => $.search.searchContent)}
           setValue={onSearchChanged}
+          onBlur={onSearchBlur}
           value={query}
           placeholderText={t($ => $.search.searchContent)}
           style={{ flex: 1 }}

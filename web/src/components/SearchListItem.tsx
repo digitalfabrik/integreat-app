@@ -1,9 +1,12 @@
+import Chip from '@mui/material/Chip'
 import ListItem from '@mui/material/ListItem'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
+import Stack from '@mui/material/Stack'
 import React, { ReactElement } from 'react'
+import { useTranslation } from 'react-i18next'
 
-import { getExcerpt } from 'shared'
+import { getExcerpt, SearchResultType } from 'shared'
 
 import { EXCERPT_MAX_CHARS } from '../constants'
 import Highlighter from './Highlighter'
@@ -14,16 +17,27 @@ type SearchListItemProps = {
   contentWithoutHtml: string
   query: string
   path: string
+  type: SearchResultType
 }
 
-const SearchListItem = ({ title, contentWithoutHtml, query, path }: SearchListItemProps): ReactElement => {
+const SearchListItem = ({ title, contentWithoutHtml, query, path, type }: SearchListItemProps): ReactElement => {
+  const { t } = useTranslation()
   const excerpt = getExcerpt(contentWithoutHtml, { query, maxChars: EXCERPT_MAX_CHARS })
 
   return (
     <ListItem disablePadding>
       <ListItemButton component={Link} to={path}>
         <ListItemText
-          primary={<Highlighter search={query} text={title} />}
+          primary={
+            <Stack component='span' sx={{ alignItems: 'flex-start', gap: 1 }}>
+              <Chip
+                label={t($ => $.search.types[type])}
+                size='small'
+                sx={{ backgroundColor: 'background.accent', color: 'primary.main', fontWeight: 600 }}
+              />
+              <Highlighter search={query} text={title} />
+            </Stack>
+          }
           secondary={excerpt.length > 0 && <Highlighter search={query} text={excerpt} />}
         />
       </ListItemButton>

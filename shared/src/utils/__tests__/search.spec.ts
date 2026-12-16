@@ -1,7 +1,61 @@
-import { filterLanguages, filterSortRegions } from '../../index.ts'
-import { createRegion } from '../../testing/index.ts'
+import { CATEGORIES_ROUTE, EVENTS_ROUTE, filterLanguages, filterSortRegions, PLACES_ROUTE } from '../../index.ts'
+import { createCategory, createEvent, createPlace, createRegion } from '../../testing/index.ts'
+import { addToSearchHistory, filterSearchResultsByType, getSearchResultType } from '../search.ts'
 
 describe('search', () => {
+  describe('getSearchResultType', () => {
+    it('should get the type of the search result', () => {
+      expect(getSearchResultType(createCategory())).toBe(CATEGORIES_ROUTE)
+      expect(getSearchResultType(createEvent())).toBe(EVENTS_ROUTE)
+      expect(getSearchResultType(createPlace())).toBe(PLACES_ROUTE)
+    })
+  })
+
+  describe('filterSearchResultsByType', () => {
+    const category = createCategory()
+    const place = createPlace()
+    const results = [place, category]
+
+    it('should return the contained types in a fixed order and all results if no type is selected', () => {
+      expect(filterSearchResultsByType(results, undefined)).toEqual({
+        resultTypes: [CATEGORIES_ROUTE, PLACES_ROUTE],
+        selectedResultType: undefined,
+        filteredResults: results,
+      })
+    })
+
+    it('should filter the results by the selected type', () => {
+      expect(filterSearchResultsByType(results, PLACES_ROUTE)).toEqual({
+        resultTypes: [CATEGORIES_ROUTE, PLACES_ROUTE],
+        selectedResultType: PLACES_ROUTE,
+        filteredResults: [place],
+      })
+    })
+
+    it('should fall back to all results if the selected type is not contained', () => {
+      expect(filterSearchResultsByType(results, EVENTS_ROUTE)).toEqual({
+        resultTypes: [CATEGORIES_ROUTE, PLACES_ROUTE],
+        selectedResultType: undefined,
+        filteredResults: results,
+      })
+    })
+  })
+
+  describe('addToSearchHistory', () => {
+    it('should add the trimmed query to the front and remove equal entries', () => {
+      expect(addToSearchHistory(['Wohnung', 'arbeit'], ' Arbeit ')).toEqual(['Arbeit', 'Wohnung'])
+    })
+
+    it('should not add empty queries', () => {
+      expect(addToSearchHistory(['Wohnung'], '  ')).toEqual(['Wohnung'])
+    })
+
+    it('should keep only the most recent entries', () => {
+      const searchHistory = ['1', '2', '3', '4', '5']
+      expect(addToSearchHistory(searchHistory, '6')).toEqual(['6', '1', '2', '3', '4'])
+    })
+  })
+
   describe('filterSortRegions', () => {
     const defaultAliases: Record<string, { latitude: number; longitude: number }> = {
       Königsbrunn: {

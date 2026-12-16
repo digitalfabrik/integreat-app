@@ -97,6 +97,7 @@ describe('AppContextProvider', () => {
       chatHighlightPopupDismissed: false,
       visitedEventIds: { augsburg: { 1: '2023-10-02' } },
       visitedNewsIds: { augsburg: { 'local-1': '2023-10-02' } },
+      searchHistory: ['Arbeit'],
     }
     await appSettings.setSettings(settings)
     const { getByText } = await renderAppContextProvider({})

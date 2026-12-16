@@ -27,6 +27,7 @@ export type SettingsType = {
   chatHighlightPopupDismissed: boolean
   visitedEventIds: VisitedIdsType
   visitedNewsIds: VisitedIdsType
+  searchHistory: string[]
 }
 
 export const defaultSettings: SettingsType = {
@@ -43,6 +44,7 @@ export const defaultSettings: SettingsType = {
   chatHighlightPopupDismissed: false,
   visitedEventIds: {},
   visitedNewsIds: {},
+  searchHistory: [],
 }
 
 export const settingsStorage = createAsyncStorage('settings')
