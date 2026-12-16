@@ -180,14 +180,14 @@ describe('SearchPage', () => {
 
       fireEvent.click(getByRole('button', { name: 'search:types.events' }))
 
-      await waitFor(() => expect(router.state.location.search).toContain('resultType=events'))
+      await waitFor(() => expect(router.state.location.search).toContain('searchFilter=events'))
       expect(getAllByText(event0.title)).toBeTruthy()
       expect(queryByText(category1.title)).toBeNull()
       expect(queryByText(place0.title)).toBeNull()
 
       fireEvent.click(getByRole('button', { name: 'search:types.all' }))
 
-      await waitFor(() => expect(router.state.location.search).not.toContain('resultType='))
+      await waitFor(() => expect(router.state.location.search).not.toContain('searchFilter='))
       expect(getAllByText(category1.title)).toBeTruthy()
     })
   })

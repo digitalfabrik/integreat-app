@@ -1,0 +1,8 @@
+issue_key: 3519
+show_in_stores: true
+platforms:
+  - web
+  - android
+  - ios
+en: Search results now show whether they are information, an event or a place and can be filtered by type. Recent searches are now shown as well.
+de: Suchergebnisse zeigen jetzt, ob es sich um Informationen, eine Veranstaltung oder einen Ort handelt, und lassen sich nach Typ filtern. Zuletzt gesuchte Begriffe werden jetzt ebenfalls angezeigt.

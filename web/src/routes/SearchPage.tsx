@@ -47,7 +47,7 @@ type SearchResultsProps = {
 
 const SearchResults = ({ query, loading, results, isChatEnabled }: SearchResultsProps): ReactElement | null => {
   const { t } = useTranslation()
-  const [resultType, setResultType] = useQueryParam('resultType', { replace: true })
+  const [searchFilter, setSearchFilter] = useQueryParam('searchFilter', { replace: true })
 
   if (query.length === 0) {
     return null
@@ -57,7 +57,7 @@ const SearchResults = ({ query, loading, results, isChatEnabled }: SearchResults
     return <SkeletonList listItemHeight={64} />
   }
 
-  const { resultTypes, selectedResultType, filteredResults } = filterSearchResultsByType(results, resultType)
+  const { resultTypes, selectedResultType, filteredResults } = filterSearchResultsByType(results, searchFilter)
   const searchResults = filteredResults.slice(0, MAX_SEARCH_RESULTS)
 
   const items = searchResults.map(result => (
@@ -73,7 +73,7 @@ const SearchResults = ({ query, loading, results, isChatEnabled }: SearchResults
 
   return (
     <>
-      <SearchResultTypeFilter types={resultTypes} value={selectedResultType} onChange={setResultType} />
+      <SearchResultTypeFilter types={resultTypes} value={selectedResultType} onChange={setSearchFilter} />
       <Typography variant='subtitle2' aria-live={searchResults.length === 0 ? 'assertive' : 'polite'}>
         {t($ => $.search.resultCount, { count: searchResults.length })}
       </Typography>
