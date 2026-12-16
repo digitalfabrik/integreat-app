@@ -9,7 +9,12 @@ import {
   BescheidCheckResultType,
   FetchError,
 } from 'shared/api'
+import { createRegion } from 'shared/testing'
 
+import {
+  mockUseQueryFromEndpointWithData,
+  mockUseQueryFromEndpointWithError,
+} from '../../testing/mockUseQueryFromEndpoint'
 import { renderRoute } from '../../testing/render'
 import BescheidCheckPage from '../BescheidCheckPage'
 
@@ -17,6 +22,8 @@ jest.mock('shared/api', () => ({
   ...jest.requireActual('shared/api'),
   analyzeBescheid: jest.fn(),
 }))
+jest.mock('../../hooks/useQueryFromEndpoint')
+jest.mock('../../components/BescheidCheckCounselingProfile', () => () => null)
 
 describe('BescheidCheckPage', () => {
   const file = new File(['content'], 'page1.pdf')
@@ -36,6 +43,7 @@ describe('BescheidCheckPage', () => {
 
   beforeEach(() => {
     jest.clearAllMocks()
+    mockUseQueryFromEndpointWithData(createRegion({ code: BESCHEID_CHECK_ROUTE }))
   })
 
   const renderBescheidCheckPage = (searchParams?: string) =>
@@ -57,6 +65,14 @@ describe('BescheidCheckPage', () => {
     const { getByText } = renderBescheidCheckPage()
 
     expect(getByText('Bescheid-Check')).toBeTruthy()
+  })
+
+  it('should show an error instead of the page if the bescheid-check region cannot be loaded', () => {
+    mockUseQueryFromEndpointWithError('Region not found')
+    const { getByText, queryByText } = renderBescheidCheckPage()
+
+    expect(getByText('error:unknownError')).toBeTruthy()
+    expect(queryByText('Bescheid-Check')).toBeNull()
   })
 
   it('should show a back button that navigates to the originating region home page when no history exists', () => {
