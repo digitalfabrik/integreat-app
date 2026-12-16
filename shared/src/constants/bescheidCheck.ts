@@ -5,7 +5,7 @@ export const ACCEPTED_FILE_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png', '.heic
 export const ACCEPTED_FILE_EXTENSION_NAMES = ACCEPTED_FILE_EXTENSIONS.map(extension => extension.slice(1).toUpperCase())
 export const MAX_PROGRESS = 100
 
-export const BESCHEID_ENDPOINT_URL = 'https://igchat-test.tuerantuer.org'
+export const BESCHEID_ENDPOINT_URL = 'https://igchat-inference.tuerantuer.org'
 
 export const UNSUPPORTED_BESCHEID_TYPE = 'unsupported'
 
