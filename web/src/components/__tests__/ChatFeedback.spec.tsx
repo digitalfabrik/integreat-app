@@ -20,7 +20,7 @@ const question = createChatMessage({
 })
 const answer = createChatMessage({
   id: 2,
-  content: 'Besuche einen Deutschkurs.',
+  content: '<div title="answer">Besuche einen Deutschkurs.</div>',
   created: DateTime.fromISO('2026-03-10T10:28:05.000Z'),
   userIsAuthor: false,
 })
@@ -63,6 +63,17 @@ describe('ChatFeedback', () => {
 
   it('should not show the rating if the last message is from the user', () => {
     const { queryByRole } = render({ lastMessage: question })
+    expect(queryByRole('button', yesButton)).toBeNull()
+  })
+
+  it.each(['no-content', 'no-question'])('should not show the rating for %s messages', responseType => {
+    const fallbackMessage = createChatMessage({
+      id: 3,
+      content: `<div title="${responseType}">Dazu habe ich leider keine Informationen.</div>`,
+      created: DateTime.fromISO('2026-03-10T10:28:05.000Z'),
+      userIsAuthor: false,
+    })
+    const { queryByRole } = render({ lastMessage: fallbackMessage })
     expect(queryByRole('button', yesButton)).toBeNull()
   })
 

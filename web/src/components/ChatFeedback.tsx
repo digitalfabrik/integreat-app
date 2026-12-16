@@ -102,7 +102,7 @@ const ChatFeedback = ({ chatId, lastMessage, botTyping, sendNote }: ChatFeedback
     return () => clearTimeout(timeout)
   }, [sendingStatus])
 
-  if (lastMessage.userIsAuthor || botTyping) {
+  if (!lastMessage.isAnswer || botTyping) {
     return null
   }
 

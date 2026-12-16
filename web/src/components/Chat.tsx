@@ -92,12 +92,7 @@ const Chat = ({
     { onSuccess, isRetry = false }: { onSuccess?: () => void; isRetry?: boolean } = {},
   ) => {
     try {
-      const newData = await loadFromEndpoint(createSendChatMessageEndpoint, cmsApiBaseUrl, {
-        regionCode: region.code,
-        languageCode,
-        chatId,
-        message,
-      })
+      const newData = await sendMessage(message)
       setData(newData)
       onSuccess?.()
       setSendingError(null)
