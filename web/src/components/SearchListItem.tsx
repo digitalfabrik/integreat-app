@@ -3,6 +3,7 @@ import ListItem from '@mui/material/ListItem'
 import ListItemButton from '@mui/material/ListItemButton'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
+import { useTheme } from '@mui/material/styles'
 import React, { ReactElement } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -22,6 +23,7 @@ type SearchListItemProps = {
 
 const SearchListItem = ({ title, contentWithoutHtml, query, path, type }: SearchListItemProps): ReactElement => {
   const { t } = useTranslation()
+  const { contentDirection } = useTheme()
   const excerpt = getExcerpt(contentWithoutHtml, { query, maxChars: EXCERPT_MAX_CHARS })
 
   return (
@@ -29,7 +31,7 @@ const SearchListItem = ({ title, contentWithoutHtml, query, path, type }: Search
       <ListItemButton component={Link} to={path}>
         <ListItemText
           primary={
-            <Stack component='span' sx={{ alignItems: 'flex-start', gap: 1 }}>
+            <Stack component='span' dir={contentDirection} sx={{ alignItems: 'flex-start', gap: 1 }}>
               <Chip
                 label={t($ => $.search.types[type])}
                 size='small'

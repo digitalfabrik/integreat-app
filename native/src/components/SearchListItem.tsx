@@ -8,7 +8,7 @@ import { getExcerpt, InternalPathnameParser, SearchResultType } from 'shared'
 
 import { SEARCH_PREVIEW_MAX_CHARS } from '../constants'
 import buildConfig from '../constants/buildConfig'
-import { contentAlignment } from '../constants/contentDirection'
+import { contentAlignment, isContentDirectionReversalRequired } from '../constants/contentDirection'
 import useNavigate from '../hooks/useNavigate'
 import Highlighter from './Highlighter'
 import Text from './base/Text'
@@ -20,8 +20,8 @@ const HighlighterCategoryTitle = styled(Highlighter)<{ language: string }>(({ th
   flexShrink: 1,
 }))
 
-const TypeTag = styled.View(({ theme }) => ({
-  alignSelf: 'flex-start',
+const TypeTag = styled.View<{ language: string }>(({ theme, language }) => ({
+  alignSelf: isContentDirectionReversalRequired(language) ? 'flex-end' : 'flex-start',
   justifyContent: 'center',
   minHeight: 24,
   borderRadius: 16,
@@ -55,7 +55,7 @@ const SearchListItem = ({
   const renderTitle = useCallback(
     (titleProps: { fontSize: number }) => (
       <View>
-        <TypeTag>
+        <TypeTag language={language}>
           <Text
             variant='body3'
             style={{ color: theme.colors.primary, fontFamily: buildConfig().fonts.native.contentFontBold }}>
