@@ -19,6 +19,7 @@ const AppContextProvider = ({ children }: AppContextProviderProps): ReactElement
   const allowPushNotifications = !!settings?.allowPushNotifications
   const regionCode = settings?.selectedCity ?? null
   const languageCode = settings?.contentLanguage
+  const apiUrlOverride = settings?.apiUrlOverride ?? null
   const { i18n } = useTranslation()
   const uiLanguage = i18n.languages[0]
 
@@ -41,26 +42,43 @@ const AppContextProvider = ({ children }: AppContextProviderProps): ReactElement
     (newRegionCode: string | null): void => {
       updateSettings({ selectedCity: newRegionCode })
       if (languageCode && regionCode) {
-        unsubscribeNews(regionCode, languageCode).catch(captureError)
+        unsubscribeNews(regionCode, languageCode, apiUrlOverride).catch(captureError)
       }
       if (languageCode && newRegionCode) {
-        subscribeNews({ regionCode: newRegionCode, languageCode, allowPushNotifications }).catch(captureError)
+        subscribeNews({ regionCode: newRegionCode, languageCode, apiUrlOverride, allowPushNotifications }).catch(
+          captureError,
+        )
       }
     },
-    [updateSettings, regionCode, languageCode, allowPushNotifications],
+    [updateSettings, regionCode, languageCode, apiUrlOverride, allowPushNotifications],
   )
 
   const changeLanguageCode = useCallback(
     (newLanguageCode: string): void => {
       updateSettings({ contentLanguage: newLanguageCode })
       if (regionCode && languageCode) {
-        unsubscribeNews(regionCode, languageCode).catch(captureError)
+        unsubscribeNews(regionCode, languageCode, apiUrlOverride).catch(captureError)
       }
       if (regionCode) {
-        subscribeNews({ regionCode, languageCode: newLanguageCode, allowPushNotifications }).catch(captureError)
+        subscribeNews({ regionCode, languageCode: newLanguageCode, apiUrlOverride, allowPushNotifications }).catch(
+          captureError,
+        )
       }
     },
-    [updateSettings, regionCode, languageCode, allowPushNotifications],
+    [updateSettings, regionCode, languageCode, apiUrlOverride, allowPushNotifications],
+  )
+
+  const changeApiUrl = useCallback(
+    (newApiUrl: string): void => {
+      updateSettings({ apiUrlOverride: newApiUrl })
+      if (regionCode && languageCode) {
+        unsubscribeNews(regionCode, languageCode, apiUrlOverride).catch(captureError)
+        subscribeNews({ regionCode, languageCode, apiUrlOverride: newApiUrl, allowPushNotifications }).catch(
+          captureError,
+        )
+      }
+    },
+    [updateSettings, regionCode, languageCode, apiUrlOverride, allowPushNotifications],
   )
 
   const updateChatSettings = useCallback(
@@ -103,9 +121,19 @@ const AppContextProvider = ({ children }: AppContextProviderProps): ReactElement
       updateSettings,
       changeRegionCode,
       changeLanguageCode,
+      changeApiUrl,
       updateChatSettings,
     }),
-    [settings, regionCode, languageCode, updateSettings, updateChatSettings, changeRegionCode, changeLanguageCode],
+    [
+      settings,
+      regionCode,
+      languageCode,
+      updateSettings,
+      updateChatSettings,
+      changeRegionCode,
+      changeLanguageCode,
+      changeApiUrl,
+    ],
   )
 
   return hasProp(appContext, 'settings') && hasProp(appContext, 'languageCode') ? (

@@ -51,8 +51,17 @@ describe('PushNotificationsManager', () => {
       const mockUnsubscribeFromTopic = jest.fn()
       mocked(unsubscribeFromTopic).mockImplementation(mockUnsubscribeFromTopic)
 
-      await PushNotificationsManager.unsubscribeNews('augsburg', 'de')
+      await PushNotificationsManager.unsubscribeNews('augsburg', 'de', null)
       expect(mockUnsubscribeFromTopic).toHaveBeenCalledWith('messaging', 'augsburg-de-news')
+      expect(mockUnsubscribeFromTopic).toHaveBeenCalledTimes(1)
+    })
+
+    it('should call unsubscribeFromTopic with test topic if test cms is used', async () => {
+      const mockUnsubscribeFromTopic = jest.fn()
+      mocked(unsubscribeFromTopic).mockImplementation(mockUnsubscribeFromTopic)
+
+      await PushNotificationsManager.unsubscribeNews('augsburg', 'de', 'https://cms-test.integreat-app.de')
+      expect(mockUnsubscribeFromTopic).toHaveBeenCalledWith('messaging', 'augsburg-de-news-test')
       expect(mockUnsubscribeFromTopic).toHaveBeenCalledTimes(1)
     })
   })
@@ -65,6 +74,7 @@ describe('PushNotificationsManager', () => {
       await PushNotificationsManager.subscribeNews({
         regionCode: 'augsburg',
         languageCode: 'de',
+        apiUrlOverride: null,
         allowPushNotifications: false,
       })
       expect(mockSubscribeToTopic).not.toHaveBeenCalled()
@@ -77,9 +87,24 @@ describe('PushNotificationsManager', () => {
       await PushNotificationsManager.subscribeNews({
         regionCode: 'augsburg',
         languageCode: 'de',
+        apiUrlOverride: null,
         allowPushNotifications: true,
       })
       expect(mockSubscribeToTopic).toHaveBeenCalledWith('messaging', 'augsburg-de-news')
+      expect(mockSubscribeToTopic).toHaveBeenCalledTimes(1)
+    })
+
+    it('should call subscribeToTopic with test topic if test cms is used', async () => {
+      const mockSubscribeToTopic = jest.fn()
+      mocked(subscribeToTopic).mockImplementation(mockSubscribeToTopic)
+
+      await PushNotificationsManager.subscribeNews({
+        regionCode: 'augsburg',
+        languageCode: 'de',
+        apiUrlOverride: 'https://cms-test.integreat-app.de',
+        allowPushNotifications: true,
+      })
+      expect(mockSubscribeToTopic).toHaveBeenCalledWith('messaging', 'augsburg-de-news-test')
       expect(mockSubscribeToTopic).toHaveBeenCalledTimes(1)
     })
 
@@ -90,6 +115,7 @@ describe('PushNotificationsManager', () => {
       await PushNotificationsManager.subscribeNews({
         regionCode: 'augsburg',
         languageCode: 'de',
+        apiUrlOverride: null,
         allowPushNotifications: false,
         skipSettingsCheck: true,
       })
