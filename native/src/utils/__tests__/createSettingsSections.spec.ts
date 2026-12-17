@@ -27,8 +27,9 @@ describe('createSettingsSections', () => {
   beforeEach(jest.clearAllMocks)
 
   const updateSettings = jest.fn()
+  const changeApiUrl = jest.fn()
   const regionCode = 'augsburg'
-  const appContext = { ...testingAppContext({}), regionCode, updateSettings }
+  const appContext = { ...testingAppContext({}), regionCode, updateSettings, changeApiUrl }
   const navigation = createNavigationScreenPropMock<SettingsRouteType>()
   const showSnackbar = jest.fn()
   const clearResourcesAndCache = jest.fn()
@@ -67,7 +68,7 @@ describe('createSettingsSections', () => {
       await pushNotificationSection.onPress()
 
       expect(mockUnsubscribeNews).toHaveBeenCalledTimes(1)
-      expect(mockUnsubscribeNews).toHaveBeenCalledWith(regionCode, appContext.languageCode)
+      expect(mockUnsubscribeNews).toHaveBeenCalledWith(regionCode, appContext.languageCode, null)
       expect(mockSubscribeNews).not.toHaveBeenCalled()
       expect(mockRequestPushNotificationPermission).not.toHaveBeenCalled()
 
@@ -90,6 +91,7 @@ describe('createSettingsSections', () => {
       expect(mockSubscribeNews).toHaveBeenCalledWith({
         regionCode,
         languageCode: appContext.languageCode,
+        apiUrlOverride: null,
         allowPushNotifications: true,
         skipSettingsCheck: true,
       })

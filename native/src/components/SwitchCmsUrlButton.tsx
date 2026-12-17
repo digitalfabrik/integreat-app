@@ -19,7 +19,7 @@ type SwitchCmsUrlButtonProps = {
 }
 
 const SwitchCmsUrlButton = ({ clearResourcesAndCache }: SwitchCmsUrlButtonProps): ReactElement | null => {
-  const { settings, updateSettings } = useAppContext()
+  const { settings, changeApiUrl } = useAppContext()
   const theme = useTheme()
   const showSnackbar = useSnackbar()
   const { cmsUrl } = buildConfig()
@@ -30,7 +30,7 @@ const SwitchCmsUrlButton = ({ clearResourcesAndCache }: SwitchCmsUrlButtonProps)
   }
 
   const setApiUrl = (newApiUrl: string) => {
-    updateSettings({ apiUrlOverride: newApiUrl })
+    changeApiUrl(newApiUrl)
     clearResourcesAndCache()
     log(`Switching to default API: ${newApiUrl}`)
     showSnackbar({ text: `Switched to default API ${newApiUrl}` })

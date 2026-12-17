@@ -43,7 +43,7 @@ describe('AppContextProvider', () => {
     newRegionCode: string | null
     newLanguageCode: string
   }) => {
-    const { settings, regionCode, languageCode, updateSettings, changeRegionCode, changeLanguageCode } =
+    const { settings, regionCode, languageCode, updateSettings, changeRegionCode, changeLanguageCode, changeApiUrl } =
       useContext(AppContext)
 
     return (
@@ -55,6 +55,7 @@ describe('AppContextProvider', () => {
         <Button onPress={() => updateSettings(newSettings)}>updateSettings</Button>
         <Button onPress={() => changeRegionCode(newRegionCode)}>changeRegionCode</Button>
         <Button onPress={() => changeLanguageCode(newLanguageCode)}>changeLanguageCode</Button>
+        <Button onPress={() => changeApiUrl('https://cms-test.integreat-app.de')}>changeApiUrl</Button>
       </View>
     )
   }
@@ -139,6 +140,7 @@ describe('AppContextProvider', () => {
     expect(subscribeNews).toHaveBeenCalledWith({
       regionCode: 'hallo',
       languageCode: 'de',
+      apiUrlOverride: null,
       allowPushNotifications: true,
     })
   })
@@ -158,6 +160,7 @@ describe('AppContextProvider', () => {
     expect(subscribeNews).toHaveBeenCalledWith({
       regionCode: 'augsburg',
       languageCode: 'de',
+      apiUrlOverride: null,
       allowPushNotifications: true,
     })
     expect(unsubscribeNews).not.toHaveBeenCalled()
@@ -178,10 +181,11 @@ describe('AppContextProvider', () => {
     expect(subscribeNews).toHaveBeenCalledWith({
       regionCode: 'augsburg',
       languageCode: 'de',
+      apiUrlOverride: null,
       allowPushNotifications: true,
     })
     expect(unsubscribeNews).toHaveBeenCalledTimes(1)
-    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de')
+    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de', null)
   })
 
   it('should deselect region', async () => {
@@ -196,7 +200,7 @@ describe('AppContextProvider', () => {
     expect(setSettings).toHaveBeenCalledTimes(1)
     expect(subscribeNews).not.toHaveBeenCalled()
     expect(unsubscribeNews).toHaveBeenCalledTimes(1)
-    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de')
+    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de', null)
   })
 
   it('should change language', async () => {
@@ -214,10 +218,33 @@ describe('AppContextProvider', () => {
     expect(subscribeNews).toHaveBeenCalledWith({
       regionCode: 'muenchen',
       languageCode: 'ar',
+      apiUrlOverride: null,
       allowPushNotifications: true,
     })
     expect(unsubscribeNews).toHaveBeenCalledTimes(1)
-    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de')
+    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de', null)
+  })
+
+  it('should change api url', async () => {
+    await appSettings.setSettings({ ...defaultSettings, contentLanguage: 'de', selectedCity: 'muenchen' })
+    const { getByText } = await renderAppContextProvider({})
+    await waitFor(async () => expect(getByText('muenchen')).toBeTruthy())
+
+    await fireEvent.press(getByText('changeApiUrl'))
+
+    await waitFor(async () =>
+      expect(await appSettings.loadSettings()).toMatchObject({ apiUrlOverride: 'https://cms-test.integreat-app.de' }),
+    )
+    expect(setSettings).toHaveBeenCalledTimes(1)
+    expect(subscribeNews).toHaveBeenCalledTimes(1)
+    expect(subscribeNews).toHaveBeenCalledWith({
+      regionCode: 'muenchen',
+      languageCode: 'de',
+      apiUrlOverride: 'https://cms-test.integreat-app.de',
+      allowPushNotifications: true,
+    })
+    expect(unsubscribeNews).toHaveBeenCalledTimes(1)
+    expect(unsubscribeNews).toHaveBeenCalledWith('muenchen', 'de', null)
   })
 
   it('should update settings', async () => {
