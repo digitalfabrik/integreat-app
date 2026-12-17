@@ -17,6 +17,7 @@ type SearchInputProps = {
   placeholderText?: string | undefined
   value: string
   setValue: (value: string) => void
+  onBlur?: () => void
   description?: string
   style?: StyleProp<ViewStyle>
   ariaLabel: string
@@ -27,6 +28,7 @@ const SearchInput = ({
   placeholderText,
   value,
   setValue,
+  onBlur,
   description,
   style,
   ariaLabel,
@@ -41,7 +43,10 @@ const SearchInput = ({
         <TextInput
           multiline={false}
           autoFocus={autoFocus}
-          onBlur={Keyboard.dismiss}
+          onBlur={() => {
+            Keyboard.dismiss()
+            onBlur?.()
+          }}
           placeholderTextColor={theme.colors.onSurfaceVariant}
           placeholder={placeholderText}
           aria-label={ariaLabel}

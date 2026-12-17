@@ -505,7 +505,17 @@ const resources = {
     "resultCount_two": "{{count}} search results",
     "resultCount_few": "{{count}} search results",
     "resultCount_many": "{{count}} search results",
-    "resultCount_other": "{{count}} search results"
+    "resultCount_other": "{{count}} search results",
+    "hint": "Enter a word or a short search term, for example “apartment” or “find apartment”.",
+    "filterResults": "Filter search results",
+    "types": {
+      "all": "All",
+      "categories": "Information",
+      "events": "Event",
+      "places": "Place"
+    },
+    "recentSearches": "Recent searches",
+    "clearSearchHistory": "Clear all"
   },
   "settings": {
     "title": "Settings",

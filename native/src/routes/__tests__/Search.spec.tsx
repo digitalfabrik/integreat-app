@@ -5,8 +5,10 @@ import { FEEDBACK_ROUTE, SEARCH_ROUTE } from 'shared'
 import { ExtendedDocumentModel } from 'shared/api'
 import { createCategory, createEvent, createPlace } from 'shared/testing'
 
+import TestingAppContext from '../../testing/TestingAppContext'
 import createNavigationMock from '../../testing/createNavigationPropMock'
 import render from '../../testing/render'
+import { defaultSettings } from '../../utils/AppSettings'
 import Search, { SearchProps } from '../Search'
 
 jest.mock('@react-native-community/netinfo', () => ({ useNetInfo: jest.fn(() => ({ isConnected: true })) }))
@@ -26,6 +28,8 @@ jest.mock('shared', () => ({
 }))
 
 describe('Search', () => {
+  const updateSettings = jest.fn()
+
   beforeEach(() => {
     jest.clearAllMocks()
   })
@@ -45,7 +49,12 @@ describe('Search', () => {
     isChatEnabled: false,
   }
 
-  const renderSearch = (props: SearchProps) => render(<Search {...props} />)
+  const renderSearch = (props: SearchProps, searchHistory: string[] = []) =>
+    render(
+      <TestingAppContext settings={{ searchHistory }} updateSettings={updateSettings}>
+        <Search {...props} />
+      </TestingAppContext>,
+    )
 
   it('should show nothing found if there are no search results', async () => {
     const { getByText, getByPlaceholderText } = await renderSearch(props)
@@ -97,5 +106,79 @@ describe('Search', () => {
       FEEDBACK_ROUTE,
       expect.objectContaining({ routeName: SEARCH_ROUTE, query: 'zeugnis' }),
     )
+  })
+
+  describe('result type filter', () => {
+    it('should only show filters for types contained in the results', async () => {
+      const { getByPlaceholderText, getByRole, queryByRole } = await renderSearch({
+        ...props,
+        userLanguageDocuments: [documents[0]!, documents[2]!],
+      })
+
+      await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+
+      expect(getByRole('button', { name: 'search:types.all' })).toBeTruthy()
+      expect(getByRole('button', { name: 'search:types.categories' })).toBeTruthy()
+      expect(getByRole('button', { name: 'search:types.places' })).toBeTruthy()
+      expect(queryByRole('button', { name: 'search:types.events' })).toBeNull()
+    })
+
+    it('should filter the results by type', async () => {
+      const { getByPlaceholderText, getByRole, getByText, queryByText } = await renderSearch(props)
+
+      await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+      await fireEvent.press(getByRole('button', { name: 'search:types.events' }))
+
+      expect(getByText(documents[1]!.title)).toBeTruthy()
+      expect(queryByText(documents[0]!.title)).toBeNull()
+      expect(queryByText(documents[2]!.title)).toBeNull()
+
+      await fireEvent.press(getByRole('button', { name: 'search:types.all' }))
+
+      expect(getByText(documents[0]!.title)).toBeTruthy()
+    })
+  })
+
+  describe('search history', () => {
+    it('should only show the search hint and history if no query is entered', async () => {
+      const { getByText, queryByText, getByPlaceholderText } = await renderSearch(props, ['Arbeit'])
+
+      expect(getByText('search:hint')).toBeTruthy()
+      expect(getByText('search:recentSearches')).toBeTruthy()
+      expect(getByText('Arbeit')).toBeTruthy()
+
+      await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+
+      expect(queryByText('search:hint')).toBeNull()
+      expect(queryByText('search:recentSearches')).toBeNull()
+    })
+
+    it('should search for a recent search', async () => {
+      const { getByText, getByPlaceholderText } = await renderSearch(props, ['Arbeit'])
+
+      await fireEvent.press(getByText('Arbeit'))
+
+      expect(getByPlaceholderText('search:searchContent').props.value).toBe('Arbeit')
+    })
+
+    it('should add the query to the search history when the search input loses focus', async () => {
+      const { getByPlaceholderText } = await renderSearch(props)
+
+      await fireEvent.changeText(getByPlaceholderText('search:searchContent'), 'zeugnis')
+      await fireEvent(getByPlaceholderText('search:searchContent'), 'blur')
+
+      const update = updateSettings.mock.calls[0][0]
+      expect(update({ ...defaultSettings, searchHistory: ['Wohnung'] })).toEqual({
+        searchHistory: ['zeugnis', 'Wohnung'],
+      })
+    })
+
+    it('should clear the search history', async () => {
+      const { getByRole } = await renderSearch(props, ['Arbeit'])
+
+      await fireEvent.press(getByRole('button', { name: 'search:clearSearchHistory' }))
+
+      expect(updateSettings).toHaveBeenCalledWith({ searchHistory: [] })
+    })
   })
 })

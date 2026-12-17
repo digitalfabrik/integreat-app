@@ -1,8 +1,56 @@
+import EventModel from '../api/models/EventModel.ts'
+import ExtendedDocumentModel from '../api/models/ExtendedDocumentModel.ts'
+import PlaceModel from '../api/models/PlaceModel.ts'
 import RegionModel from '../api/models/RegionModel.ts'
-import { BESCHEID_CHECK_ROUTE } from '../routes/index.ts'
+import { MAX_SEARCH_HISTORY_ENTRIES } from '../constants/index.ts'
+import { BESCHEID_CHECK_ROUTE, CATEGORIES_ROUTE, EVENTS_ROUTE, PLACES_ROUTE } from '../routes/index.ts'
 import { normalizeString } from './normalizeString.ts'
 
 export const MATCH_WHITESPACE_AND_DASHES = /[\s-]+/
+
+export const SEARCH_RESULT_TYPES = [CATEGORIES_ROUTE, EVENTS_ROUTE, PLACES_ROUTE] as const
+export type SearchResultType = (typeof SEARCH_RESULT_TYPES)[number]
+
+export const ALL_SEARCH_RESULT_TYPES = 'all'
+export type SearchResultTypeOption = SearchResultType | typeof ALL_SEARCH_RESULT_TYPES
+
+export const getSearchResultType = (document: ExtendedDocumentModel): SearchResultType => {
+  if (document instanceof EventModel) {
+    return EVENTS_ROUTE
+  }
+  if (document instanceof PlaceModel) {
+    return PLACES_ROUTE
+  }
+  return CATEGORIES_ROUTE
+}
+
+type FilterSearchResultsByTypeReturn = {
+  resultTypes: SearchResultType[]
+  selectedResultType: SearchResultType | undefined
+  filteredResults: ExtendedDocumentModel[]
+}
+
+export const filterSearchResultsByType = (
+  results: ExtendedDocumentModel[],
+  resultType: SearchResultType | undefined,
+): FilterSearchResultsByTypeReturn => {
+  const resultTypes = SEARCH_RESULT_TYPES.filter(type => results.some(result => getSearchResultType(result) === type))
+  const selectedResultType = resultTypes.find(type => type === resultType)
+  const filteredResults =
+    selectedResultType === undefined
+      ? results
+      : results.filter(result => getSearchResultType(result) === selectedResultType)
+  return { resultTypes, selectedResultType, filteredResults }
+}
+
+export const addToSearchHistory = (searchHistory: string[], query: string): string[] => {
+  const searchTerm = query.trim()
+  if (searchTerm.length === 0) {
+    return searchHistory
+  }
+  const otherEntries = searchHistory.filter(entry => normalizeString(entry) !== normalizeString(searchTerm))
+  return [searchTerm, ...otherEntries].slice(0, MAX_SEARCH_HISTORY_ENTRIES)
+}
 
 // Matches with all three string start cases, for ex. Landkreis Breisgau-Hochschwarzwald
 const matchesWordStart = (text: string, normalizedFilter: string): boolean => {
