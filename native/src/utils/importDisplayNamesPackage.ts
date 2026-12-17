@@ -120,6 +120,9 @@ const importDisplayNamesPackage = async (languageCode: string): Promise<void> =>
     case 'sw':
       await import('@formatjs/intl-displaynames/locale-data/sw.js')
       break
+    case 'ta':
+      await import('@formatjs/intl-displaynames/locale-data/ta.js')
+      break
     case 'th':
       await import('@formatjs/intl-displaynames/locale-data/th.js')
       break
