@@ -20,6 +20,15 @@ const mapLanguagesJson = (json: JsonLanguageType[]) =>
     .map((language: JsonLanguageType) => new LanguageModel(language.code, language.native_name))
     .sort((lang1, lang2) => lang1.code.localeCompare(lang2.code))
 
+const mapAliasesJson = (json: JsonRegionType['aliases']) =>
+  json &&
+  Object.fromEntries(
+    Object.entries(json).map(([name, alias]) => [
+      name,
+      { longitude: alias.longitude, latitude: alias.latitude, postalCodes: alias.postal_codes },
+    ]),
+  )
+
 const mapRegionJson = (json: JsonRegionType): RegionModel =>
   new RegionModel({
     name: json.name,
@@ -34,7 +43,8 @@ const mapRegionJson = (json: JsonRegionType): RegionModel =>
     prefix: json.prefix,
     longitude: json.longitude,
     latitude: json.latitude,
-    aliases: json.aliases,
+    aliases: mapAliasesJson(json.aliases),
+    postalCodes: json.postal_codes ?? [],
     boundingBox: [...json.bounding_box[0], ...json.bounding_box[1]],
     chatEnabled: json.is_chat_enabled,
     bescheidCheckEnabled: json.bescheidcheck,

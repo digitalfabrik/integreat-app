@@ -135,7 +135,8 @@ type ContentRegionJsonType = {
   sortingName: string
   longitude: number
   latitude: number
-  aliases: Record<string, { longitude: number; latitude: number }> | null
+  aliases: Record<string, { longitude: number; latitude: number; postalCodes?: string[] }> | null
+  postalCodes?: string[]
   pushNotificationsEnabled: boolean
   externalNewsEnabled: boolean
   boundingBox: BBox
@@ -681,6 +682,7 @@ class DatabaseConnector {
       longitude: region.longitude,
       latitude: region.latitude,
       aliases: region.aliases,
+      postalCodes: region.postalCodes,
       boundingBox: region.boundingBox,
     }))
     await this.writeFile(this.getRegionsPath(), JSON.stringify(jsonModels))
@@ -705,6 +707,7 @@ class DatabaseConnector {
             longitude: jsonObject.longitude,
             latitude: jsonObject.latitude,
             aliases: jsonObject.aliases,
+            postalCodes: jsonObject.postalCodes ?? [],
             boundingBox: jsonObject.boundingBox,
             chatEnabled: jsonObject.chatEnabled,
             bescheidCheckEnabled: jsonObject.bescheidCheckEnabled,

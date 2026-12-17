@@ -2,7 +2,7 @@ import type { BBox } from 'geojson'
 
 import LanguageModel from './LanguageModel.ts'
 
-type CoordinateType = { latitude: number; longitude: number }
+type AliasType = { latitude: number; longitude: number; postalCodes?: string[] }
 
 class RegionModel {
   _name: string
@@ -14,6 +14,7 @@ class RegionModel {
   _prefix: string | null
   _latitude: number
   _longitude: number
+  _postalCodes: string[]
   _boundingBox: BBox
   _eventsEnabled: boolean
   _placesEnabled: boolean
@@ -36,7 +37,8 @@ class RegionModel {
     prefix: string | null
     latitude: number
     longitude: number
-    aliases: Record<string, CoordinateType> | null
+    aliases: Record<string, AliasType> | null
+    postalCodes: string[]
     boundingBox: BBox
     chatPrivacyPolicyUrl: string | null
   }) {
@@ -55,6 +57,7 @@ class RegionModel {
     this._latitude = params.latitude
     this._longitude = params.longitude
     this._aliases = params.aliases
+    this._postalCodes = params.postalCodes
     this._boundingBox = params.boundingBox
     this._chatPrivacyPolicyUrl = params.chatPrivacyPolicyUrl
   }
@@ -133,10 +136,14 @@ class RegionModel {
     return this._chatPrivacyPolicyUrl
   }
 
-  _aliases: Record<string, CoordinateType> | null
+  _aliases: Record<string, AliasType> | null
 
-  get aliases(): Record<string, CoordinateType> | null {
+  get aliases(): Record<string, AliasType> | null {
     return this._aliases
+  }
+
+  get postalCodes(): string[] {
+    return this._postalCodes
   }
 
   static findRegionName(regions: readonly RegionModel[], code: string): string {

@@ -42,7 +42,8 @@ describe('DatabaseConnector', () => {
       prefix: 'Stadt',
       eventsEnabled: true,
       localNewsEnabled: true,
-      aliases: { Konigsbrunn: { latitude: 48.267499, longitude: 10.889586 } },
+      aliases: { Konigsbrunn: { latitude: 48.267499, longitude: 10.889586, postalCodes: ['86343'] } },
+      postalCodes: ['86150'],
     }),
     createRegion({ code: 'oldtown', live: false, chatPrivacyPolicyUrl: 'https://example.com/privacy' }),
   ]

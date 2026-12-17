@@ -19,22 +19,31 @@ const safeLocaleCompare = (a: string | null | undefined, b: string | null | unde
 const regionSort = (a: RegionModel, b: RegionModel): number =>
   safeLocaleCompare(a.sortingName, b.sortingName) || safeLocaleCompare(a.prefix, b.prefix)
 
-export const getMatchingAliases = (aliases: Record<string, unknown> | null, filterText: string): string[] => {
+const matchesPostalCode = (postalCodes: string[], normalizedFilter: string): boolean =>
+  postalCodes.some(postalCode => postalCode.startsWith(normalizedFilter))
+
+export const getMatchingAliases = (aliases: RegionModel['aliases'], filterText: string): string[] => {
   if (!aliases) {
     return []
   }
 
   const normalizedFilter = normalizeString(filterText)
 
-  return Object.keys(aliases).filter(alias => matchesWordStart(alias, normalizedFilter))
+  return Object.entries(aliases)
+    .filter(
+      ([name, alias]) =>
+        matchesWordStart(name, normalizedFilter) || matchesPostalCode(alias.postalCodes ?? [], normalizedFilter),
+    )
+    .map(([name]) => name)
 }
 
-// Ordered by relevance: Exact, word start, contains (without prefix) and alias.
+// Ordered by relevance: Exact, word start, contains (without prefix), postal code and alias.
 const matchLevels = (normalizedFilter: string): ((region: RegionModel) => boolean)[] => [
   region =>
     normalizeString(region.name) === normalizedFilter || normalizeString(region.sortingName) === normalizedFilter,
   region => matchesWordStart(region.name, normalizedFilter),
   region => normalizeString(region.sortingName).includes(normalizedFilter),
+  region => matchesPostalCode(region.postalCodes, normalizedFilter),
   region => getMatchingAliases(region.aliases, normalizedFilter).length > 0,
 ]
 

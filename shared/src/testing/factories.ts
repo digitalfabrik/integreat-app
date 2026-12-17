@@ -127,6 +127,7 @@ export const createRegion = (overrides: Overrides<typeof RegionModel> = {}): Reg
     latitude: 48.369696,
     longitude: 10.892578,
     aliases: null,
+    postalCodes: [],
     boundingBox: [10.7880103, 48.297834, 11.0174493, 48.447238],
     chatPrivacyPolicyUrl: null,
     ...overrides,

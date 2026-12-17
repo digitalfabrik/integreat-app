@@ -261,7 +261,8 @@ export type JsonRegionType = {
   prefix: string | null
   latitude: number
   longitude: number
-  aliases: Record<string, { longitude: number; latitude: number }> | null
+  aliases: Record<string, { longitude: number; latitude: number; postal_codes?: string[] }> | null
+  postal_codes?: string[]
   bounding_box: [[number, number], [number, number]]
   zammad_privacy_policy: string | null
   events: boolean

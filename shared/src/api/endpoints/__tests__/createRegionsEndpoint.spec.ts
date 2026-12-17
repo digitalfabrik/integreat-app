@@ -43,8 +43,10 @@ describe('regions', () => {
       Gersthofen: {
         longitude: 10.89779,
         latitude: 48.3705449,
+        postal_codes: ['86368'],
       },
     },
+    postal_codes: ['86150', '86152'],
     bounding_box: [
       [10.7880103, 48.447238],
       [11.0174493, 48.297834],
@@ -105,8 +107,10 @@ describe('regions', () => {
           Gersthofen: {
             longitude: 10.89779,
             latitude: 48.3705449,
+            postalCodes: ['86368'],
           },
         },
+        postalCodes: ['86150', '86152'],
         boundingBox: [10.7880103, 48.447238, 11.0174493, 48.297834],
       }),
       new RegionModel({
@@ -126,6 +130,7 @@ describe('regions', () => {
         latitude: 48.369696,
         longitude: 10.892578,
         aliases: null,
+        postalCodes: [],
         boundingBox: [12.055, 48.995, 12.145, 49.085],
       }),
     ])

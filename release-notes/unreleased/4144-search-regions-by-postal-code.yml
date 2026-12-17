@@ -1,0 +1,8 @@
+issue_key: 4144
+show_in_stores: true
+platforms:
+  - android
+  - ios
+  - web
+en: Regions can now also be found by postal code.
+de: Regionen können jetzt auch über die Postleitzahl gefunden werden.

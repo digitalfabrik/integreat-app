@@ -1,4 +1,4 @@
-import { filterLanguages, filterSortRegions } from '../../index.ts'
+import { filterLanguages, filterSortRegions, getMatchingAliases } from '../../index.ts'
 import { createRegion } from '../../testing/index.ts'
 
 describe('search', () => {
@@ -151,6 +151,35 @@ describe('search', () => {
         region({ sortingName: 'München', prefix: 'Landkreis' }),
       ]
       expect(filterSortRegions(regions, 'Mü')).toEqual([regions[2], regions[1], regions[0]])
+    })
+
+    it('should match postal codes and sort regions matching by own postal code before alias', () => {
+      const regions = [
+        createRegion({
+          sortingName: 'Dillingen',
+          aliases: { Lauingen: { latitude: 48.57, longitude: 10.43, postalCodes: ['89415'] } },
+        }),
+        createRegion({ sortingName: 'Augsburg', postalCodes: ['86150', '86152'] }),
+        createRegion({
+          sortingName: 'Aichach',
+          aliases: { Affing: { latitude: 48.47, longitude: 10.98, postalCodes: ['86444'] } },
+        }),
+        createRegion({ sortingName: 'Nürnberg' }),
+      ]
+      expect(filterSortRegions(regions, '86152')).toEqual([regions[1]])
+      expect(filterSortRegions(regions, '89415')).toEqual([regions[0]])
+      expect(filterSortRegions(regions, '8')).toEqual([regions[1], regions[2], regions[0]])
+    })
+  })
+
+  describe('getMatchingAliases', () => {
+    it('should return aliases matching by name or postal code', () => {
+      const aliases = {
+        Gersthofen: { latitude: 48.42, longitude: 10.87, postalCodes: ['86368'] },
+        Königsbrunn: { latitude: 48.27, longitude: 10.89 },
+      }
+      expect(getMatchingAliases(aliases, '863')).toEqual(['Gersthofen'])
+      expect(getMatchingAliases(aliases, 'kön')).toEqual(['Königsbrunn'])
     })
   })
 })

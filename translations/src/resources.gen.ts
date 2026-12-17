@@ -489,7 +489,7 @@ const resources = {
     "notFound": "This region was not found.",
     "search": {
       "region": "Search region",
-      "description": "Choose your region or the next largest region, e.g. {{exampleRegion}}"
+      "description": "Search for your region, city or postal code, e.g. {{exampleRegion}}"
     },
     "nearby": {
       "nothingFound": "No nearby region.",
