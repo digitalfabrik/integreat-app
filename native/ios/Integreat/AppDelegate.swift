@@ -2,6 +2,8 @@ import React
 import ReactAppDependencyProvider
 import Firebase
 import React_RCTAppDelegate
+import RNSentry
+import Sentry
 import UIKit
 
 @main
@@ -15,6 +17,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+    if Bundle.main.object(forInfoDictionaryKey: "BUILD_CONFIG_FEATURE_FLAGS_SENTRY") as? String == "true" {
+      // Started natively, since the JS beforeSend doesn't run for native crashes
+      RNSentrySDK.start { options in
+        options.dsn = "https://3dfd3051678042b2b04cb5a6c2d869a4@sentry.tuerantuer.org/2"
+        options.enableAutoSessionTracking = false
+        options.beforeSend = { event in
+          event.context?["app"]?["device_app_hash"] = UUID().uuidString
+          return event
+        }
+      }
+    }
+
     let delegate = ReactNativeDelegate()
     let factory = RCTReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
