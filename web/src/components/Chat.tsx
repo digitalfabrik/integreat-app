@@ -74,17 +74,25 @@ const Chat = ({
   // If no message has been sent yet, fetching the messages yields a 404 not found error
   const error = response.error instanceof NotFoundError ? null : response.error
 
+  const sendMessage = (message: string, internal = false): Promise<ChatMessagesReturn> =>
+    loadFromEndpoint(createSendChatMessageEndpoint, cmsApiBaseUrl, {
+      regionCode: region.code,
+      languageCode,
+      chatId,
+      message,
+      internal,
+    })
+
+  const sendNote = async (note: string): Promise<void> => {
+    await sendMessage(note, true)
+  }
+
   const submitMessage = async (
     message: string,
     { onSuccess, isRetry = false }: { onSuccess?: () => void; isRetry?: boolean } = {},
   ) => {
     try {
-      const newData = await loadFromEndpoint(createSendChatMessageEndpoint, cmsApiBaseUrl, {
-        regionCode: region.code,
-        languageCode,
-        chatId,
-        message,
-      })
+      const newData = await sendMessage(message)
       setData(newData)
       onSuccess?.()
       setSendingError(null)
@@ -136,7 +144,9 @@ const Chat = ({
   return (
     <Container sx={{ justifyContent: 'space-between' }}>
       <ChatConversation
+        chatId={chatId}
         retrySend={retrySend}
+        sendNote={sendNote}
         messages={messages}
         botTyping={botTyping}
         loading={isPending}

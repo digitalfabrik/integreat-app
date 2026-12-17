@@ -58,6 +58,11 @@ class ChatMessageModel {
     return this._synced
   }
 
+  // The chat backend wraps its responses in <div title="answer|no-content|no-question|human">
+  get isAnswer(): boolean {
+    return !this._userIsAuthor && this._content.includes('<div title="answer">')
+  }
+
   serialize = (): SerializedChatMessage => ChatMessageModel.serialize(this)
 
   static serialize = (message: ChatMessageModel): SerializedChatMessage => ({

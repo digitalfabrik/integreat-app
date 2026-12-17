@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next'
 import { parseHTML } from 'shared'
 import { ChatMessageModel } from 'shared/api'
 
+import ChatFeedback from './ChatFeedback'
 import ChatMessage from './ChatMessage'
 import LiveAnnouncer from './LiveAnnouncer'
 import SkeletonChatConversation from './SkeletonChatConversation'
@@ -20,7 +21,9 @@ const StyledList = styled(List)({
 })
 
 type ChatConversationProps = {
+  chatId: string
   retrySend: (message: ChatMessageModel) => void
+  sendNote: (note: string) => Promise<void>
   messages: ChatMessageModel[]
   botTyping: boolean
   loading?: boolean
@@ -28,7 +31,9 @@ type ChatConversationProps = {
 }
 
 const ChatConversation = ({
+  chatId,
   retrySend,
+  sendNote,
   messages,
   botTyping,
   loading,
@@ -85,6 +90,15 @@ const ChatConversation = ({
             ))}
           </StyledList>
           <TypingIndicator isVisible={botTyping} />
+          {lastMessage && (
+            <ChatFeedback
+              key={lastMessage.id}
+              chatId={chatId}
+              lastMessage={lastMessage}
+              botTyping={botTyping}
+              sendNote={sendNote}
+            />
+          )}
           <div ref={messagesEndRef} />
         </>
       )}

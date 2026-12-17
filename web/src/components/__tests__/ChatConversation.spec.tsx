@@ -11,10 +11,18 @@ window.HTMLElement.prototype.scrollIntoView = jest.fn()
 jest.useFakeTimers()
 
 const retrySend = jest.fn()
+const sendNote = jest.fn()
 
 const render = (messages: ChatMessageModel[], isTyping: boolean) =>
   renderWithRouterAndTheme(
-    <ChatConversation retrySend={retrySend} messages={messages} botTyping={isTyping} openUrl={jest.fn()} />,
+    <ChatConversation
+      chatId='test-chat-id'
+      retrySend={retrySend}
+      sendNote={sendNote}
+      messages={messages}
+      botTyping={isTyping}
+      openUrl={jest.fn()}
+    />,
   )
 
 describe('ChatConversation', () => {
@@ -120,6 +128,8 @@ describe('ChatConversation', () => {
     expect(queryByLabelText('chat:typing')).toBeTruthy()
     rerender(
       <ChatConversation
+        chatId='test-chat-id'
+        sendNote={jest.fn()}
         retrySend={retrySend}
         messages={[...testMessages, botMessage]}
         botTyping={false}
