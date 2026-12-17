@@ -38,6 +38,7 @@ import sq from './sq.json' with { type: 'json' }
 import srCyrl from './sr-Cyrl.json' with { type: 'json' }
 import srLatn from './sr-Latn.json' with { type: 'json' }
 import sw from './sw.json' with { type: 'json' }
+import ta from './ta.json' with { type: 'json' }
 import th from './th.json' with { type: 'json' }
 import ti from './ti.json' with { type: 'json' }
 import tr from './tr.json' with { type: 'json' }
@@ -87,6 +88,7 @@ const translations = {
   'sr-Cyrl': srCyrl,
   'sr-Latn': srLatn,
   sw,
+  ta,
   th,
   ti,
   tr,
