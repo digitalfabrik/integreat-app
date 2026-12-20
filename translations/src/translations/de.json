@@ -87,6 +87,11 @@
       },
       "region": {
         "label": "Standort"
+      },
+      "counselingOptions": {
+        "title": "Beratung in deiner Nähe",
+        "referralToForm": "Hier findest Du die entsprechenden Beratungsstellen. Du kannst deine persönlichen Daten <Link>hier</Link> jederzeit ändern.",
+        "generallyRecommended": "Empfohlen:"
       }
     },
     "result": {
