@@ -30,6 +30,7 @@ type SearchInputProps = {
   filterText: string
   onFilterTextChange: (filterText: string) => void
   onClickInput?: () => void
+  onBlur?: () => void
   description?: string
   autoFocus?: boolean
 }
@@ -41,6 +42,7 @@ const SearchInput = ({
   filterText,
   onClickInput,
   onFilterTextChange,
+  onBlur,
   description,
   autoFocus,
 }: SearchInputProps): ReactElement => {
@@ -59,6 +61,7 @@ const SearchInput = ({
         }
       }}
       onClick={onClickInput}
+      onBlur={onBlur}
       autoFocus={autoFocus}
       slotProps={{
         input: {

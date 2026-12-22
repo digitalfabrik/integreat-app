@@ -1,5 +1,7 @@
 import React from 'react'
 
+import { CATEGORIES_ROUTE, EVENTS_ROUTE } from 'shared'
+
 import { renderWithRouterAndTheme } from '../../testing/render'
 import SearchListItem from '../SearchListItem'
 
@@ -9,6 +11,7 @@ const categoryParams = {
   contentWithoutHtml:
     'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
   thumbnail: 'https://cms.integreat-ap…03/Beratung-150x150.png',
+  type: CATEGORIES_ROUTE,
 }
 
 const differenCategoryName = 'Willkommen'
@@ -77,5 +80,13 @@ describe('SearchListItem', () => {
 
     expect(getByText(categoryParams.title)).not.toHaveProperty('style', expect.objectContaining(highlightStyle))
     expect(getByText(excerpt)).not.toHaveProperty('style', expect.objectContaining(highlightStyle))
+  })
+
+  it('should show the type of the result', () => {
+    const { getByText } = renderWithRouterAndTheme(
+      <SearchListItem {...categoryParams} type={EVENTS_ROUTE} query='no match' />,
+    )
+
+    expect(getByText('search:types.events')).toBeTruthy()
   })
 })

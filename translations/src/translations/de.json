@@ -503,7 +503,17 @@
     "resultCount_two": "{{count}} Suchergebnisse",
     "resultCount_few": "{{count}} Suchergebnisse",
     "resultCount_many": "{{count}} Suchergebnisse",
-    "resultCount_other": "{{count}} Suchergebnisse"
+    "resultCount_other": "{{count}} Suchergebnisse",
+    "hint": "Gib ein Wort oder einen kurzen Suchbegriff ein, zum Beispiel „Wohnung“ oder „Wohnung suchen“.",
+    "filterResults": "Suchergebnisse filtern",
+    "types": {
+      "all": "Alle",
+      "categories": "Informationen",
+      "events": "Veranstaltung",
+      "places": "Ort"
+    },
+    "recentSearches": "Zuletzt gesucht",
+    "clearSearchHistory": "Alle löschen"
   },
   "settings": {
     "title": "Einstellungen",

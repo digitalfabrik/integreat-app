@@ -8,6 +8,7 @@ import FeedbackHintIcon from '../../../assets/icons/feedback-hint.svg'
 import PersonLightIcon from '../../../assets/icons/person-light.svg'
 import PersonIcon from '../../../assets/icons/person.svg'
 import ReadAloudIcon from '../../../assets/icons/readAloud.svg'
+import SearchHistoryIcon from '../../../assets/icons/searchHistory.svg'
 import SprungbrettIcon from '../../../assets/icons/sprungbrett.svg'
 import TuNewsLogo from '../../../assets/icons/tu-news.svg'
 
@@ -22,6 +23,7 @@ export {
   PersonIcon,
   PersonLightIcon,
   ReadAloudIcon,
+  SearchHistoryIcon,
   SprungbrettIcon,
   TuNewsLogo,
 }

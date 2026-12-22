@@ -68,6 +68,11 @@ describe('parse query params', () => {
   it('should get search query params', () => {
     expect(parseQueryParams(new URLSearchParams(''))).toEqual({})
     expect(parseQueryParams(new URLSearchParams('?query=my custom query'))).toEqual({ searchText: 'my custom query' })
+    expect(parseQueryParams(new URLSearchParams('?query=test&searchFilter=events'))).toEqual({
+      searchText: 'test',
+      searchFilter: 'events',
+    })
+    expect(parseQueryParams(new URLSearchParams('?searchFilter=invalid'))).toEqual({})
   })
 
   it('should get chat query params', () => {
@@ -97,6 +102,9 @@ describe('toQueryParams', () => {
   it('should get search query params', () => {
     expect(toQueryParams({ searchText: 'my custom query' })).toEqual(new URLSearchParams('?query=my custom query'))
     expect(toQueryParams({ searchText: '' })).toEqual(new URLSearchParams(''))
+    expect(toQueryParams({ searchText: 'test', searchFilter: 'places' })).toEqual(
+      new URLSearchParams('?query=test&searchFilter=places'),
+    )
   })
 
   it('should get chat query params', () => {

@@ -1,7 +1,8 @@
+import { fireEvent } from '@testing-library/react-native'
 import React from 'react'
 import type { TestInstance } from 'test-renderer'
 
-import { NewsRouteType, parseHTML } from 'shared'
+import { CATEGORIES_ROUTE, NewsRouteType, parseHTML } from 'shared'
 import { createCategory } from 'shared/testing'
 
 import useNavigate from '../../hooks/useNavigate'
@@ -28,8 +29,9 @@ describe('SearchListItem', () => {
     jest.clearAllMocks()
   })
   const navigation = createNavigationScreenPropMock<NewsRouteType>()
+  const navigateTo = jest.fn()
   const { mocked } = jest
-  mocked(useNavigate).mockImplementation(() => ({ navigateTo: jest.fn(), navigation }))
+  mocked(useNavigate).mockImplementation(() => ({ navigateTo, navigation }))
 
   const assertHighlighting = (element: TestInstance, highlighted: boolean) =>
     highlighted
@@ -44,6 +46,7 @@ describe('SearchListItem', () => {
         language={languageCode}
         title={category.title}
         path={category.path}
+        type={CATEGORIES_ROUTE}
       />,
     )
 
@@ -86,5 +89,19 @@ describe('SearchListItem', () => {
 
     expect(getByText(category.title)).toBeTruthy()
     expect(getByText(category.title)).toHaveStyle({ fontWeight: 'bold' })
+  })
+
+  it('should show the type of the result', async () => {
+    const { getByText } = await renderSearchListItem('sample')
+
+    expect(getByText('search:types.categories')).toBeTruthy()
+  })
+
+  it('should navigate when opening the result', async () => {
+    const { getByRole } = await renderSearchListItem('sample')
+
+    fireEvent.press(getByRole('link'))
+
+    expect(navigateTo).toHaveBeenCalledTimes(1)
   })
 })
