@@ -183,6 +183,10 @@ class Config {
       name: 'Kiswahili',
       rtl: false,
     },
+    ta: {
+      name: 'தமிழ்',
+      rtl: false,
+    },
     th: {
       name: 'ไทย',
       rtl: false,
