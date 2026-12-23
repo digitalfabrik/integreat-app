@@ -45,10 +45,17 @@ export const requestPushNotificationPermission = async (updateSettings: UpdateSe
   return permissionStatus === RESULTS.GRANTED
 }
 
-const newsTopic = (region: string, language: string): string => `${region}-${language}-news`
+const newsTopic = (region: string, language: string, apiUrlOverride: string | null): string => {
+  const isTestCms = (apiUrlOverride || buildConfig().cmsUrl).includes('test')
+  return `${region}-${language}-news${isTestCms ? '-test' : ''}`
+}
 
-export const unsubscribeNews = async (region: string, language: string): Promise<void> => {
-  const topic = newsTopic(region, language)
+export const unsubscribeNews = async (
+  region: string,
+  language: string,
+  apiUrlOverride: string | null,
+): Promise<void> => {
+  const topic = newsTopic(region, language, apiUrlOverride)
 
   try {
     await unsubscribeFromTopic(getMessaging(), topic)
@@ -61,6 +68,7 @@ export const unsubscribeNews = async (region: string, language: string): Promise
 type SubscribeNewsParams = {
   regionCode: string
   languageCode: string
+  apiUrlOverride: string | null
   allowPushNotifications: boolean
   skipSettingsCheck?: boolean
 }
@@ -68,6 +76,7 @@ type SubscribeNewsParams = {
 export const subscribeNews = async ({
   regionCode,
   languageCode,
+  apiUrlOverride,
   allowPushNotifications,
   skipSettingsCheck = false,
 }: SubscribeNewsParams): Promise<void> => {
@@ -77,7 +86,7 @@ export const subscribeNews = async ({
       return
     }
 
-    const topic = newsTopic(regionCode, languageCode)
+    const topic = newsTopic(regionCode, languageCode, apiUrlOverride)
 
     await subscribeToTopic(getMessaging(), topic)
     log(`Subscribed to ${topic} topic!`)
@@ -158,7 +167,7 @@ const initialPushNotificationRequest = async (appContext: AppContextType): Promi
   if (!pushNotificationPermissionGranted && allowPushNotifications) {
     const success = await requestPushNotificationPermission(updateSettings)
     if (success && regionCode) {
-      await subscribeNews({ regionCode, languageCode, allowPushNotifications })
+      await subscribeNews({ regionCode, languageCode, apiUrlOverride: settings.apiUrlOverride, allowPushNotifications })
     }
   }
 }

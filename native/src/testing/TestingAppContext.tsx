@@ -11,6 +11,7 @@ export const testingAppContext = ({
   languageCode = 'de',
   changeRegionCode = jest.fn(),
   changeLanguageCode = jest.fn(),
+  changeApiUrl = jest.fn(),
   updateSettings = jest.fn(),
   updateChatSettings = jest.fn(),
 }: TestingAppContextParams): AppContextType => ({
@@ -21,6 +22,7 @@ export const testingAppContext = ({
   updateChatSettings,
   changeRegionCode,
   changeLanguageCode,
+  changeApiUrl,
 })
 
 const TestingAppContextProvider = ({

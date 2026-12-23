@@ -48,7 +48,7 @@ type CreateSettingsSectionsProps = {
 }
 
 const createSettingsSections = ({
-  appContext: { settings, updateSettings, regionCode, languageCode },
+  appContext: { settings, updateSettings, regionCode, languageCode, changeApiUrl },
   navigation,
   showSnackbar,
   t,
@@ -65,7 +65,7 @@ const createSettingsSections = ({
         return
       }
       if (!newAllowPushNotifications) {
-        await unsubscribeNews(regionCode, languageCode)
+        await unsubscribeNews(regionCode, languageCode, settings.apiUrlOverride)
         return
       }
 
@@ -75,6 +75,7 @@ const createSettingsSections = ({
         await subscribeNews({
           regionCode,
           languageCode,
+          apiUrlOverride: settings.apiUrlOverride,
           allowPushNotifications: newAllowPushNotifications,
           skipSettingsCheck: true,
         })
@@ -175,7 +176,7 @@ const createSettingsSections = ({
           return
         }
 
-        updateSettings({ apiUrlOverride: switchCmsUrl })
+        changeApiUrl(switchCmsUrl)
         clearResourcesAndCache()
         log(`Switching to API: ${switchCmsUrl}`)
         showSnackbar({ text: `Switched to API ${switchCmsUrl}` })
