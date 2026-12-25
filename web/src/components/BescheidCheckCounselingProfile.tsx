@@ -77,7 +77,7 @@ const SelectField = <T extends string>({ id, label, value, options, onChange }: 
   )
 }
 
-type CounselingProfile = {
+export type CounselingProfile = {
   residenceStatus?: (typeof RESIDENCE_STATUSES)[number]
   age?: (typeof AGE_GROUPS)[number]
   regionCode?: string
@@ -85,23 +85,38 @@ type CounselingProfile = {
 
 type BescheidCheckCounselingProfileProps = {
   regionCode: string | undefined
+  expanded?: boolean
+  onExpandedChange?: (expanded: boolean) => void
+  onSubmit?: (profile: CounselingProfile) => void
 }
 
-const BescheidCheckCounselingProfile = ({ regionCode }: BescheidCheckCounselingProfileProps): ReactElement => {
+const BescheidCheckCounselingProfile = ({
+  regionCode,
+  expanded: controlledExpanded,
+  onExpandedChange,
+  onSubmit,
+}: BescheidCheckCounselingProfileProps): ReactElement => {
   const [profile, setProfile] = useLocalStorage<CounselingProfile>({
     key: COUNSELING_PROFILE_STORAGE_KEY,
     initialValue: {},
   })
   const [tempProfile, setTempProfile] = useState<CounselingProfile>({ regionCode, ...profile })
-  const [expanded, setExpanded] = useState(false)
+  const [uncontrolledExpanded, setUncontrolledExpanded] = useState(false)
   const [snackbarOpen, setSnackbarOpen] = useState(false)
   const { data: regions = [] } = useQueryFromEndpoint(createRegionsEndpoint, cmsApiBaseUrl, undefined)
   const { t } = useTranslation()
+
+  const expanded = controlledExpanded ?? uncontrolledExpanded
+  const setExpanded = (isExpanded: boolean) => {
+    setUncontrolledExpanded(isExpanded)
+    onExpandedChange?.(isExpanded)
+  }
 
   const updateProfile = (update: CounselingProfile) => setTempProfile(previous => ({ ...previous, ...update }))
 
   const submit = () => {
     setProfile(tempProfile)
+    onSubmit?.(tempProfile)
     setExpanded(false)
     setSnackbarOpen(true)
   }

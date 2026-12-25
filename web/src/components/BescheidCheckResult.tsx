@@ -18,6 +18,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { ACCEPTED_FILE_EXTENSION_NAMES, bescheidCheckName, formatDate, UNSUPPORTED_BESCHEID_TYPE } from 'shared'
 import { BescheidCheckResultType } from 'shared/api'
 
+import BescheidCheckCounseling from './BescheidCheckCounseling'
 import BescheidCheckTranslation from './BescheidCheckTranslation'
 import RemoteContent from './RemoteContent'
 import StatusBox from './base/StatusBox'
@@ -50,10 +51,15 @@ const ResultOverview = ({ error, chips, title, children }: ResultOverviewProps):
 
 type BescheidCheckResultProps = {
   result: BescheidCheckResultType
+  editCounselingProfile: () => void
   startNewAnalysis: () => void
 }
 
-const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultProps): ReactElement => {
+const BescheidCheckResult = ({
+  result,
+  editCounselingProfile,
+  startNewAnalysis,
+}: BescheidCheckResultProps): ReactElement => {
   const { classification, topic, actionRequired, deadline, explanation } = result
   const recognized = classification.type !== UNSUPPORTED_BESCHEID_TYPE
   const { t, i18n } = useTranslation()
@@ -64,6 +70,14 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
       pagesByFile={result.pagesByFile}
       sourceLanguage={result.sourceLanguage}
       targetLanguage={result.targetLanguage}
+    />
+  )
+
+  const counseling = (
+    <BescheidCheckCounseling
+      bescheidType={classification.type}
+      targetLanguage={result.targetLanguage}
+      editProfile={editCounselingProfile}
     />
   )
 
@@ -126,6 +140,7 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
         <Alert severity='info'>
           <Trans ns='bescheidCheck' i18nKey={$ => $.bescheidCheck.disclaimer} values={{ name: bescheidCheckName }} />
         </Alert>
+        {counseling}
         {actions}
       </Stack>
     )
@@ -176,6 +191,7 @@ const BescheidCheckResult = ({ result, startNewAnalysis }: BescheidCheckResultPr
         </Stack>
       )}
       {translation}
+      {counseling}
       {actions}
     </Stack>
   )

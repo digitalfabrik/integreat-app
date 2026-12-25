@@ -7,6 +7,7 @@ import { Return as ImportedReturnType } from './endpoints/hooks/useLoadAsync.ts'
 export { default as Endpoint } from './Endpoint.ts'
 export { default as EndpointBuilder } from './EndpointBuilder.ts'
 export { default as Payload } from './Payload.ts'
+export { type CounselingAnswer } from './mapping/mapCounselingJson.ts'
 export { default as mapAvailableLanguages } from './mapping/mapAvailableLanguages.ts'
 export type { ChatMessagesReturn } from './mapping/mapChatMessages.ts'
 export type {
@@ -55,6 +56,7 @@ export {
   default as createExtractAnswerEndpoint,
   EXTRACT_ANSWER_ENDPOINT_NAME,
 } from './endpoints/createExtractAnswerEndpoint.ts'
+export { default as fetchCounseling, type CounselingResult } from './endpoints/fetchCounseling.ts'
 export { default as createRegionsEndpoint, REGIONS_ENDPOINT_NAME } from './endpoints/createRegionsEndpoint.ts'
 export { default as createRegionEndpoint, REGION_ENDPOINT_NAME } from './endpoints/createRegionEndpoint.ts'
 export { default as createImprintEndpoint, IMPRINT_ENDPOINT_NAME } from './endpoints/createImprintEndpoint.ts'

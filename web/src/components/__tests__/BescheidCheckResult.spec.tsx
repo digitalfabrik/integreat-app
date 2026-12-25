@@ -10,6 +10,7 @@ import BescheidCheckResult from '../BescheidCheckResult'
 
 describe('BescheidCheckResult', () => {
   const startNewAnalysis = jest.fn()
+  const editCounselingProfile = jest.fn()
   const result: BescheidCheckResultType = {
     classification: { type: 'ablehnung-einfach', confidence: 0.9, reason: 'Rejected application' },
     topic: 'Ablehnung des Asylantrags',
@@ -44,7 +45,13 @@ describe('BescheidCheckResult', () => {
   })
 
   const renderResult = (analysisResult: BescheidCheckResultType) =>
-    renderWithRouterAndTheme(<BescheidCheckResult result={analysisResult} startNewAnalysis={startNewAnalysis} />)
+    renderWithRouterAndTheme(
+      <BescheidCheckResult
+        result={analysisResult}
+        startNewAnalysis={startNewAnalysis}
+        editCounselingProfile={editCounselingProfile}
+      />,
+    )
 
   it('should render the explanation of a recognized Bescheid', () => {
     const { getByText, queryByText } = renderResult(result)
