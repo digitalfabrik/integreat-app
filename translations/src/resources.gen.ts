@@ -89,6 +89,11 @@ const resources = {
       },
       "region": {
         "label": "Location"
+      },
+      "counselingOptions": {
+        "title": "Counsultations near you",
+        "referralToForm": "You can find the relevant consultation centres here. You can change your personal details <Link>here</Link> at any time.",
+        "generallyRecommended": "Recommended:"
       }
     },
     "result": {

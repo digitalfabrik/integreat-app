@@ -277,3 +277,25 @@ export type TimeSlot = {
   start: string
   timezone: string
 }
+
+export type JsonCounselingQuestionType = {
+  question: string
+  question_language: string
+  counseling_name: string
+  bescheid_type: string
+  age: number | null
+  status: string
+}
+
+export type JsonCounselingDetailType = {
+  source: string
+  title?: string | null
+}
+
+export type JsonCounselingAnswerType = {
+  status?: string
+  message?: string
+  answer?: string
+  automatic_answers?: boolean
+  details?: JsonCounselingDetailType[]
+}

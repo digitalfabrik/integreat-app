@@ -28,6 +28,9 @@ const BescheidCheckAnalysis = ({
   const [result, setResult] = useState<BescheidCheckResultType | null>(null)
   const [showResult, setShowResult] = useState(false)
   const [attempt, setAttempt] = useState(0)
+  const [profileExpanded, setProfileExpanded] = useState(false)
+  // True while the user is filling in the counseling profile after coming from the results
+  const [editingProfileFromResult, setEditingProfileFromResult] = useState(false)
 
   useEffect(() => {
     const controller = new AbortController()
@@ -57,8 +60,26 @@ const BescheidCheckAnalysis = ({
     setAttempt(previous => previous + 1)
   }
 
+  const openResult = () => {
+    setEditingProfileFromResult(false)
+    setShowResult(true)
+  }
+
+  // The result stays in state, so going to the form and back doesn't re-run the analysis.
+  const editCounselingProfile = () => {
+    setShowResult(false)
+    setProfileExpanded(true)
+    setEditingProfileFromResult(true)
+  }
+
   if (showResult && result) {
-    return <BescheidCheckResult result={result} startNewAnalysis={startNewAnalysis} />
+    return (
+      <BescheidCheckResult
+        result={result}
+        editCounselingProfile={editCounselingProfile}
+        startNewAnalysis={startNewAnalysis}
+      />
+    )
   }
 
   return (
@@ -67,10 +88,15 @@ const BescheidCheckAnalysis = ({
         status={status}
         error={error}
         retry={retry}
-        showResult={() => setShowResult(true)}
+        showResult={openResult}
         startNewAnalysis={startNewAnalysis}
       />
-      <BescheidCheckCounselingProfile regionCode={regionCode} />
+      <BescheidCheckCounselingProfile
+        regionCode={regionCode}
+        expanded={profileExpanded}
+        onExpandedChange={setProfileExpanded}
+        onSubmit={editingProfileFromResult ? openResult : undefined}
+      />
     </Stack>
   )
 }

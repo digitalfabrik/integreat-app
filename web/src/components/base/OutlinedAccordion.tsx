@@ -24,7 +24,7 @@ const StyledAccordionDetails = styled(AccordionDetails)({
 type OutlinedAccordionProps = Pick<AccordionProps, 'expanded' | 'defaultExpanded' | 'onChange'> & {
   id: string
   title: string
-  description: string
+  description?: string
   chip?: ReactElement
   children: ReactNode
 }
